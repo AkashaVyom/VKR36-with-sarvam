@@ -4,6 +4,10 @@
 
 @layer base {
   :root {
+    --font-inter: "Inter";
+    --font-mono: "JetBrains Mono";
+    --font-telugu: "Noto Sans Telugu";
+    --font-devanagari: "Noto Sans Devanagari";
     --bg-surface: #F8FAFC;
     --bg-card: #FFFFFF;
     --bg-subtle: #F1F5F9;
