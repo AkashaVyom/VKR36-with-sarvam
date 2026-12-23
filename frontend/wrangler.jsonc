@@ -6,6 +6,6 @@
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
-  // Local default. The real backend address is passed in when deploying (see docs/deployment).
-  "vars": { "BACKEND_URL": "http://127.0.0.1:8000" }
+  // Production backend URL on Render (public URL, not a secret).
+  "vars": { "BACKEND_URL": "https://vkr36-with-sarvam.onrender.com" }
 }
