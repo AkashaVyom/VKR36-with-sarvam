@@ -1,0 +1,54 @@
+{
+  "brand": {
+    "name": "VKR36",
+    "tagline": "Intelligence for Every Business",
+    "company": "AkashaVyom Labs"
+  },
+  "common": {
+    "demoBanner": "UI Preview Mode — Displaying clearly labelled fictional demonstration fixtures. Backend API (/api/v1) is not connected in Phase 01.",
+    "searchPlaceholder": "Search SKU, customer, invoice, or batch...",
+    "language": "Language",
+    "theme": "Theme",
+    "lightMode": "Light",
+    "darkMode": "Dark",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "approve": "Approve",
+    "reject": "Reject",
+    "status": "Status",
+    "actions": "Actions",
+    "loading": "Loading...",
+    "noResults": "No matching records found",
+    "pendingBackend": "Pending Backend Integration (Phase 02+)"
+  },
+  "nav": {
+    "home": "Home",
+    "solutions": "Solutions",
+    "aiCalling": "AI Calling",
+    "login": "Sign In",
+    "getStarted": "Get Started",
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "inventory": "Inventory",
+    "orders": "Orders & Billing",
+    "ledger": "Credit Ledger",
+    "customers": "Customers",
+    "suppliers": "Suppliers",
+    "purchases": "Purchases",
+    "ai": "AI Command Centre",
+    "calling": "Calling Centre",
+    "analytics": "Analytics",
+    "employees": "Team & RBAC",
+    "settings": "Settings",
+    "workspaces": "Switch Workspace"
+  },
+  "hero": {
+    "badge": "Multi-Tenant Agentic AI Distribution OS",
+    "title": "Run Your Distribution Business with Verified AI Precision",
+    "subtitle": "Purpose-built for Pesticide, Aquaculture, and Kirana/FMCG distributors. Strict database-per-tenant isolation, multilingual Sarvam voice ordering, and human-approved AI execution.",
+    "ctaPrimary": "Start Free Onboarding",
+    "ctaSecondary": "Explore AI Calling"
+  }
+}
+

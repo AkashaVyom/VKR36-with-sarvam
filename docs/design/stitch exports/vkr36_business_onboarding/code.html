@@ -1,0 +1,1169 @@
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKR36 — Business Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-brand': '#0B1F3A',
+        'accent-brand': '#2563EB',
+        'light-background': '#F8FAFC',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF1FF',
+        'light-on-primary-container': '#071C36',
+        'light-accent': '#2563EB',
+        'light-on-accent': '#FFFFFF',
+        'light-accent-container': '#EEF0FF',
+        'light-on-accent-container': '#002A78',
+        'light-surface': '#F8FAFC',
+        'light-on-surface': '#0B1C30',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface-variant': '#38485D',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-success-container': '#BEFFDB',
+        'light-on-success-container': '#003824',
+        'light-warning-container': '#FFEEDE',
+        'light-on-warning-container': '#472A00',
+        'light-error-container': '#FFEDEB',
+        'light-on-error-container': '#68000A',
+        'dark-primary': '#B5C7EA',
+        'dark-on-primary': '#071C36',
+        'dark-primary-container': '#1F314D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-accent': '#618BFF',
+        'dark-on-accent': '#00174B',
+        'dark-accent-container': '#002A78',
+        'dark-on-accent-container': '#DBE1FF',
+        'dark-surface': '#091322',
+        'dark-on-surface': '#EAF1FF',
+        'dark-surface-container-lowest': '#070E1A',
+        'dark-surface-container-low': '#0F1B2D',
+        'dark-surface-container': '#16243A',
+        'dark-surface-container-high': '#213145',
+        'dark-on-surface-variant': '#9CACC5',
+        'dark-outline': '#6F7E94',
+        'dark-outline-variant': '#213145',
+        'dark-success-container': '#003824',
+        'dark-on-success-container': '#6FFBBE',
+        'dark-warning-container': '#472A00',
+        'dark-on-warning-container': '#FFDDB8',
+        'dark-error-container': '#68000A',
+        'dark-on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'telugu': ['"Noto Sans Telugu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'telugu-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'telugu-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Noto+Sans+Telugu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-accent-container selection:text-light-on-accent-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="mobile-nav-open" type="button" aria-label="Open onboarding steps" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLqeSv8-T-eVuydaIFZ-HFAcs4IUzbtbnc5SHExU-lhKnNpfpPj9aXl7pRy1ZawNLve3xDPr0o1vPZiEguZEhkGd2HSc_5HQhnWSVVI26qVscUCGXo7Zjtjkedu09KrchSJumYkBsxjKP-nLXYBLOK2OI5SSj5pIP5DSZtgdNEQ5Wzs22Y8voRtAFm03MXCysYx3HS_PvjN2I1Rafnd8OwZsGuhGUH28w-mntcqRcWeXOH1zHJYRv5HMNb" alt="VKR36 Official Logo" class="h-7 w-auto object-contain">
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-gutter-sm py-0.5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm" id="mobile-progress-pill">50%</span>
+      </div>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 z-40 bg-light-primary/40 dark:bg-dark-surface/70 hidden lg:hidden" hidden></div>
+
+    <!-- Left Onboarding Sidebar -->
+    <aside id="onboarding-sidebar" aria-label="Onboarding progress and navigation" class="fixed lg:static inset-y-0 left-0 z-50 w-80 xl:w-[340px] shrink-0 min-h-[1024px] bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between p-gutter-xl transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Block -->
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLqeSv8-T-eVuydaIFZ-HFAcs4IUzbtbnc5SHExU-lhKnNpfpPj9aXl7pRy1ZawNLve3xDPr0o1vPZiEguZEhkGd2HSc_5HQhnWSVVI26qVscUCGXo7Zjtjkedu09KrchSJumYkBsxjKP-nLXYBLOK2OI5SSj5pIP5DSZtgdNEQ5Wzs22Y8voRtAFm03MXCysYx3HS_PvjN2I1Rafnd8OwZsGuhGUH28w-mntcqRcWeXOH1zHJYRv5HMNb" alt="VKR36 Official Logo" class="h-9 w-auto object-contain shrink-0">
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-light-primary dark:text-dark-primary" data-design-text-token="headline-sm">VKR36</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Intelligence for Every Business.</span>
+            </div>
+          </div>
+          <button id="mobile-nav-close" type="button" aria-label="Close onboarding steps" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Welcome Message -->
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <p class="font-title text-title-md text-light-primary dark:text-dark-primary" data-design-text-token="title-md">Welcome, Ramesh Babu</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Complete these six guided steps to configure your Sri Balaji Agro Distributors workspace.
+          </p>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" id="sidebar-step-counter">Step 3 of 6</span>
+            <span class="font-label text-label-md text-light-accent dark:text-dark-accent tabular-nums" data-design-text-token="label-md" id="sidebar-progress-pct">50% Complete</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" id="progress-track">
+            <div id="progress-fill" class="h-full bg-light-accent dark:bg-dark-accent rounded-full transition-all duration-surface-enter" style="width: 50%;"></div>
+          </div>
+        </div>
+
+        <!-- Six-Step Navigation -->
+        <nav aria-label="Onboarding steps" class="flex flex-col gap-gutter-xs">
+          <button type="button" data-step-nav="1" class="step-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded border border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low text-left transition-colors duration-state-change">
+            <span class="step-indicator w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Owner Information</span>
+              <span class="step-status-text font-label text-label-sm text-light-on-success-container dark:text-dark-on-success-container" data-design-text-token="label-sm">Completed</span>
+            </div>
+          </button>
+
+          <button type="button" data-step-nav="2" class="step-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded border border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low text-left transition-colors duration-state-change">
+            <span class="step-indicator w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Business Information</span>
+              <span class="step-status-text font-label text-label-sm text-light-on-success-container dark:text-dark-on-success-container" data-design-text-token="label-sm">Completed</span>
+            </div>
+          </button>
+
+          <button type="button" data-step-nav="3" aria-current="step" class="step-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded border border-light-accent dark:border-dark-accent bg-light-accent-container dark:bg-dark-accent-container text-left transition-colors duration-state-change">
+            <span class="step-indicator w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-light-accent dark:bg-dark-accent text-light-on-accent dark:text-dark-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="font-title text-title-md text-light-on-accent-container dark:text-dark-on-accent-container" data-design-text-token="title-md">Select Industry</span>
+              <span class="step-status-text font-label text-label-sm text-light-on-accent-container dark:text-dark-on-accent-container" data-design-text-token="label-sm">Active</span>
+            </div>
+          </button>
+
+          <button type="button" data-step-nav="4" class="step-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded border border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low text-left transition-colors duration-state-change">
+            <span class="step-indicator w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Business Configuration</span>
+              <span class="step-status-text font-label text-label-sm text-light-outline dark:text-dark-outline" data-design-text-token="label-sm">Upcoming</span>
+            </div>
+          </button>
+
+          <button type="button" data-step-nav="5" class="step-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded border border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low text-left transition-colors duration-state-change">
+            <span class="step-indicator w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5</span>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Workspace Provisioning</span>
+              <span class="step-status-text font-label text-label-sm text-light-outline dark:text-dark-outline" data-design-text-token="label-sm">Upcoming</span>
+            </div>
+          </button>
+
+          <button type="button" data-step-nav="6" class="step-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded border border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low text-left transition-colors duration-state-change">
+            <span class="step-indicator w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">6</span>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Setup Complete</span>
+              <span class="step-status-text font-label text-label-sm text-light-outline dark:text-dark-outline" data-design-text-token="label-sm">Upcoming</span>
+            </div>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Help & Save Later -->
+      <div class="pt-gutter-xl mt-gutter-xl border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <a href="#help-support" id="sidebar-help-link" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Help and Support</span>
+        </a>
+        <button type="button" id="sidebar-save-later" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Save and continue later</span>
+        </button>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-gutter-xs" data-design-text-token="body-sm">
+          A Proud Product of AkashaVyom Labs.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 flex flex-col justify-between bg-light-surface dark:bg-dark-surface">
+      <div class="w-full max-w-6xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Top Utility Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">business</span>
+              <span data-design-text-token="label-sm">Sri Balaji Agro Distributors LLP</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hidden sm:inline" data-design-text-token="mono-sm">GSTIN: 37AABCS1429B1Z5</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <!-- Language Selector -->
+            <div class="inline-flex items-center rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-0.5" role="group" aria-label="Language selector">
+              <button type="button" data-lang="en" class="lang-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-accent dark:bg-dark-accent text-light-on-accent dark:text-dark-on-accent font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">EN</span>
+              </button>
+              <button type="button" data-lang="te" class="lang-btn px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-telugu text-telugu-sm transition-colors duration-state-change">
+                <span data-design-text-token="telugu-sm">తెలుగు</span>
+              </button>
+              <button type="button" data-lang="hi" class="lang-btn px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">हिन्दी</span>
+              </button>
+            </div>
+
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+              <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+            </button>
+
+            <!-- Save and Exit -->
+            <button type="button" id="top-save-exit" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Save and Exit</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Toast / Feedback Banner (Hidden by default) -->
+        <div id="wizard-toast" class="hidden p-gutter-md rounded-md bg-light-success-container dark:bg-dark-success-container border border-success text-light-on-success-container dark:text-dark-on-success-container flex items-center justify-between gap-gutter-md" role="status" hidden>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span id="wizard-toast-text" class="font-label text-label-lg" data-design-text-token="label-lg">Onboarding progress saved. You can resume anytime.</span>
+          </div>
+          <button type="button" id="wizard-toast-close" aria-label="Dismiss notification" class="text-light-on-success-container dark:text-dark-on-success-container hover:opacity-80">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- ==================== STEP 1: OWNER INFORMATION ==================== -->
+        <section id="step-panel-1" class="step-panel flex flex-col gap-gutter-xl" hidden>
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-lg">Owner Information</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Verify the primary account owner details for workspace governance, billing notifications, and audit logs.
+            </p>
+          </header>
+
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Full Name</span>
+              <input type="text" value="Ramesh Babu Veluri" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-accent focus:ring-1 focus:ring-light-accent">
+            </label>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Registered Email Address</span>
+              <div class="flex items-center gap-gutter-sm">
+                <input type="email" value="ramesh@sribalajiagro.in" readonly class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm shrink-0">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-sm">Verified</span>
+                </span>
+              </div>
+            </div>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Mobile Number</span>
+              <input type="tel" value="+91 98480 44120" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-accent focus:ring-1 focus:ring-light-accent">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Designation</span>
+              <input type="text" value="Managing Partner" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-accent focus:ring-1 focus:ring-light-accent">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs md:col-span-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Preferred Workspace Language</span>
+              <select class="w-full md:w-1/2 px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-accent focus:ring-1 focus:ring-light-accent">
+                <option value="en" selected>English (India)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 2: BUSINESS INFORMATION ==================== -->
+        <section id="step-panel-2" class="step-panel flex flex-col gap-gutter-xl" hidden>
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-lg">Business Information</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Confirm your legal entity, GSTIN, and registered warehouse address for invoicing and e-Way bill generation.
+            </p>
+          </header>
+
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Legal Business Name</span>
+              <input type="text" value="Sri Balaji Agro Distributors LLP" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Display / Trade Name</span>
+              <input type="text" value="Sri Balaji Agro" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Business Type</span>
+              <select class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                <option selected>Wholesale Distributor (LLP)</option>
+                <option>Proprietorship</option>
+                <option>Private Limited Company</option>
+                <option>Partnership Firm</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Business Email</span>
+              <input type="email" value="orders@sribalajiagro.in" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Business Phone</span>
+              <input type="tel" value="+91 863 234 5510" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">GSTIN</span>
+              <input type="text" value="37AABCS1429B1Z5" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Registration Reference</span>
+              <input type="text" value="LLPIN-AAZ-4918" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Street Address</span>
+              <input type="text" value="Plot 14, Autonagar Phase II, NH-16" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            </label>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md md:col-span-2">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">State</span>
+                <input type="text" value="Andhra Pradesh" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">District</span>
+                <input type="text" value="Guntur" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">City</span>
+                <input type="text" value="Guntur" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">PIN Code</span>
+                <input type="text" value="522001" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              </label>
+            </div>
+
+            <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Business Logo</span>
+              <div class="p-gutter-lg rounded-md border border-dashed border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-10 h-10 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">sri-balaji-agro-mark.png</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">PNG or SVG up to 2 MB for GST invoices and dealer portal</span>
+                  </div>
+                </div>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                  <span data-design-text-token="label-lg">Replace Logo</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 3: SELECT INDUSTRY (ACTIVE ON LOAD) ==================== -->
+        <section id="step-panel-3" class="step-panel flex flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-lg">Choose Your Business Industry</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Select your industry to personalize your VKR36 workspace.
+            </p>
+          </header>
+
+          <!-- Three Industry Cards -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg items-stretch" role="radiogroup" aria-label="Select business industry">
+
+            <!-- VKR36 Agro (Selected by default) -->
+            <button type="button" role="radio" aria-checked="true" data-industry="agro" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="industry-card h-full text-left bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-2 border-light-accent dark:border-dark-accent rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-md bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">agriculture</span>
+                  </div>
+                  <span class="industry-check inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm">Selected</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">VKR36 Agro</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                    Pesticide, Fertilizer &amp; Seed Distribution
+                  </p>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Batch &amp; expiry date tracking</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">CIBRC &amp; license compliance alerts</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Season-wise demand forecasting</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Dealer credit &amp; seasonal aging</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">GST &amp; e-Way bill invoicing</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Multi-godown stock transfers</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Field officer beat &amp; order capture</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Sarvam AI Telugu/Hindi dealer calls</span>
+                  </li>
+                </ul>
+              </div>
+            </button>
+
+            <!-- VKR36 Aqua -->
+            <button type="button" role="radio" aria-checked="false" data-industry="aqua" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="industry-card h-full text-left bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-light-accent dark:hover:border-dark-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">water_drop</span>
+                  </div>
+                  <span class="industry-check hidden inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm" hidden>
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm">Selected</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">VKR36 Aqua</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                    Aquaculture, Feed &amp; Prawn Seed Distribution
+                  </p>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">PL-stage &amp; hatchery batch tracking</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Cold-chain &amp; oxygen transit logs</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Pond-size &amp; feed ratio calculator</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Harvest-cycle credit settlement</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Hatchery &amp; farm-gate dispatch</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Water-parameter advisory notes</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Dealer &amp; farmer credit limits</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Sarvam AI pond-cycle follow-ups</span>
+                  </li>
+                </ul>
+              </div>
+            </button>
+
+            <!-- VKR36 Retail -->
+            <button type="button" role="radio" aria-checked="false" data-industry="retail" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="industry-card h-full text-left bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-light-accent dark:hover:border-dark-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+                  </div>
+                  <span class="industry-check hidden inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm" hidden>
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm">Selected</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">VKR36 Retail</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                    Kirana, FMCG &amp; General Wholesale
+                  </p>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">High-velocity SKU &amp; MRP pricing</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Beat-wise van &amp; route dispatch</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Scheme, freebie &amp; slab discounts</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Barcode &amp; shelf-life FEFO picking</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Daily collection &amp; UPI reconciliation</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">GST HSN summary &amp; GSTR-1 export</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Retailer WhatsApp &amp; voice orders</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">check</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Sarvam AI automated re-order calls</span>
+                  </li>
+                </ul>
+              </div>
+            </button>
+          </div>
+
+          <!-- Industry-Specific Module Preview / Explanation Banner -->
+          <div id="industry-preview-box" class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-light-accent dark:text-dark-accent mt-0.5 shrink-0" aria-hidden="true">info</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <p id="industry-preview-title" class="font-title text-title-md text-light-primary dark:text-dark-primary" data-design-text-token="title-md">
+                  Selected: VKR36 Agro — Personalizing your workspace modules
+                </p>
+                <p id="industry-preview-desc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Enables Batch &amp; Expiry Ledger, CIBRC License Alerts, Seasonal Dealer Credit Aging, Multi-Godown Transfers, and Sarvam AI Telugu/Hindi Voice Ordering.
+                </p>
+              </div>
+            </div>
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm" id="industry-preview-badge">
+              5 Core Modules Ready
+            </span>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 4: BUSINESS CONFIGURATION ==================== -->
+        <section id="step-panel-4" class="step-panel flex flex-col gap-gutter-xl" hidden>
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-lg">Business Configuration</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Set financial defaults, warehouse parameters, and AI language preferences for your workspace.
+            </p>
+          </header>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <!-- Financial & Invoicing -->
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-md text-light-primary dark:text-dark-primary" data-design-text-token="title-md">Financial &amp; Invoicing Defaults</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Financial Year</span>
+                  <select class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                    <option selected>FY 2026–27 (Apr–Mar)</option>
+                    <option>FY 2025–26 (Apr–Mar)</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Currency &amp; Timezone</span>
+                  <input type="text" value="INR (₹) • Asia/Kolkata" readonly class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Invoice Prefix</span>
+                  <input type="text" value="SBA/26-27/" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Default Payment Terms</span>
+                  <select class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                    <option selected>Net 30 Days</option>
+                    <option>Net 15 Days</option>
+                    <option>Cash on Delivery</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Credit Control Preference</span>
+                  <select class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                    <option selected>Require owner approval above dealer credit limit</option>
+                    <option>Warn only on credit limit breach</option>
+                    <option>Hard block all orders exceeding credit limit</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <!-- Warehouse & AI Preferences -->
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-md text-light-primary dark:text-dark-primary" data-design-text-token="title-md">Operations &amp; AI Preferences</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Primary Warehouse</span>
+                  <input type="text" value="Guntur Central Godown" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Operating Hours</span>
+                  <input type="text" value="08:30 AM – 07:30 PM IST" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Default AI Language</span>
+                  <select class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                    <option selected>Telugu (తెలుగు)</option>
+                    <option>Hindi (हिन्दी)</option>
+                    <option>English (India)</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Additional AI Languages</span>
+                  <input type="text" value="English, Hindi" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                </label>
+              </div>
+
+              <!-- Calling Agent Preference Notice -->
+              <div class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] mt-0.5 shrink-0" aria-hidden="true">lock</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md" data-design-text-token="title-md">Sarvam AI Calling Agent — Disabled by Default</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">
+                    Automated calling remains disabled until telephony provider configuration, role permissions, and business verification are completed. Paid calling credits are never auto-activated.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 5: WORKSPACE PROVISIONING ==================== -->
+        <section id="step-panel-5" class="step-panel flex flex-col gap-gutter-xl" hidden>
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-lg">Workspace Provisioning</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Your isolated VKR36 Agro workspace is being provisioned. No database credentials or secret keys are displayed here.
+            </p>
+          </header>
+
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-title text-title-md text-light-primary dark:text-dark-primary" data-design-text-token="title-md">Provisioning Pipeline (8 Stages)</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                4 / 8 Complete
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md pt-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">1. Tenant namespace &amp; isolated schema</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">2. VKR36 Agro industry modules</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">3. GST tax rules &amp; chart of accounts</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded border border-light-accent dark:border-dark-accent bg-light-accent-container/40 dark:bg-dark-accent-container/40">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-accent dark:text-dark-accent" aria-hidden="true">sync</span>
+                  <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">4. Primary warehouse &amp; bin setup</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Processing</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-outline dark:text-dark-outline" aria-hidden="true">schedule</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">5. Default SKU &amp; UOM master</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-outline dark:text-dark-outline" aria-hidden="true">schedule</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">6. Owner RBAC &amp; security policies</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-outline dark:text-dark-outline" aria-hidden="true">schedule</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">7. AI Copilot knowledge index</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-outline dark:text-dark-outline" aria-hidden="true">schedule</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">8. Workspace readiness verification</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md mt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                If any stage encounters a timeout, retry provisioning or contact AkashaVyom Labs support.
+              </span>
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-lg">Retry Stage</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 6: SETUP COMPLETE ==================== -->
+        <section id="step-panel-6" class="step-panel flex flex-col gap-gutter-xl" hidden>
+          <header class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm">Workspace Ready</span>
+              </span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-lg">Your VKR36 Workspace Is Ready</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Sri Balaji Agro Distributors LLP has been provisioned. Launch your Business Dashboard or complete optional setup tasks below.
+            </p>
+          </header>
+
+          <!-- Summary Grid -->
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Business Name</span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sri Balaji Agro Distributors LLP</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Industry Solution</span>
+              <span class="font-title text-title-md text-light-primary dark:text-dark-primary" data-design-text-token="title-md">VKR36 Agro</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Workspace ID</span>
+              <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">WS-AGRO-88412</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Owner Account</span>
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">ramesh@sribalajiagro.in</span>
+            </div>
+          </div>
+
+          <!-- 6 Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <button type="button" class="flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-accent dark:bg-dark-accent text-light-on-accent dark:text-dark-on-accent font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Go to Business Dashboard</span>
+            </button>
+            <button type="button" class="flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg">Import Products</span>
+            </button>
+            <button type="button" class="flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group_add</span>
+              <span data-design-text-token="label-lg">Add Customers</span>
+            </button>
+            <button type="button" class="flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg">Invite Team Members</span>
+            </button>
+            <button type="button" class="flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-lg">Configure AI Assistant</span>
+            </button>
+            <button type="button" class="flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">Configure Calling Agent</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Wizard Action Footer -->
+        <footer class="pt-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <button id="btn-back" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">Back</span>
+            </button>
+            <a href="#help-support" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">help</span>
+              <span data-design-text-token="label-lg">Help &amp; Support</span>
+            </a>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-save-exit" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Save and Exit</span>
+            </button>
+            <button id="btn-next" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-accent dark:bg-dark-accent text-light-on-accent dark:text-dark-on-accent font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent transition-opacity duration-state-change">
+              <span id="btn-next-label" data-design-text-token="label-lg">Save and Continue</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const INDUSTRY_DATA = {
+        agro: {
+          title: 'Selected: VKR36 Agro — Personalizing your workspace modules',
+          desc: 'Enables Batch & Expiry Ledger, CIBRC License Alerts, Seasonal Dealer Credit Aging, Multi-Godown Transfers, and Sarvam AI Telugu/Hindi Voice Ordering.',
+          badge: '5 Core Modules Ready'
+        },
+        aqua: {
+          title: 'Selected: VKR36 Aqua — Personalizing your workspace modules',
+          desc: 'Enables PL-Stage Hatchery Tracking, Cold-Chain Transit Logs, Pond Feed Calculators, Harvest-Cycle Credit Settlement, and Sarvam AI Farmer Follow-Ups.',
+          badge: '5 Core Modules Ready'
+        },
+        retail: {
+          title: 'Selected: VKR36 Retail — Personalizing your workspace modules',
+          desc: 'Enables High-Velocity SKU Pricing, Beat-Wise Van Dispatch, Scheme & Slab Discounts, FEFO Picking, and Sarvam AI Automated Re-Order Calls.',
+          badge: '5 Core Modules Ready'
+        }
+      };
+
+      let currentStep = 3;
+
+      const stepPanels = document.querySelectorAll('.step-panel');
+      const stepNavBtns = document.querySelectorAll('.step-nav-btn');
+      const progressFill = document.getElementById('progress-fill');
+      const progressTrack = document.getElementById('progress-track');
+      const sidebarStepCounter = document.getElementById('sidebar-step-counter');
+      const sidebarProgressPct = document.getElementById('sidebar-progress-pct');
+      const mobileProgressPill = document.getElementById('mobile-progress-pill');
+      const btnBack = document.getElementById('btn-back');
+      const btnNext = document.getElementById('btn-next');
+      const btnNextLabel = document.getElementById('btn-next-label');
+
+      function setStep(step) {
+        currentStep = Math.max(1, Math.min(6, step));
+        const pct = Math.round((currentStep / 6) * 100);
+
+        stepPanels.forEach((panel) => {
+          const isMatch = panel.id === 'step-panel-' + currentStep;
+          if (isMatch) {
+            panel.removeAttribute('hidden');
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        });
+
+        stepNavBtns.forEach((btn) => {
+          const s = Number(btn.getAttribute('data-step-nav'));
+          const indicator = btn.querySelector('.step-indicator');
+          const title = btn.querySelector('span[data-design-text-token="label-lg"], span[data-design-text-token="title-md"]');
+          const status = btn.querySelector('.step-status-text');
+
+          btn.classList.remove(
+            'border-light-accent', 'dark:border-dark-accent',
+            'bg-light-accent-container', 'dark:bg-dark-accent-container',
+            'border-transparent'
+          );
+          btn.removeAttribute('aria-current');
+
+          if (s < currentStep) {
+            btn.classList.add('border-transparent');
+            indicator.className = 'step-indicator w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container';
+            indicator.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>';
+            status.textContent = 'Completed';
+            status.className = 'step-status-text font-label text-label-sm text-light-on-success-container dark:text-dark-on-success-container';
+            if (title) {
+              title.className = 'font-label text-label-lg text-light-on-surface dark:text-dark-on-surface';
+              title.setAttribute('data-design-text-token', 'label-lg');
+            }
+          } else if (s === currentStep) {
+            btn.classList.add('border-light-accent', 'dark:border-dark-accent', 'bg-light-accent-container', 'dark:bg-dark-accent-container');
+            btn.setAttribute('aria-current', 'step');
+            indicator.className = 'step-indicator w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-light-accent dark:bg-dark-accent text-light-on-accent dark:text-dark-on-accent font-label text-label-sm tabular-nums';
+            indicator.textContent = String(s);
+            status.textContent = 'Active';
+            status.className = 'step-status-text font-label text-label-sm text-light-on-accent-container dark:text-dark-on-accent-container';
+            if (title) {
+              title.className = 'font-title text-title-md text-light-on-accent-container dark:text-dark-on-accent-container';
+              title.setAttribute('data-design-text-token', 'title-md');
+            }
+          } else {
+            btn.classList.add('border-transparent');
+            indicator.className = 'step-indicator w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums';
+            indicator.textContent = String(s);
+            status.textContent = 'Upcoming';
+            status.className = 'step-status-text font-label text-label-sm text-light-outline dark:text-dark-outline';
+            if (title) {
+              title.className = 'font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant';
+              title.setAttribute('data-design-text-token', 'label-lg');
+            }
+          }
+        });
+
+        progressFill.style.width = pct + '%';
+        progressTrack.setAttribute('aria-valuenow', String(pct));
+        sidebarStepCounter.textContent = 'Step ' + currentStep + ' of 6';
+        sidebarProgressPct.textContent = pct + '% Complete';
+        mobileProgressPill.textContent = pct + '%';
+
+        btnBack.disabled = currentStep === 1;
+        btnBack.classList.toggle('opacity-50', currentStep === 1);
+        btnNextLabel.textContent = currentStep === 6 ? 'Finish Onboarding' : 'Save and Continue';
+      }
+
+      stepNavBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setStep(Number(btn.getAttribute('data-step-nav')));
+          closeMobileNav();
+        });
+      });
+
+      btnBack.addEventListener('click', () => {
+        if (currentStep > 1) setStep(currentStep - 1);
+      });
+
+      btnNext.addEventListener('click', () => {
+        if (currentStep < 6) setStep(currentStep + 1);
+      });
+
+      // Industry Selection
+      const industryCards = document.querySelectorAll('.industry-card');
+      const previewTitle = document.getElementById('industry-preview-title');
+      const previewDesc = document.getElementById('industry-preview-desc');
+      const previewBadge = document.getElementById('industry-preview-badge');
+
+      industryCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const key = card.getAttribute('data-industry');
+          industryCards.forEach((c) => {
+            const isSelected = c === card;
+            c.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            c.classList.toggle('border-2', isSelected);
+            c.classList.toggle('border-light-accent', isSelected);
+            c.classList.toggle('dark:border-dark-accent', isSelected);
+            c.classList.toggle('border', !isSelected);
+            c.classList.toggle('border-light-outline-variant', !isSelected);
+            c.classList.toggle('dark:border-dark-outline-variant', !isSelected);
+            const badge = c.querySelector('.industry-check');
+            if (badge) {
+              if (isSelected) {
+                badge.classList.remove('hidden');
+                badge.removeAttribute('hidden');
+              } else {
+                badge.classList.add('hidden');
+                badge.setAttribute('hidden', '');
+              }
+            }
+          });
+          const data = INDUSTRY_DATA[key];
+          if (data) {
+            previewTitle.textContent = data.title;
+            previewDesc.textContent = data.desc;
+            previewBadge.textContent = data.badge;
+          }
+        });
+      });
+
+      // Theme Toggle
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      themeToggle.addEventListener('click', () => {
+        const html = document.documentElement;
+        const isDark = html.classList.toggle('dark');
+        html.classList.toggle('light', !isDark);
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      // Language Switcher
+      const langBtns = document.querySelectorAll('.lang-btn');
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          langBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-light-accent', active);
+            b.classList.toggle('dark:bg-dark-accent', active);
+            b.classList.toggle('text-light-on-accent', active);
+            b.classList.toggle('dark:text-dark-on-accent', active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+            b.classList.toggle('dark:text-dark-on-surface-variant', !active);
+          });
+        });
+      });
+
+      // Save & Exit Toast
+      const toast = document.getElementById('wizard-toast');
+      const toastClose = document.getElementById('wizard-toast-close');
+      [document.getElementById('sidebar-save-later'), document.getElementById('top-save-exit'), document.getElementById('btn-save-exit')].forEach((el) => {
+        if (el) {
+          el.addEventListener('click', () => {
+            toast.classList.remove('hidden');
+            toast.removeAttribute('hidden');
+          });
+        }
+      });
+      if (toastClose) {
+        toastClose.addEventListener('click', () => {
+          toast.classList.add('hidden');
+          toast.setAttribute('hidden', '');
+        });
+      }
+
+      // Mobile Sidebar Drawer
+      const sidebar = document.getElementById('onboarding-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      const openBtn = document.getElementById('mobile-nav-open');
+      const closeBtn = document.getElementById('mobile-nav-close');
+
+      function openMobileNav() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+        backdrop.removeAttribute('hidden');
+      }
+      function closeMobileNav() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+        backdrop.setAttribute('hidden', '');
+      }
+      if (openBtn) openBtn.addEventListener('click', openMobileNav);
+      if (closeBtn) closeBtn.addEventListener('click', closeMobileNav);
+      if (backdrop) backdrop.addEventListener('click', closeMobileNav);
+    })();
+  </script>
+
+
+</body></html>

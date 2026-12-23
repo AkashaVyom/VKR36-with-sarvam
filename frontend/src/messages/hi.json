@@ -1,0 +1,54 @@
+{
+  "brand": {
+    "name": "VKR36",
+    "tagline": "हर व्यवसाय के लिए बुद्धिमत्ता",
+    "company": "आकाशव्योम लैब्स (AkashaVyom Labs)"
+  },
+  "common": {
+    "demoBanner": "UI पूर्वावलोकन मोड — केवल नमूना डेटा प्रदर्शित हो रहा है। Phase 01 में बैकएंड API (/api/v1) कनेक्ट नहीं है।",
+    "searchPlaceholder": "SKU, ग्राहक, इनवॉइस या बैच खोजें...",
+    "language": "भाषा",
+    "theme": "थीम",
+    "lightMode": "लाइट",
+    "darkMode": "डार्क",
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "confirm": "पुष्टि करें",
+    "approve": "स्वीकृत करें",
+    "reject": "अस्वीकार करें",
+    "status": "स्थिति",
+    "actions": "कार्रवाई",
+    "loading": "लोड हो रहा है...",
+    "noResults": "कोई मिलान रिकॉर्ड नहीं मिला",
+    "pendingBackend": "बैकएंड एकीकरण लंबित (Phase 02+)"
+  },
+  "nav": {
+    "home": "होम",
+    "solutions": "समाधान",
+    "aiCalling": "AI कॉलिंग",
+    "login": "लॉगिन",
+    "getStarted": "शुरू करें",
+    "dashboard": "डैशबोर्ड",
+    "products": "उत्पाद",
+    "inventory": "इन्वेंटरी",
+    "orders": "ऑर्डर और बिलिंग",
+    "ledger": "क्रेडिट लेज़र",
+    "customers": "ग्राहक",
+    "suppliers": "आपूर्तिकर्ता",
+    "purchases": "खरीद",
+    "ai": "AI कमांड सेंटर",
+    "calling": "कॉलिंग सेंटर",
+    "analytics": "एनालिटिक्स",
+    "employees": "टीम और RBAC",
+    "settings": "सेटिंग्स",
+    "workspaces": "वर्कस्पेस बदलें"
+  },
+  "hero": {
+    "badge": "मल्टी-टेनेंट एजेंटिक AI डिस्ट्रीब्यूशन OS",
+    "title": "सत्यापित AI सटीकता के साथ अपना डिस्ट्रीब्यूशन व्यवसाय चलाएं",
+    "subtitle": "कीटनाशक, एक्वाकल्चर और किराना/FMCG वितरकों के लिए विशेष रूप से निर्मित।",
+    "ctaPrimary": "मुफ़्त ऑनबोर्डिंग शुरू करें",
+    "ctaSecondary": "AI कॉलिंग देखें"
+  }
+}
+

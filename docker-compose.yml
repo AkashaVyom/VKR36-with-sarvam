@@ -1,0 +1,56 @@
+# ==============================================================================
+# VKR36 — Local Development Docker Compose (Phase 02)
+# ==============================================================================
+# Hardware Target: Intel Core i3 Laptop with 8 GB RAM (conservative limits).
+# Optional backend service uses the `backend` Compose profile:
+#   docker compose up -d postgres
+#   docker compose --profile backend up -d --build
+# ==============================================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vkr36-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${MASTER_DB_USER:-vkr36_dev}
+      POSTGRES_PASSWORD: ${MASTER_DB_PASSWORD:-change_me_local_only}
+      POSTGRES_DB: ${MASTER_DB_NAME:-vkr36_master}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - vkr36_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${MASTER_DB_USER:-vkr36_dev} -d ${MASTER_DB_NAME:-vkr36_master}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - vkr36_internal
+    mem_limit: 512m
+    cpus: "1.0"
+
+  backend:
+    profiles: ["backend"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vkr36-backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - vkr36_internal
+    mem_limit: 512m
+    cpus: "1.0"
+
+networks:
+  vkr36_internal:
+    driver: bridge
+
+volumes:
+  vkr36_pgdata:

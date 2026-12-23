@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-surface: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #F1F5F9;
+    --text-primary: #0B1C30;
+    --text-muted: #38485D;
+    --border-subtle: #CBD5E1;
+  }
+
+  .dark {
+    --bg-surface: #091322;
+    --bg-card: #0F1B2D;
+    --bg-subtle: #16243A;
+    --text-primary: #EAF1FF;
+    --text-muted: #9CACC5;
+    --border-subtle: #213145;
+  }
+
+  html {
+    font-family: var(--font-inter), var(--font-telugu), var(--font-devanagari), system-ui, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+

@@ -1,0 +1,660 @@
+<!DOCTYPE html><html lang="en" class="light scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKR36 — Intelligence for Every Business | AkashaVyom Labs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-brand': '#0B1F3A',
+        'accent-brand': '#2563EB',
+        'light-background': '#F8FAFC',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF1FF',
+        'light-on-primary-container': '#071C36',
+        'light-accent': '#2563EB',
+        'light-on-accent': '#FFFFFF',
+        'light-accent-container': '#EEF0FF',
+        'light-on-accent-container': '#002A78',
+        'light-surface': '#F8FAFC',
+        'light-on-surface': '#0B1C30',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface-variant': '#38485D',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-success-container': '#BEFFDB',
+        'light-on-success-container': '#003824',
+        'light-warning-container': '#FFEEDE',
+        'light-on-warning-container': '#472A00',
+        'light-error-container': '#FFEDEB',
+        'light-on-error-container': '#68000A',
+        'dark-primary': '#B5C7EA',
+        'dark-on-primary': '#071C36',
+        'dark-primary-container': '#1F314D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-accent': '#618BFF',
+        'dark-on-accent': '#00174B',
+        'dark-accent-container': '#002A78',
+        'dark-on-accent-container': '#DBE1FF',
+        'dark-surface': '#091322',
+        'dark-on-surface': '#EAF1FF',
+        'dark-surface-container-lowest': '#070E1A',
+        'dark-surface-container-low': '#0F1B2D',
+        'dark-surface-container': '#16243A',
+        'dark-surface-container-high': '#213145',
+        'dark-on-surface-variant': '#9CACC5',
+        'dark-outline': '#6F7E94',
+        'dark-outline-variant': '#213145',
+        'dark-success-container': '#003824',
+        'dark-on-success-container': '#6FFBBE',
+        'dark-warning-container': '#472A00',
+        'dark-on-warning-container': '#FFDDB8',
+        'dark-error-container': '#68000A',
+        'dark-on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'telugu': ['"Noto Sans Telugu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'telugu-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'telugu-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+Telugu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Site Navigation -->
+  <header data-component-id="public-header" data-component-type="header" data-component-variant="marketing" class="sticky top-0 z-30 h-16 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto h-full px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-lg">
+      <a href="#home" class="flex items-center gap-gutter-sm shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVm8zdXVgPZMU6_se5s-wo_w8JGZshlsHvtH5hlkZxrgQnhoyDOpVzIJWKtWNq8D6nBMSBxa322jaZgwZc0cgp74BQZVvBSIPCtsNKTUpTIcqyoUHZ_56Riwe9iIogPblEG-zbItNJ7lbc7SMvT15RQZT8zr7NHmem-C66POX4HVkC7NxH2bB5EPYDRmXI1Bo3OmVJbvf8qztiYCaJqGoEcYK4IguUux9OOB0tOGkiHOnpz9buUPaSIkjj" alt="VKR36 by AkashaVyom Labs" class="h-8 w-auto object-contain bg-light-surface-container-lowest rounded-sm px-1">
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary site navigation">
+        <a href="#home" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-accent dark:hover:text-dark-accent whitespace-nowrap" data-design-text-token="label-lg">Home</a>
+        <a href="#solutions" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap" data-design-text-token="label-lg">Solutions</a>
+        <a href="#features" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap" data-design-text-token="label-lg">Features</a>
+        <a href="#ai-calling" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap" data-design-text-token="label-lg">AI Calling</a>
+        <a href="#pricing" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap" data-design-text-token="label-lg">Pricing</a>
+        <a href="#about" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap" data-design-text-token="label-lg">About</a>
+        <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap" data-design-text-token="label-lg">Contact</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="hidden lg:flex items-center gap-gutter-sm shrink-0">
+        <a href="#login" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low whitespace-nowrap" data-design-text-token="label-lg">Login</a>
+        <a href="#get-started" class="px-gutter-lg py-gutter-sm rounded bg-light-accent dark:bg-dark-accent text-light-on-accent dark:text-dark-on-accent font-label text-label-lg hover:opacity-95 whitespace-nowrap" data-design-text-token="label-lg">Get Started</a>
+      </div>
+
+      <!-- Mobile Menu Trigger -->
+      <button type="button" aria-label="Toggle navigation menu" onclick="togglePublicMenu()" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="public-mobile-menu" hidden class="lg:hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+      <a href="#home" class="py-1.5 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Home</a>
+      <a href="#solutions" class="py-1.5 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Solutions</a>
+      <a href="#features" class="py-1.5 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Features</a>
+      <a href="#ai-calling" class="py-1.5 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">AI Calling</a>
+      <a href="#pricing" class="py-1.5 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Pricing</a>
+      <a href="#about" class="py-1.5 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">About</a>
+      <a href="#contact" class="py-1.5 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Contact</a>
+      <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm">
+        <a href="#login" class="flex-1 text-center py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Login</a>
+        <a href="#get-started" class="flex-1 text-center py-gutter-sm rounded bg-light-accent dark:bg-dark-accent text-light-on-accent dark:text-dark-on-accent font-label text-label-lg" data-design-text-token="label-lg">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- 1. Hero Section + Product Preview -->
+    <section id="home" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section lg:py-16 flex flex-col gap-gutter-xl">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">smart_toy</span>
+            Agentic AI Distribution Platform by AkashaVyom Labs
+          </span>
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="display-lg">
+            Intelligence for Every Business.
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-md">
+            VKR36 unifies batch-level inventory, dealer credit ledgers, dispatch workflows, and multilingual Sarvam AI voice operations for pesticide, aquaculture, and Kirana/FMCG distributors.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+            <a href="#get-started" class="inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-md rounded bg-light-accent dark:bg-dark-accent text-light-on-accent dark:text-dark-on-accent font-label text-label-lg hover:opacity-95 whitespace-nowrap" data-design-text-token="label-lg">
+              Get Started
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low whitespace-nowrap" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+              Request Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- Product Preview: Business Workspace Dashboard -->
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg overflow-hidden shadow-lg">
+          <!-- Browser Chrome Bar -->
+          <div class="h-10 px-gutter-md bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">app.vkr36.in/workspace/dashboard</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Live Workspace Preview</span>
+          </div>
+
+          <!-- Dashboard Preview Body -->
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Mini Sidebar -->
+            <div class="hidden lg:flex lg:col-span-3 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex-col gap-gutter-md">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVm8zdXVgPZMU6_se5s-wo_w8JGZshlsHvtH5hlkZxrgQnhoyDOpVzIJWKtWNq8D6nBMSBxa322jaZgwZc0cgp74BQZVvBSIPCtsNKTUpTIcqyoUHZ_56Riwe9iIogPblEG-zbItNJ7lbc7SMvT15RQZT8zr7NHmem-C66POX4HVkC7NxH2bB5EPYDRmXI1Bo3OmVJbvf8qztiYCaJqGoEcYK4IguUux9OOB0tOGkiHOnpz9buUPaSIkjj" alt="VKR36 Logo" class="h-6 w-auto object-contain">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">AP-East</span>
+              </div>
+              <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <div class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Godavari Agro Inputs</div>
+                <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Pesticides &amp; Agri</div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2 px-gutter-sm py-1.5 rounded bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-md" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dashboard</span>Dashboard
+                </div>
+                <div class="flex items-center gap-2 px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_shipping</span>Orders &amp; Dispatch
+                </div>
+                <div class="flex items-center gap-2 px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">smart_toy</span>AI Command Centre
+                </div>
+                <div class="flex items-center gap-2 px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>Sarvam Calling
+                </div>
+              </div>
+            </div>
+
+            <!-- Mini Main Panel -->
+            <div class="lg:col-span-9 p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md">
+                  <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Monthly Dispatch</div>
+                  <div class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums mt-1" data-design-text-token="headline-md">₹48,92,400</div>
+                </div>
+                <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md">
+                  <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Pending Credit Approvals</div>
+                  <div class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums mt-1" data-design-text-token="headline-md">7 requests</div>
+                </div>
+                <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md">
+                  <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Sarvam AI Voice Calls</div>
+                  <div class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums mt-1" data-design-text-token="headline-md">12 active</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+                <div class="md:col-span-7 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md">
+                  <div class="flex items-center justify-between mb-gutter-sm">
+                    <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Recent Dealer Dispatches</span>
+                    <span class="font-label text-label-sm text-light-accent dark:text-dark-accent" data-design-text-token="label-sm">Live Sync</span>
+                  </div>
+                  <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant text-body-sm">
+                    <div class="py-2 flex items-center justify-between gap-2">
+                      <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Sri Venkateswara Agro • Guntur</span>
+                      <span class="px-2 py-0.5 rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Dispatched</span>
+                    </div>
+                    <div class="py-2 flex items-center justify-between gap-2">
+                      <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Godavari Hatcheries • Bhimavaram</span>
+                      <span class="px-2 py-0.5 rounded-sm bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Pending approval</span>
+                    </div>
+                    <div class="py-2 flex items-center justify-between gap-2">
+                      <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Raju Kirana &amp; General • Vijayawada</span>
+                      <span class="px-2 py-0.5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">AI verified</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="md:col-span-5 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sarvam AI Voice</span>
+                    <span class="font-mono text-mono-sm text-light-on-success-container dark:text-dark-on-success-container bg-light-success-container dark:bg-dark-success-container px-2 py-0.5 rounded-sm tabular-nums" data-design-text-token="mono-sm">01:24</span>
+                  </div>
+                  <p class="font-telugu text-telugu-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" lang="te" data-design-text-token="telugu-sm">
+                    “నమస్కారం రాజు గారు, మీ కిరాణా ఆర్డర్ #8843 డిస్పాచ్‌కు సిద్ధంగా ఉంది.”
+                  </p>
+                  <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Telugu • Auto-Order</span>
+                    <span class="font-label text-label-sm text-light-accent dark:text-dark-accent" data-design-text-token="label-sm">Transcript synced</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Industry Solutions -->
+    <section id="solutions" class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section lg:py-16 flex flex-col gap-gutter-xl">
+      <div class="max-w-2xl">
+        <h2 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary mb-gutter-xs" data-design-text-token="headline-lg">Purpose-built Industry Solutions</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+          Dedicated operational workflows tailored to the regulatory, shelf-life, and dealer credit realities of regional distribution.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- VKR36 Agro -->
+        <article class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">VKR36 Agro</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              For pesticide, fertilizer, and agricultural input distributors managing seasonal surges, strict batch expiry windows, and district-level dealer credit limits.
+            </p>
+          </div>
+          <ul class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check</span><span data-design-text-token="body-sm">FEFO batch &amp; expiry alerts</span></li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check</span><span data-design-text-token="body-sm">Principal-wise stock &amp; scheme tracking</span></li>
+          </ul>
+        </article>
+
+        <!-- VKR36 Aqua -->
+        <article class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">water</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">VKR36 Aqua</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              For aquaculture, hatchery, and prawn seed distributors coordinating time-critical pond dispatches, feed allotments, and harvest-cycle credit recovery.
+            </p>
+          </div>
+          <ul class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check</span><span data-design-text-token="body-sm">Hatchery-to-pond dispatch scheduling</span></li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check</span><span data-design-text-token="body-sm">Harvest-linked credit ledger cycles</span></li>
+          </ul>
+        </article>
+
+        <!-- VKR36 Retail -->
+        <article class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">VKR36 Retail</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              For Kirana and FMCG wholesale distributors handling high-frequency SKU replenishment, route beat planning, and rapid voice-based order capture.
+            </p>
+          </div>
+          <ul class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check</span><span data-design-text-token="body-sm">High-velocity SKU &amp; beat routing</span></li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check</span><span data-design-text-token="body-sm">Automated GST billing &amp; e-Way sync</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Core Features -->
+    <section id="features" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-y border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section lg:py-16 flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl">
+          <h2 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary mb-gutter-xs" data-design-text-token="headline-lg">Core Distribution Capabilities</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Every operational module shares one unified ledger, eliminating spreadsheet reconciliation between warehouse, sales, and finance teams.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <div class="p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-light-accent dark:text-dark-accent" aria-hidden="true">inventory_2</span>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Inventory</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Multi-godown stock visibility, reorder thresholds, and unit-of-measure conversions.</p>
+          </div>
+          <div class="p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-light-accent dark:text-dark-accent" aria-hidden="true">qr_code_2</span>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Batch Management</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Lot-level traceability, manufacturing dates, and automated near-expiry holds.</p>
+          </div>
+          <div class="p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-light-accent dark:text-dark-accent" aria-hidden="true">receipt_long</span>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Orders</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Capture dealer orders from field reps, customer portal, or Sarvam AI voice calls.</p>
+          </div>
+          <div class="p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-light-accent dark:text-dark-accent" aria-hidden="true">local_shipping</span>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Dispatch</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Vehicle load planning, route manifests, and instant dealer delivery notifications.</p>
+          </div>
+          <div class="p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-light-accent dark:text-dark-accent" aria-hidden="true">request_quote</span>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Billing</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">GST-compliant invoicing, e-Way bill generation, and scheme discount calculation.</p>
+          </div>
+          <div class="p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-light-accent dark:text-dark-accent" aria-hidden="true">account_balance_wallet</span>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Credit Ledger</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Dealer-wise aging buckets, credit limit enforcement, and approval workflows.</p>
+          </div>
+          <div class="p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-xs sm:col-span-2">
+            <span class="material-symbols-outlined text-[20px] text-light-accent dark:text-dark-accent" aria-hidden="true">analytics</span>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Analytics &amp; Operational Reports</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Real-time district sales breakdown, SKU velocity, overdue exposure, and GST-ready CSV exports.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Sarvam AI Calling Agent -->
+    <section id="ai-calling" class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm w-fit" data-design-text-token="label-sm">
+            Powered by Sarvam AI
+          </span>
+          <h2 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary" data-design-text-token="headline-lg">Multilingual Voice Agents for Every Dealer Call</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Automate inbound order intake and outbound payment follow-ups in natural Telugu, Hindi, and English—with full call transcripts and instant handoff to human managers.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-accent dark:text-dark-accent mt-0.5" aria-hidden="true">call_received</span>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Inbound Voice Orders</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Dealers call in and place SKU orders by voice without waiting on hold.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-accent dark:text-dark-accent mt-0.5" aria-hidden="true">call_made</span>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Outbound Payment Reminders</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Polite, scheduled collection reminders synced directly with credit aging.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <span class="px-gutter-md py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-telugu text-telugu-sm text-light-on-surface dark:text-dark-on-surface" lang="te" data-design-text-token="telugu-sm">తెలుగు</span>
+            <span class="px-gutter-md py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">हिन्दी</span>
+            <span class="px-gutter-md py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">English</span>
+          </div>
+        </div>
+
+        <!-- Sarvam AI Call Panel Showcase -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                </span>
+                <div>
+                  <div class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sarvam AI Calling Centre</div>
+                  <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Live Telugu Voice Session</div>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-mono text-mono-sm" data-design-text-token="mono-sm">ACTIVE</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-label text-label-sm text-light-accent dark:text-dark-accent" data-design-text-token="label-sm">Dealer (Guntur)</span>
+                <p class="font-telugu text-telugu-md text-light-on-surface dark:text-dark-on-surface mt-1" lang="te" data-design-text-token="telugu-md">
+                  “మాకు 20 బాక్సుల ఇమిడాక్లోప్రిడ్ మరియు 10 యూరియా బ్యాగులు పంపించండి.”
+                </p>
+              </div>
+              <div class="bg-light-primary-container dark:bg-dark-primary-container p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="label-sm">VKR36 Sarvam Agent</span>
+                <p class="font-body text-body-sm text-light-on-primary-container dark:text-dark-on-primary-container mt-1" data-design-text-token="body-sm">
+                  Draft order #ORD-8845 created for 20 boxes Imidacloprid &amp; 10 bags Urea. Credit limit verified. Confirming dispatch schedule.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Agentic AI & Multi-Tenant Architecture -->
+    <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-y border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section lg:py-16 grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+        <!-- Agentic AI & Business Automation -->
+        <div class="p-gutter-xl rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-light-accent dark:text-dark-accent" aria-hidden="true">neurology</span>
+            <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">Agentic AI &amp; Business Automation</h2>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+            VKR36 AI agents monitor overdue ledgers, near-expiry batches, and incoming voice orders—surfacing structured approval cards for human decision-makers instead of unverified auto-actions.
+          </p>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-light-accent dark:text-dark-accent" aria-hidden="true">check_circle</span><span data-design-text-token="body-sm">Human-in-the-loop credit override approvals</span></li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-light-accent dark:text-dark-accent" aria-hidden="true">check_circle</span><span data-design-text-token="body-sm">Automated low-stock &amp; expiry reorder recommendations</span></li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-light-accent dark:text-dark-accent" aria-hidden="true">check_circle</span><span data-design-text-token="body-sm">Natural-language copilot for ledger and district queries</span></li>
+          </ul>
+        </div>
+
+        <!-- Multi-Tenant Architecture & Data Security -->
+        <div class="p-gutter-xl rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">verified_user</span>
+            <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">Multi-Tenant Architecture &amp; Data Security</h2>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Built for distributorships operating multiple branches or sister companies. Every workspace enforces strict tenant isolation, role-based access control, and immutable audit logs.
+          </p>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">lock</span><span data-design-text-token="body-sm">Isolated tenant workspaces with instant workspace switching</span></li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">admin_panel_settings</span><span data-design-text-token="body-sm">Granular RBAC for Super Admin, Workspace Admin, and Dealers</span></li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">history</span><span data-design-text-token="body-sm">Full audit trail on every credit change, dispatch, and AI call</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How VKR36 Works -->
+    <section id="pricing" class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section lg:py-16 flex flex-col gap-gutter-xl">
+      <div class="max-w-2xl">
+        <h2 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary mb-gutter-xs" data-design-text-token="headline-lg">How VKR36 Works</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+          Go from fragmented spreadsheets and manual phone calls to a unified agentic workspace in four structured steps.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-accent dark:text-dark-accent" data-design-text-token="mono-sm">STEP 1</span>
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Configure Workspace</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Import your SKUs, batch lots, dealer GSTINs, and regional credit limits.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-accent dark:text-dark-accent" data-design-text-token="mono-sm">STEP 2</span>
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Connect Sarvam AI</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Enable Telugu, Hindi, and English voice agents for inbound orders and reminders.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-accent dark:text-dark-accent" data-design-text-token="mono-sm">STEP 3</span>
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Approve &amp; Dispatch</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Review AI-flagged credit overrides, assign batches, and generate e-Way bills.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-accent dark:text-dark-accent" data-design-text-token="mono-sm">STEP 4</span>
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Reconcile Ledger</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Track dealer payments, aging buckets, and GST exports in real time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Frequently Asked Questions -->
+    <section id="about" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-y border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-4xl mx-auto px-gutter-lg lg:px-gutter-xl py-section lg:py-16 flex flex-col gap-gutter-lg">
+        <div class="text-center">
+          <h2 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary mb-gutter-xs" data-design-text-token="headline-lg">Frequently Asked Questions</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Common questions from agricultural, aquaculture, and FMCG distribution teams.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <details class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg" open>
+            <summary class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer list-none flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="title-md">Which distribution verticals does VKR36 support out of the box?</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-sm" data-design-text-token="body-sm">
+              VKR36 includes dedicated workflows for Pesticide &amp; Agricultural Inputs (VKR36 Agro), Aquaculture &amp; Prawn Seed (VKR36 Aqua), and Kirana &amp; FMCG Wholesale (VKR36 Retail).
+            </p>
+          </details>
+
+          <details class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg">
+            <summary class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer list-none flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="title-md">How does Sarvam AI Calling handle regional languages?</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-sm" data-design-text-token="body-sm">
+              The Calling Centre powered by Sarvam AI conducts natural inbound and outbound voice conversations in Telugu, Hindi, and English, logging transcripts and draft orders directly into your workspace.
+            </p>
+          </details>
+
+          <details class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg">
+            <summary class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer list-none flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="title-md">Can we manage multiple business units under one account?</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-sm" data-design-text-token="body-sm">
+              Yes. VKR36 uses a multi-tenant workspace architecture so authorized managers can switch between separate business units while keeping ledgers, inventory, and dealer data strictly isolated.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Final CTA Section -->
+    <section id="contact" class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section lg:py-16">
+      <div class="bg-light-primary text-light-on-primary rounded-lg p-gutter-xl lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
+        <div class="max-w-xl flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">Ready to modernize your distribution operations?</h2>
+          <p class="font-body text-body-md text-light-primary-container" data-design-text-token="body-md">
+            Schedule a tailored walkthrough of VKR36 Agro, Aqua, or Retail with the AkashaVyom Labs team.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+          <a href="#request-demo" class="px-gutter-xl py-gutter-md rounded border border-light-primary-container text-light-on-primary font-label text-label-lg hover:bg-light-on-primary/10 whitespace-nowrap" data-design-text-token="label-lg">
+            Request Demo
+          </a>
+          <a href="#get-started" class="px-gutter-xl py-gutter-md rounded bg-light-accent text-light-on-accent font-label text-label-lg hover:opacity-95 whitespace-nowrap" data-design-text-token="label-lg">
+            Get Started
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVm8zdXVgPZMU6_se5s-wo_w8JGZshlsHvtH5hlkZxrgQnhoyDOpVzIJWKtWNq8D6nBMSBxa322jaZgwZc0cgp74BQZVvBSIPCtsNKTUpTIcqyoUHZ_56Riwe9iIogPblEG-zbItNJ7lbc7SMvT15RQZT8zr7NHmem-C66POX4HVkC7NxH2bB5EPYDRmXI1Bo3OmVJbvf8qztiYCaJqGoEcYK4IguUux9OOB0tOGkiHOnpz9buUPaSIkjj" alt="VKR36 Official Logo" class="h-7 w-auto object-contain bg-light-surface-container-lowest rounded-sm px-1">
+        <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+          A Proud Product of AkashaVyom Labs.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <a href="#solutions" class="hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap" data-design-text-token="label-md">Solutions</a>
+        <a href="#features" class="hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap" data-design-text-token="label-md">Features</a>
+        <a href="#ai-calling" class="hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap" data-design-text-token="label-md">AI Calling</a>
+        <a href="#contact" class="hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap" data-design-text-token="label-md">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function togglePublicMenu() {
+      const menu = document.getElementById('public-mobile-menu');
+      menu.hidden = !menu.hidden;
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,26 @@
+# FREE setup, for demos and testing. The server sleeps after 15 quiet minutes.
+# Do not run a real shop on it: see render.paid.yaml.
+services:
+  - type: web
+    name: vkr36-api
+    runtime: docker
+    region: singapore
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health/live
+    # The free plan has no pre-deploy step, so the database is updated each time the server starts.
+    dockerCommand: sh scripts/start_free.sh
+    envVars:
+      - { key: APP_ENV, value: production }
+      - { key: AUTH_COOKIE_SECURE, value: "true" }
+      - { key: TENANT_SECRETS_FILE, value: "" }
+      - { key: AUTH_JWT_SECRET, generateValue: true }
+      - { key: TENANT_SECRETS_KEY, generateValue: true }
+      # Entered in the Render dashboard, never in this file:
+      - { key: MASTER_DATABASE_URL, sync: false }
+      - { key: PROVISIONING_DATABASE_URL, sync: false }
+      - { key: TENANT_DATABASE_HOST, sync: false }
+      - { key: FRONTEND_URL, sync: false }
+      - { key: CORS_ALLOWED_ORIGINS, sync: false }
+      - { key: SARVAM_API_KEY, sync: false }
