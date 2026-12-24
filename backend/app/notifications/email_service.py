@@ -1,7 +1,11 @@
 """Provider-independent email notification service with Resend and EN/TE/HI templates."""
 
+import asyncio
 import logging
+import smtplib
+import ssl
 from dataclasses import dataclass
+from email.message import EmailMessage as MimeEmailMessage
 from typing import Protocol
 
 import httpx
@@ -60,6 +64,64 @@ class ResendEmailProvider:
         return False
 
 
+class SmtpEmailProvider:
+    """Standard SMTP provider (e.g. Gmail, Brevo, Zoho) using Python stdlib smtplib."""
+
+    def __init__(
+        self,
+        *,
+        host: str,
+        port: int,
+        username: str,
+        password: str,
+        from_addr: str,
+        reply_to: str,
+        use_tls: bool = True,
+        use_ssl: bool = False,
+    ) -> None:
+        self._host = host
+        self._port = port
+        self._username = username
+        self._password = password
+        self._from_addr = from_addr
+        self._reply_to = reply_to
+        self._use_tls = use_tls
+        self._use_ssl = use_ssl
+
+    def _send_sync(self, message: EmailMessage) -> bool:
+        if not self._host or not self._username or not self._password:
+            logger.warning("SMTP settings incomplete; email delivery skipped.")
+            return False
+
+        mime = MimeEmailMessage()
+        mime["From"] = self._from_addr
+        mime["To"] = message.to
+        mime["Reply-To"] = self._reply_to
+        mime["Subject"] = message.subject
+        mime.set_content(message.text_body)
+        mime.add_alternative(message.html_body, subtype="html")
+
+        context = ssl.create_default_context()
+        try:
+            if self._use_ssl:
+                with smtplib.SMTP_SSL(self._host, self._port, timeout=15, context=context) as server:
+                    server.login(self._username, self._password)
+                    server.send_message(mime)
+            else:
+                with smtplib.SMTP(self._host, self._port, timeout=15) as server:
+                    if self._use_tls:
+                        server.starttls(context=context)
+                    server.login(self._username, self._password)
+                    server.send_message(mime)
+            return True
+        except (smtplib.SMTPException, OSError) as exc:
+            logger.warning("SMTP send failed: %s", type(exc).__name__)
+            return False
+
+    async def send(self, message: EmailMessage) -> bool:
+        return await asyncio.to_thread(self._send_sync, message)
+
+
 class TestEmailProvider:
     """Isolated in-memory email sink for automated tests (never sends live emails)."""
 
@@ -109,6 +171,17 @@ class EmailService:
             return None
         if settings.EMAIL_PROVIDER == "resend":
             return ResendEmailProvider(settings.RESEND_API_KEY, settings.EMAIL_FROM, settings.EMAIL_REPLY_TO)
+        if settings.EMAIL_PROVIDER == "smtp":
+            return SmtpEmailProvider(
+                host=settings.SMTP_HOST,
+                port=settings.SMTP_PORT,
+                username=settings.SMTP_USERNAME,
+                password=settings.SMTP_PASSWORD,
+                from_addr=settings.EMAIL_FROM,
+                reply_to=settings.EMAIL_REPLY_TO,
+                use_tls=settings.SMTP_USE_TLS,
+                use_ssl=settings.SMTP_USE_SSL,
+            )
         return None
 
     async def send_verification_email(self, *, to_email: str, full_name: str, token: str, lang: str = "en") -> bool:
