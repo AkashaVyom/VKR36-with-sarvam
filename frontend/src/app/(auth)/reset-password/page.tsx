@@ -32,7 +32,7 @@ function ResetPasswordInner() {
       });
       setMessage(res.data.message);
     } catch (err) {
-      setErrorMsg(err instanceof ApiClientError ? err.message : "Password reset failed.");
+      setErrorMsg(err instanceof ApiClientError ? err.message : "The password could not be changed. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -41,46 +41,47 @@ function ResetPasswordInner() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Set New Passphrase</CardTitle>
+        <CardTitle>Set a new password</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <form onSubmit={handleSubmit} className="space-y-3">
-          <Input
-            value={token}
-            onChange={(e) => setToken(e.target.value)}
-            placeholder="Reset token"
-            required
-          />
+          <Input value={token} onChange={(e) => setToken(e.target.value)} placeholder="Code from the email" required />
           <Input
             type="password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            placeholder="New passphrase (min 12 chars)"
+            placeholder="New password, 12 or more characters"
             required
           />
           <Input
             type="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            placeholder="Confirm new passphrase"
+            placeholder="New password again"
             required
           />
           <Button type="submit" className="w-full" disabled={loading || !token.trim()}>
-            {loading ? "Updating..." : "Update Password"}
+            {loading ? "Updating..." : "Save password"}
           </Button>
         </form>
         {message && (
-          <p role="status" className="rounded border border-success/40 bg-light-success-container p-3 text-xs text-light-on-success-container">
+          <p
+            role="status"
+            className="rounded-md bg-light-success-container p-3 text-sm text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container"
+          >
             {message}
           </p>
         )}
         {errorMsg && (
-          <p role="alert" className="rounded border border-error/40 bg-light-error-container p-3 text-xs text-light-on-error-container">
+          <p
+            role="alert"
+            className="rounded-md bg-light-error-container p-3 text-sm text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container"
+          >
             {errorMsg}
           </p>
         )}
         <Link href="/login" className="block text-center text-xs text-accent-brand hover:underline">
-          Return to Sign In
+          Back to sign in
         </Link>
       </CardContent>
     </Card>

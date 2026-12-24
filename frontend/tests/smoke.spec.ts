@@ -49,8 +49,8 @@ test.describe("VKR36 Phase 01 Smoke Suite", () => {
 
   test("login form validates empty submit", async ({ page }) => {
     await page.goto("/login");
-    await page.getByRole("button", { name: "Sign In" }).click();
-    await expect(page.getByText("Enter a valid business email address")).toBeVisible();
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByText("Enter a valid email address")).toBeVisible();
   });
 });
 

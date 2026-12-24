@@ -1,7 +1,7 @@
 # VKR36 — Development Tracker
 
 **Organization:** AkashaVyom Labs  
-**Current Phase:** Phase 06 — AI Agent with Sarvam Voice  
+**Current Phase:** Phase 07 — Gemini, Billing and Customer Page  
 **Status:** Built, awaiting team review
 
 ---
@@ -17,6 +17,7 @@
 | **Phase 04** | Multi-tenancy, Business Onboarding and Super Admin | Completed | [phase-04-completion-report.md](phase-04-completion-report.md) |
 | **Phase 05** | Mini ERP and Phone Scanner | Built, awaiting team review | [phase-05-mini-erp.md](phase-05-mini-erp.md) |
 | **Phase 06** | AI Agent with Sarvam Voice (browser) | Built, live voice not yet tested | [phase-06-sarvam-agent.md](phase-06-sarvam-agent.md) |
+| **Phase 07** | Gemini, Billing and Customer Page | Built, live Gemini not yet tested | [phase-07-gemini-billing-customer-page.md](phase-07-gemini-billing-customer-page.md) |
 
 ---
 

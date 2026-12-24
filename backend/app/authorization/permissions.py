@@ -105,6 +105,7 @@ ROLE_PERMISSION_MAP: dict[str, frozenset[str]] = {
             "invoices.create",
             "ledger.read",
             "payments.read",
+            "payments.record",
             "ai.chat",
             "ai.tools.read",
             "ai.approvals.manage",

@@ -171,6 +171,7 @@ class PlatformAdminService:
             )
         ).all()
         mem_counts = {tid: cnt for tid, cnt in mem_counts_rows}
+        versions = await self._schema_versions()
 
         return [
             {
@@ -183,13 +184,22 @@ class PlatformAdminService:
                 "provisioning_status": t.provisioning_status,
                 "db_name": db.db_name if db else None,
                 "db_active": db.is_active if db else False,
-                "schema_version": db.schema_version if db else None,
+                "schema_version": versions.get(t.id),
                 "active_members": mem_counts.get(t.id, 0),
                 "created_at": t.created_at.isoformat(),
                 "activated_at": t.activated_at.isoformat() if t.activated_at else None,
             }
             for t, ind_code, db in rows
         ]
+
+    async def _schema_versions(self) -> dict[uuid.UUID, str | None]:
+        """The version left by each tenant's latest finished database update. Tenants never updated are absent."""
+        rows = await self._session.execute(
+            select(TenantMigrationRun.tenant_id, TenantMigrationRun.applied_revision)
+            .where(TenantMigrationRun.status == "completed")
+            .order_by(TenantMigrationRun.started_at.asc())
+        )
+        return {tenant_id: revision for tenant_id, revision in rows.all()}
 
     async def get_tenant_detail(self, tenant_id: uuid.UUID) -> dict:
         row = (
@@ -249,7 +259,7 @@ class PlatformAdminService:
             "suspension_reason": tenant.suspension_reason,
             "db_name": db_meta.db_name if db_meta else None,
             "db_active": db_meta.is_active if db_meta else False,
-            "schema_version": db_meta.schema_version if db_meta else None,
+            "schema_version": (await self._schema_versions()).get(tenant.id),
             "created_at": tenant.created_at.isoformat(),
             "activated_at": tenant.activated_at.isoformat() if tenant.activated_at else None,
             "lifecycle_events": [
@@ -416,6 +426,7 @@ class PlatformAdminService:
                 .limit(50)
             )
         ).all()
+        versions = await self._schema_versions()
         return {
             "databases": [
                 {
@@ -423,7 +434,7 @@ class PlatformAdminService:
                     "tenant_code": tcode,
                     "business_name": bname,
                     "db_name": db.db_name,
-                    "schema_version": db.schema_version,
+                    "schema_version": versions.get(db.tenant_id),
                     "is_active": db.is_active,
                 }
                 for db, tcode, bname in dbs

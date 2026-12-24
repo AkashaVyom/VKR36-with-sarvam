@@ -16,7 +16,7 @@ export const DEMO_WORKSPACES: WorkspaceSummary[] = [
     status: "active",
     city: "Guntur, AP",
     gstin: "37DEMO0001A1Z5",
-    dbName: "vkr36_tenant_demo_agro (Preview)",
+    dbName: "vkr36_tenant_demo_agro",
     lastActiveAt: "Preview Fixture",
   },
   {
@@ -27,7 +27,7 @@ export const DEMO_WORKSPACES: WorkspaceSummary[] = [
     status: "active",
     city: "Bhimavaram, AP",
     gstin: "37DEMO0002B1Z8",
-    dbName: "vkr36_tenant_demo_aqua (Preview)",
+    dbName: "vkr36_tenant_demo_aqua",
     lastActiveAt: "Preview Fixture",
   },
   {
@@ -38,7 +38,7 @@ export const DEMO_WORKSPACES: WorkspaceSummary[] = [
     status: "provisioning",
     city: "Hyderabad, TS",
     gstin: "36DEMO0003C1Z2",
-    dbName: "vkr36_tenant_demo_retail (Preview)",
+    dbName: "vkr36_tenant_demo_retail",
     lastActiveAt: "Preview Fixture",
   },
 ];
@@ -114,7 +114,7 @@ export const DEMO_ORDERS = [
     channel: "Sarvam Voice (Telugu)",
     items: 6,
     amountInr: 42800,
-    status: "Awaiting HITL Approval",
+    status: "Needs approval",
     date: "2026-12-13",
   },
   {
@@ -166,4 +166,3 @@ export const DEMO_LEDGER_ACCOUNTS = [
     status: "Payable",
   },
 ];
-

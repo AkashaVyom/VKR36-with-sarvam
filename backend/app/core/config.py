@@ -67,24 +67,22 @@ class Settings(BaseSettings):
     AUTH_COOKIE_SAMESITE: Literal["lax", "strict", "none"] = "lax"
     AUTH_CSRF_ENABLED: bool = True
 
-    EMAIL_PROVIDER: Literal["resend", "smtp", "test"] = "resend"
+    EMAIL_PROVIDER: Literal["resend", "test"] = "resend"
     EMAIL_ENABLED: bool = False
     RESEND_API_KEY: str = ""
     EMAIL_FROM: str = "VKR36 Security <no-reply@vkr36.akashavyom.in>"
     EMAIL_REPLY_TO: str = "support@akashavyom.in"
 
-    SMTP_HOST: str = ""
-    SMTP_PORT: int = Field(default=587, ge=1, le=65535)
-    SMTP_USERNAME: str = ""
-    SMTP_PASSWORD: str = Field(default="", repr=False)
-    SMTP_USE_TLS: bool = True
-    SMTP_USE_SSL: bool = False
-
     AUTH_RATE_LIMIT_ENABLED: bool = True
 
     # --- Sarvam AI (voice and language). Without a key, voice stays off and the ERP works normally. ---
     SARVAM_API_KEY: str = Field(default="", repr=False)
-    # Highest number of Sarvam requests one business can use in a day, whatever its own setting says.
+    # --- Google Gemini (voice and language). Used first when a business chooses "auto". ---
+    GEMINI_API_KEY: str = Field(default="", repr=False)
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+    GEMINI_TTS_MODEL: str = "gemini-3.8-flash-lite-tts"
+    # Highest number of AI requests (Gemini and Sarvam together) one business can use in a day,
+    # whatever its own setting says.
     SARVAM_DAILY_LIMIT_PER_BUSINESS: int = Field(default=200, ge=0, le=100_000)
 
     # --- Phase 04: Provisioning Capacity & Invitations ---

@@ -17,14 +17,29 @@ import {
 } from "@/lib/api/agent";
 import { cn, formatInr } from "@/lib/utilities/cn";
 import { AgentTalk, LANGUAGE_NAMES } from "./AgentTalk";
-import { BORDER, Field, LiveShell, Loaded, MUTED, Notice, PageHead, errorText, qty, useBusiness, useLoad } from "./shared";
+import { PublicPageSettings } from "./PublicPageSettings";
+import {
+  BORDER,
+  PANEL,
+  Field,
+  LiveShell,
+  Loaded,
+  MUTED,
+  Notice,
+  PageHead,
+  errorText,
+  qty,
+  useBusiness,
+  useLoad,
+} from "./shared";
 
-export type AgentTab = "talk" | "requests" | "conversations" | "shop" | "settings";
+export type AgentTab = "public" | "talk" | "requests" | "conversations" | "shop" | "settings";
 const TABS: { id: AgentTab; label: string }[] = [
   { id: "talk", label: "Talk to the agent" },
   { id: "requests", label: "Order requests" },
   { id: "conversations", label: "Conversations" },
   { id: "shop", label: "Shop information" },
+  { id: "public", label: "Customer page" },
   { id: "settings", label: "Settings" },
 ];
 const when = (value: string) => new Date(value).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
@@ -132,7 +147,12 @@ function Transcript({ conversation, onClose }: { conversation: Conversation; onC
   const api = useAgentApi();
   const state = useLoad(useCallback(() => api.messages(conversation.id), [api, conversation.id]));
   return (
-    <Dialog open onClose={onClose} title={when(conversation.created_at)} className="max-h-[85vh] max-w-2xl overflow-y-auto">
+    <Dialog
+      open
+      onClose={onClose}
+      title={when(conversation.created_at)}
+      className="max-h-[85vh] max-w-2xl overflow-y-auto"
+    >
       <Loaded state={state}>
         <ul className="space-y-3 text-sm">
           {state.data?.messages.map((m) => (
@@ -154,7 +174,11 @@ function Conversations() {
   const [error, setError] = useState<string | null>(null);
   const columns: ColumnDef<Conversation>[] = [
     { key: "created_at", header: "When", render: (c) => when(c.created_at) },
-    { key: "language", header: "Language", render: (c) => LANGUAGE_NAMES[c.language] },
+    {
+      key: "language",
+      header: "Language",
+      render: (c) => `${LANGUAGE_NAMES[c.language]}${c.channel === "public" ? ", customer page" : ""}`,
+    },
     { key: "summary", header: "Summary", render: (c) => c.summary || "No product or request" },
     {
       key: "needs_person",
@@ -219,7 +243,13 @@ function NoteForm({ note, onClose, onSaved }: { note?: ShopNote; onClose: () => 
         }}
       >
         <Field label="Topic">
-          <Input required maxLength={200} value={title} placeholder="Shop timings" onChange={(e) => setTitle(e.target.value)} />
+          <Input
+            required
+            maxLength={200}
+            value={title}
+            placeholder="Shop timings"
+            onChange={(e) => setTitle(e.target.value)}
+          />
         </Field>
         <Field label="What the agent may tell customers">
           <textarea
@@ -235,7 +265,12 @@ function NoteForm({ note, onClose, onSaved }: { note?: ShopNote; onClose: () => 
         {error && <Notice tone="error">{error}</Notice>}
         <div className="flex justify-end gap-2">
           {note && (
-            <Button type="button" variant="ghost" className="mr-auto" onClick={() => void finish(api.deleteNote(note.id))}>
+            <Button
+              type="button"
+              variant="ghost"
+              className="mr-auto"
+              onClick={() => void finish(api.deleteNote(note.id))}
+            >
               Delete
             </Button>
           )}
@@ -272,7 +307,7 @@ function ShopInformation() {
         {!list.data?.notes.length && <p className="text-sm">Nothing added yet.</p>}
         <ul className="grid gap-3 md:grid-cols-2">
           {list.data?.notes.map((n) => (
-            <li key={n.id} className={`rounded-lg border p-4 ${BORDER}`}>
+            <li key={n.id} className={`rounded-lg border p-4 ${BORDER} ${PANEL}`}>
               <div className="flex items-start justify-between gap-2">
                 <h2 className="font-semibold">{n.title}</h2>
                 {manage && (
@@ -333,7 +368,18 @@ function SettingsForm({ status, onChanged }: { status: AgentStatus; onChanged: (
           ))}
         </Select>
       </Field>
-      <Field label="Voice">
+      <Field label="AI service">
+        <Select
+          value={form.provider}
+          disabled={!manage}
+          onChange={(e) => setForm({ ...form, provider: e.target.value as AgentStatus["settings"]["provider"] })}
+        >
+          <option value="auto">Automatic: Gemini first, then Sarvam</option>
+          <option value="gemini">Gemini only{status.gemini_key ? "" : " (no key yet)"}</option>
+          <option value="sarvam">Sarvam only{status.sarvam_key ? "" : " (no key yet)"}</option>
+        </Select>
+      </Field>
+      <Field label="Sarvam voice">
         <Select value={form.voice} disabled={!manage} onChange={(e) => setForm({ ...form, voice: e.target.value })}>
           {["priya", "neha", "kavya", "ritu", "shubh", "rahul", "aditya", "vijay"].map((v) => (
             <option key={v} value={v}>
@@ -342,7 +388,7 @@ function SettingsForm({ status, onChanged }: { status: AgentStatus; onChanged: (
           ))}
         </Select>
       </Field>
-      <Field label="Most Sarvam requests per day">
+      <Field label="Most AI requests per day">
         <Input
           type="number"
           min={0}
@@ -380,7 +426,13 @@ function Agent({ initialTab }: { initialTab: AgentTab }) {
   return (
     <>
       <PageHead title="AI agent" hint="Answers customers from your live stock and prices.">
-        {s && <Badge tone={s.sarvam_ready ? "success" : "warning"}>{s.sarvam_ready ? "Sarvam key added" : "Voice off"}</Badge>}
+        {s && (
+          <Badge tone={s.voice_ready ? "success" : "warning"}>
+            {s.voice_ready
+              ? `${[s.gemini_key && "Gemini", s.sarvam_key && "Sarvam"].filter(Boolean).join(" + ")} is on`
+              : "Voice off"}
+          </Badge>
+        )}
       </PageHead>
       <nav className="flex flex-wrap gap-2" aria-label="AI agent sections">
         {TABS.map((t) => (
@@ -389,12 +441,7 @@ function Agent({ initialTab }: { initialTab: AgentTab }) {
             type="button"
             aria-current={tab === t.id ? "page" : undefined}
             onClick={() => setTab(t.id)}
-            className={cn(
-              "rounded-md px-3 py-1.5 text-sm font-medium",
-              tab === t.id
-                ? "bg-primary-brand text-white dark:bg-dark-accent dark:text-dark-on-accent"
-                : `bg-light-surface-container-low dark:bg-dark-surface-container ${MUTED}`
-            )}
+            className={cn("pill", tab === t.id && "pill-on")}
           >
             {t.label}
             {t.id === "requests" && s && s.pending_requests > 0 && ` (${s.pending_requests})`}
@@ -406,13 +453,18 @@ function Agent({ initialTab }: { initialTab: AgentTab }) {
           <>
             {tab === "talk" && (
               <>
-                {!s.sarvam_ready && (
-                  <Notice tone="error">
-                    Voice is off until SARVAM_API_KEY is added to the backend settings. Typing works now for product,
-                    price and order questions.
+                {!s.voice_ready && (
+                  <Notice tone="info">
+                    Voice is off, because no AI key is added yet. Typing already works for product, price and order
+                    questions. To turn voice on, add GEMINI_API_KEY or SARVAM_API_KEY to the server settings.
                   </Notice>
                 )}
-                <AgentTalk status={s} onChanged={status.reload} />
+                <AgentTalk
+                  api={api}
+                  voiceReady={s.voice_ready}
+                  firstLanguage={s.settings.language}
+                  onChanged={status.reload}
+                />
                 <p className={`text-xs ${MUTED}`}>
                   This is a browser test. Real phone calls need a phone number from a calling company and are not
                   connected yet.
@@ -422,6 +474,7 @@ function Agent({ initialTab }: { initialTab: AgentTab }) {
             {tab === "requests" && <Requests onChanged={status.reload} />}
             {tab === "conversations" && <Conversations />}
             {tab === "shop" && <ShopInformation />}
+            {tab === "public" && <PublicPageSettings />}
             {tab === "settings" && <SettingsForm status={s} onChanged={status.reload} />}
           </>
         )}

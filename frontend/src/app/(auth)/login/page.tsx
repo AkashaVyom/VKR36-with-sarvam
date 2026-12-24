@@ -17,8 +17,8 @@ import { useAuth } from "@/providers/AuthProvider";
 import { isSafeRedirectPath } from "@/components/auth/AuthGuard";
 
 const loginSchema = z.object({
-  email: z.string().email("Enter a valid business email address"),
-  password: z.string().min(1, "Password is required"),
+  email: z.string().email("Enter a valid email address"),
+  password: z.string().min(1, "Enter your password"),
   rememberMe: z.boolean().optional(),
 });
 
@@ -59,7 +59,7 @@ function LoginFormInner() {
           setNeedsVerification(true);
         }
       } else {
-        setErrorMsg("Unable to reach authentication service.");
+        setErrorMsg("VKR36 is not reachable. Check the internet and try again.");
       }
     }
   };
@@ -71,14 +71,14 @@ function LoginFormInner() {
           <Lock className="h-5 w-5 text-accent-brand" /> Sign in to VKR36
         </CardTitle>
         <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Access your isolated distributor workspace
+          Open your stock, bills and dues.
         </p>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div>
-            <label htmlFor="email" className="mb-1 block text-xs font-medium">
-              Work Email
+            <label htmlFor="email" className="mb-1.5 block text-[13px] font-medium">
+              Email
             </label>
             <Input
               id="email"
@@ -111,20 +111,20 @@ function LoginFormInner() {
 
           <label className="flex items-center gap-2 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <input type="checkbox" className="rounded border-light-outline-variant" {...register("rememberMe")} />
-            <span>Keep session active for 7 days on this device</span>
+            <span>Keep me signed in on this device for 7 days</span>
           </label>
 
           {errorMsg && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-md border border-error/40 bg-light-error-container p-3 text-xs text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container"
+              className="flex items-start gap-2 rounded-md bg-light-error-container p-3 text-sm text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <div className="space-y-1">
                 <p>{errorMsg}</p>
                 {needsVerification && (
                   <Link href="/verify-email" className="inline-block font-semibold underline">
-                    Go to Email Verification →
+                    Confirm my email
                   </Link>
                 )}
               </div>
@@ -132,14 +132,14 @@ function LoginFormInner() {
           )}
 
           <Button type="submit" className="w-full" disabled={isSubmitting}>
-            {isSubmitting ? "Signing in..." : "Sign In"}
+            {isSubmitting ? "Signing in…" : "Sign in"}
           </Button>
         </form>
 
         <div className="mt-5 border-t border-light-outline-variant pt-4 text-center text-xs text-light-on-surface-variant dark:border-dark-outline-variant dark:text-dark-on-surface-variant">
-          New distributor?{" "}
+          New here?{" "}
           <Link href="/register" className="font-medium text-accent-brand hover:underline">
-            Register your business
+            Create an account
           </Link>
         </div>
       </CardContent>

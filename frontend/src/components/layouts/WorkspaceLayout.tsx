@@ -1,41 +1,38 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
+  ArrowLeftRight,
+  BarChart3,
+  Bell,
+  BookOpen,
+  Bot,
+  ClipboardList,
   LayoutDashboard,
   Package,
-  Warehouse,
-  ShoppingCart,
-  BookOpen,
-  Users,
-  Truck,
-  ClipboardList,
-  Bot,
   PhoneCall,
-  BarChart3,
-  ShieldCheck,
-  Settings,
-  Bell,
-  Menu,
-  X,
   Search,
-  UserCircle,
-  ArrowLeftRight,
+  Settings,
+  ShieldCheck,
+  ShoppingCart,
+  Truck,
+  Users,
+  Warehouse,
+  type LucideIcon,
 } from "lucide-react";
-import { Vkr36Logo } from "@/components/shared/Vkr36Logo";
-import { LanguageSwitcher, ThemeToggle } from "@/components/navigation/NavigationControls";
-import { DemoDataBanner } from "@/components/feedback/FeedbackStates";
+import { AppFrame } from "./AppFrame";
 import { AuthGuard } from "@/components/auth/AuthGuard";
-import { Badge } from "@/components/ui/Badge";
-import { Input } from "@/components/ui/Input";
 import { getWorkspaceNavItems } from "@/config/navigation";
 import { getIndustryConfig } from "@/config/industries";
+import { DEMO_WORKSPACES } from "@/lib/demo/fixtures";
+import { isDemoModeEnabled } from "@/lib/api/client";
+import { employeesApi } from "@/lib/api/employees";
+import { useAuth } from "@/providers/AuthProvider";
 import { useI18n } from "@/providers/I18nProvider";
-import { cn } from "@/lib/utilities/cn";
 
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+const ICONS: Record<string, LucideIcon> = {
   LayoutDashboard,
   Package,
   Warehouse,
@@ -51,129 +48,122 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Settings,
 };
 
+interface Shop {
+  name: string;
+  industry: string;
+}
+/** Names already loaded in this visit, so the side menu does not blink between pages. */
+const known = new Map<string, Shop>();
+
+function useShop(workspaceId: string, given?: Shop): Shop | null {
+  const { status } = useAuth();
+  const [shop, setShop] = useState<Shop | null>(null);
+  const name = given?.name;
+  const industry = given?.industry;
+  useEffect(() => {
+    if (name && industry) {
+      known.set(workspaceId, { name, industry });
+      return;
+    }
+    if (isDemoModeEnabled() || status !== "authenticated") return;
+    let live = true;
+    employeesApi
+      .getTenantProfile(workspaceId)
+      .then(({ data }) => {
+        const loaded = { name: data.display_name, industry: data.industry_code.toLowerCase() };
+        known.set(workspaceId, loaded);
+        if (live) setShop(loaded);
+      })
+      .catch(() => undefined); // the page itself shows what went wrong
+    return () => {
+      live = false;
+    };
+  }, [workspaceId, status, name, industry]);
+  if (given) return given;
+  if (isDemoModeEnabled()) return DEMO_WORKSPACES.find((w) => w.id === workspaceId) ?? DEMO_WORKSPACES[0] ?? null;
+  return shop ?? known.get(workspaceId) ?? null;
+}
+
 export function WorkspaceLayout({
   workspaceId,
-  industry = "agro",
-  workspaceName = "Sri Lakshmi Agro Distributors",
+  industry,
+  workspaceName,
   children,
 }: {
   workspaceId: string;
+  /** Leave both out to load them for this workspace. */
   industry?: string;
   workspaceName?: string;
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
   const { t } = useI18n();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const navItems = getWorkspaceNavItems(workspaceId);
-  const industryCfg = getIndustryConfig(industry);
-
-  const sidebarContent = (
-    <div className="flex h-full flex-col bg-primary-brand text-slate-200">
-      <div className="flex h-16 items-center justify-between border-b border-slate-700/60 px-4">
-        <Vkr36Logo href={`/workspace/${workspaceId}/dashboard`} inverted />
-        <button
-          type="button"
-          className="rounded p-1 text-slate-300 md:hidden"
-          onClick={() => setSidebarOpen(false)}
-          aria-label="Close sidebar"
-        >
-          <X className="h-5 w-5" />
-        </button>
-      </div>
-      <div className="border-b border-slate-700/60 px-4 py-3">
-        <p className="truncate text-xs font-semibold text-white">{workspaceName}</p>
-        <div className="mt-1.5 flex items-center justify-between gap-2">
-          <Badge tone="accent" className="text-[10px]">{industryCfg.name}</Badge>
-          <Link href="/workspaces" className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white">
-            <ArrowLeftRight className="h-3 w-3" /> Switch
-          </Link>
-        </div>
-      </div>
-      <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-3" aria-label="Workspace Navigation">
-        {navItems.map((item) => {
-          const Icon = ICON_MAP[item.iconName] ?? LayoutDashboard;
-          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setSidebarOpen(false)}
-              className={cn(
-                "flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                active ? "bg-accent-brand text-white" : "text-slate-300 hover:bg-slate-800 hover:text-white"
-              )}
-            >
-              <span className="flex items-center gap-2.5 truncate">
-                <Icon className="h-4 w-4 shrink-0" />
-                <span className="truncate">{t(item.labelKey, item.fallbackLabel)}</span>
-              </span>
-              {item.badge && (
-                <span className="rounded bg-slate-700 px-1.5 py-0.5 text-[10px] font-semibold text-slate-200">
-                  {item.badge}
-                </span>
-              )}
-            </Link>
-          );
-        })}
-      </nav>
-    </div>
-  );
+  const router = useRouter();
+  const [query, setQuery] = useState("");
+  const shop = useShop(workspaceId, workspaceName && industry ? { name: workspaceName, industry } : undefined);
+  const base = `/workspace/${workspaceId}`;
 
   return (
     <AuthGuard>
-      <div className="flex min-h-screen flex-col bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface">
-      <DemoDataBanner />
-      <div className="flex flex-1">
-        <aside className="hidden w-64 shrink-0 md:block">{sidebarContent}</aside>
-
-        {sidebarOpen && (
-          <div className="fixed inset-0 z-50 flex md:hidden">
-            <div className="w-64">{sidebarContent}</div>
-            <div className="flex-1 bg-black/50" onClick={() => setSidebarOpen(false)} />
-          </div>
-        )}
-
-        <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-light-outline-variant bg-light-surface-container-lowest px-4 sm:px-6 dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
-            <div className="flex flex-1 items-center gap-3">
-              <button
-                type="button"
-                className="rounded-md p-1.5 text-light-on-surface-variant hover:bg-light-surface-container-low md:hidden dark:text-dark-on-surface-variant"
-                onClick={() => setSidebarOpen(true)}
-                aria-label="Open menu"
-              >
-                <Menu className="h-5 w-5" />
-              </button>
-              <div className="relative hidden max-w-sm flex-1 sm:block">
-                <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-light-outline" />
-                <Input placeholder={t("common.searchPlaceholder")} className="pl-8" />
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <LanguageSwitcher />
-              <ThemeToggle />
+      <AppFrame
+        home={`${base}/dashboard`}
+        profileHref={`${base}/profile`}
+        menuLabel="Workspace menu"
+        items={getWorkspaceNavItems(workspaceId).map((item) => ({
+          href: item.href,
+          label: t(item.labelKey, item.fallbackLabel),
+          icon: ICONS[item.iconName] ?? LayoutDashboard,
+          also: item.also,
+        }))}
+        top={
+          <>
+            <p className="truncate text-sm font-semibold text-white" title={shop?.name}>
+              {shop?.name ?? "…"}
+            </p>
+            <div className="mt-1.5 flex items-center justify-between gap-2 text-xs">
+              <span className="text-dark-accent">{shop ? getIndustryConfig(shop.industry).name : " "}</span>
               <Link
-                href={`/workspace/${workspaceId}/notifications`}
-                className="rounded-md p-2 text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container"
-                aria-label="Notifications"
+                href="/workspaces"
+                className="inline-flex min-h-8 items-center gap-1 text-slate-300 hover:text-white"
               >
-                <Bell className="h-4 w-4" />
-              </Link>
-              <Link
-                href={`/workspace/${workspaceId}/profile`}
-                className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"
-              >
-                <UserCircle className="h-4 w-4" />
-                <span className="hidden sm:inline">Owner</span>
+                <ArrowLeftRight className="h-3.5 w-3.5" /> {t("nav.switch", "Switch")}
               </Link>
             </div>
-          </header>
-          <main className="flex-1 p-4 sm:p-6">{children}</main>
-        </div>
-      </div>
-    </div>
+          </>
+        }
+        tools={
+          <>
+            <form
+              role="search"
+              className="relative hidden w-full max-w-sm sm:block"
+              onSubmit={(e) => {
+                e.preventDefault();
+                router.push(`${base}/products?q=${encodeURIComponent(query.trim())}`);
+              }}
+            >
+              <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                maxLength={100}
+                aria-label={t("common.searchPlaceholder")}
+                placeholder={t("common.searchPlaceholder")}
+                className="h-10 w-full rounded-md border border-[#263657] bg-white/[0.06] pl-9 pr-3 text-sm text-white placeholder:text-slate-400"
+              />
+            </form>
+            <Link
+              href={`${base}/inventory`}
+              className="ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-md text-slate-300 hover:bg-white/10 hover:text-white"
+              aria-label={t("nav.alerts", "Stock alerts")}
+              title={t("nav.alerts", "Stock alerts")}
+            >
+              <Bell className="h-[18px] w-[18px]" />
+            </Link>
+          </>
+        }
+      >
+        {children}
+      </AppFrame>
     </AuthGuard>
   );
 }
-

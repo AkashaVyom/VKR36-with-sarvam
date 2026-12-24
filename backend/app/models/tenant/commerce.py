@@ -174,6 +174,8 @@ class Sale(_DocumentMixin, TenantBase):
     __tablename__ = "sales"
 
     customer_id: Mapped[uuid.UUID | None] = _fk("customers.id", nullable=True)
+    # `total` is what the customer owes, after this discount.
+    discount: Mapped[Decimal] = mapped_column(Money, default=Decimal("0"), server_default="0", nullable=False)
     items: Mapped[list["SaleItem"]] = relationship(lazy="selectin", order_by="SaleItem.line_no")
 
 

@@ -10,9 +10,10 @@ import type { Batch, DocumentDetail, DocumentKind, Party, Product, ScanMatch } f
 import { formatInr } from "@/lib/utilities/cn";
 import { PartyForm } from "./LiveParties";
 import { PhoneScanner } from "./PhoneScanner";
+import { PaymentPanel, cents, emptyPayment, type PaymentDraft } from "./Payments";
 import { ProductForm } from "./ProductForm";
 import { ProductPicker } from "./ProductPicker";
-import { BORDER, Field, MUTED, Notice, PageHead, day, errorText, qty, useBusiness, useLoad } from "./shared";
+import { BORDER, Field, MUTED, Notice, PageHead, day, errorText, newKey, qty, useBusiness, useLoad } from "./shared";
 
 interface Line {
   key: string;
@@ -66,6 +67,7 @@ export function DocumentEditor({
   const [partyId, setPartyId] = useState("");
   const [invoiceNo, setInvoiceNo] = useState("");
   const [note, setNote] = useState("");
+  const [payment, setPayment] = useState<PaymentDraft>(emptyPayment);
   const [unknown, setUnknown] = useState<string[]>([]);
   const [creating, setCreating] = useState<string | null>(null);
   const [addingParty, setAddingParty] = useState(false);
@@ -107,7 +109,8 @@ export function DocumentEditor({
   const noteUnknown = useCallback((code: string) => setUnknown((c) => (c.includes(code) ? c : [...c, code])), []);
   const patch = (key: string, change: Partial<Line>) =>
     setLines((c) => c.map((l) => (l.key === key ? { ...l, ...change } : l)));
-  const total = lines.reduce((sum, l) => sum + Number(l.qty || 0) * Number(l.price || 0), 0);
+  const subtotal = lines.reduce((sum, l) => sum + cents(Number(l.qty || 0) * Number(l.price || 0)), 0) / 100;
+  const total = buying ? subtotal : (cents(subtotal) - cents(payment.discount)) / 100;
 
   async function link(code: string, product: Product) {
     try {
@@ -133,6 +136,13 @@ export function DocumentEditor({
       );
       if (missing) return setError(`Enter the batch and expiry for ${missing.product.name}.`);
     }
+    const paying = payment.lines.filter((l) => Number(l.amount) > 0);
+    if (!buying) {
+      const due = cents(total) - paying.reduce((sum, l) => sum + cents(l.amount), 0);
+      if (total < 0) return setError("The discount is more than the bill.");
+      if (due < 0) return setError("The payments are more than the bill total.");
+      if (due > 0 && !partyId) return setError("Choose a customer to leave part of the bill unpaid.");
+    }
     setBusy(true);
     try {
       const items = lines.map((l) => ({
@@ -147,7 +157,11 @@ export function DocumentEditor({
         items,
         ...(buying
           ? { supplier_id: partyId, supplier_invoice_no: invoiceNo || null }
-          : { customer_id: partyId || null }),
+          : {
+              customer_id: partyId || null,
+              discount: payment.discount || "0",
+              payments: paying.map((l) => ({ method: l.method, amount: l.amount, reference: l.reference || null })),
+            }),
       });
       onSaved((result.purchase ?? result.sale)!);
     } catch (e) {
@@ -300,6 +314,8 @@ export function DocumentEditor({
         </ul>
       )}
 
+      {!buying && lines.length > 0 && <PaymentPanel subtotal={subtotal} draft={payment} onChange={setPayment} />}
+
       <Field label="Note">
         <Input value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} />
       </Field>
@@ -342,8 +358,4 @@ export function DocumentEditor({
       )}
     </>
   );
-}
-
-function newKey(): string {
-  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
 }

@@ -61,6 +61,7 @@ desktop.ini
 # --- Logs & Temp ---
 *.log
 logs/
+!frontend/src/**/logs/
 tmp/
 temp/
 
@@ -72,3 +73,8 @@ temp/
 .open-next/
 .wrangler/
 .dev.vars*
+
+# --- Build and test leftovers ---
+*.tsbuildinfo
+test-results/
+playwright-report/

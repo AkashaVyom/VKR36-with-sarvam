@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
+import { roleName, statusName } from "@/config/roles";
 import { ApiClientError } from "@/lib/api/client";
 import { employeesApi, type EmployeeItem, type InvitationItem } from "@/lib/api/employees";
 
@@ -31,7 +32,7 @@ export default function EmployeesPage({ params }: { params: Promise<{ workspaceI
       setEmployees(empRes.data.employees);
       setInvitations(invRes.data.invitations);
     } catch (err) {
-      setErrorMsg(err instanceof ApiClientError ? err.message : "Failed to load team directory.");
+      setErrorMsg(err instanceof ApiClientError ? err.message : "The team could not be loaded.");
     }
   }, [workspaceId]);
 
@@ -48,10 +49,10 @@ export default function EmployeesPage({ params }: { params: Promise<{ workspaceI
     try {
       await employeesApi.createInvitation(workspaceId, { email: inviteEmail.trim(), role_code: inviteRole });
       setInviteEmail("");
-      setStatusMsg("Invitation created and queued.");
+      setStatusMsg("Invitation created.");
       await load();
     } catch (err) {
-      setErrorMsg(err instanceof ApiClientError ? err.message : "Failed to create invitation.");
+      setErrorMsg(err instanceof ApiClientError ? err.message : "The invitation could not be created.");
     } finally {
       setBusy(false);
     }
@@ -76,32 +77,40 @@ export default function EmployeesPage({ params }: { params: Promise<{ workspaceI
     <WorkspaceLayout workspaceId={workspaceId}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold">Team & Access Management</h1>
+          <h1 className="text-2xl font-semibold sm:text-3xl">Team</h1>
           <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Invite employees, manage workspace roles, and enforce membership access controls.
+            Invite people and choose what they can do.
           </p>
         </div>
 
         {errorMsg && (
-          <div className="flex items-center gap-2 rounded border border-danger/40 bg-danger/10 p-3 text-xs text-danger">
+          <div role="alert" className="flex items-center gap-2 rounded-md bg-light-error-container p-3 text-sm text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container">
             <ShieldAlert className="h-4 w-4 shrink-0" /> {errorMsg}
           </div>
         )}
         {statusMsg && (
-          <div className="rounded border border-success/40 bg-success/10 p-3 text-xs text-success">{statusMsg}</div>
+          <div
+            role="status"
+            className="rounded-md bg-light-success-container p-3 text-sm text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container"
+          >
+            {statusMsg}
+          </div>
         )}
 
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <MailPlus className="h-4 w-4 text-accent-brand" /> Invite Team Member
+              <MailPlus className="h-4 w-4 text-accent-brand" /> Invite someone
             </CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleInvite} className="flex flex-wrap items-end gap-3">
               <div className="min-w-[220px] flex-1">
-                <label className="mb-1 block text-xs font-medium">Employee Email *</label>
+                <label htmlFor="f-email" className="mb-1.5 block text-[13px] font-medium">
+                  Email *
+                </label>
                 <Input
+                  id="f-email"
                   type="email"
                   required
                   value={inviteEmail}
@@ -110,21 +119,24 @@ export default function EmployeesPage({ params }: { params: Promise<{ workspaceI
                 />
               </div>
               <div className="w-48">
-                <label className="mb-1 block text-xs font-medium">Workspace Role</label>
+                <label htmlFor="f-role" className="mb-1.5 block text-[13px] font-medium">
+                  Role
+                </label>
                 <select
+                  id="f-role"
                   value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value)}
-                  className="h-10 w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-sm dark:border-dark-outline-variant dark:bg-dark-surface-container"
+                  className="h-10 w-full rounded-md border border-light-surface-container-high bg-light-surface-container-lowest px-3 text-base dark:border-[#33415a] dark:bg-dark-surface-container-lowest sm:text-sm"
                 >
                   {ROLES.map((r) => (
                     <option key={r} value={r}>
-                      {r.replace("_", " ").toUpperCase()}
+                      {roleName(r)}
                     </option>
                   ))}
                 </select>
               </div>
               <Button type="submit" disabled={busy}>
-                Send Invitation
+                Send invitation
               </Button>
             </form>
           </CardContent>
@@ -132,29 +144,32 @@ export default function EmployeesPage({ params }: { params: Promise<{ workspaceI
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Active & Suspended Members ({employees.length})</CardTitle>
+            <CardTitle className="text-base">Members ({employees.length})</CardTitle>
           </CardHeader>
           <CardContent className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-light-outline-variant dark:border-dark-outline-variant">
-                  <th className="py-2 pr-3">Name</th>
-                  <th className="py-2 pr-3">Email</th>
-                  <th className="py-2 pr-3">Role</th>
-                  <th className="py-2 pr-3">Status</th>
-                  <th className="py-2">Actions</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Name</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Email</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Role</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Status</th>
+                  <th className="whitespace-nowrap py-2 text-[13px] font-medium">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {employees.map((emp) => (
-                  <tr key={emp.membership_id} className="border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
-                    <td className="py-2.5 pr-3 font-medium">{emp.full_name}</td>
-                    <td className="py-2.5 pr-3">{emp.email}</td>
-                    <td className="py-2.5 pr-3">
-                      <Badge tone="primary">{emp.role_code}</Badge>
+                  <tr
+                    key={emp.membership_id}
+                    className="border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50"
+                  >
+                    <td className="py-2.5 pr-4 font-medium">{emp.full_name}</td>
+                    <td className="py-2.5 pr-4">{emp.email}</td>
+                    <td className="py-2.5 pr-4">
+                      <Badge tone="primary">{roleName(emp.role_code)}</Badge>
                     </td>
-                    <td className="py-2.5 pr-3">
-                      <Badge tone={emp.status === "active" ? "success" : "warning"}>{emp.status}</Badge>
+                    <td className="py-2.5 pr-4">
+                      <Badge tone={emp.status === "active" ? "success" : "warning"}>{statusName(emp.status)}</Badge>
                     </td>
                     <td className="flex flex-wrap gap-1.5 py-2.5">
                       {emp.role_code !== "business_owner" && (
@@ -167,7 +182,7 @@ export default function EmployeesPage({ params }: { params: Promise<{ workspaceI
                               onClick={() =>
                                 runAction(
                                   () => employeesApi.suspendEmployee(workspaceId, emp.membership_id),
-                                  "Member suspended."
+                                  "Member suspended.",
                                 )
                               }
                             >
@@ -181,7 +196,7 @@ export default function EmployeesPage({ params }: { params: Promise<{ workspaceI
                               onClick={() =>
                                 runAction(
                                   () => employeesApi.reactivateEmployee(workspaceId, emp.membership_id),
-                                  "Member reactivated."
+                                  "Member reactivated.",
                                 )
                               }
                             >
@@ -200,11 +215,11 @@ export default function EmployeesPage({ params }: { params: Promise<{ workspaceI
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Pending & Past Invitations ({invitations.length})</CardTitle>
+            <CardTitle className="text-base">Invitations ({invitations.length})</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-xs">
             {invitations.length === 0 ? (
-              <p className="text-light-on-surface-variant">No invitations issued yet.</p>
+              <p className="text-light-on-surface-variant dark:text-dark-on-surface-variant">No invitations yet.</p>
             ) : (
               invitations.map((inv) => (
                 <div
@@ -213,10 +228,14 @@ export default function EmployeesPage({ params }: { params: Promise<{ workspaceI
                 >
                   <div>
                     <span className="font-medium">{inv.email}</span>{" "}
-                    <Badge tone="primary" className="ml-1">{inv.role_code}</Badge>
+                    <Badge tone="primary" className="ml-1">
+                      {roleName(inv.role_code)}
+                    </Badge>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge tone={inv.status === "accepted" ? "success" : inv.status === "pending" ? "warning" : "error"}>
+                    <Badge
+                      tone={inv.status === "accepted" ? "success" : inv.status === "pending" ? "warning" : "error"}
+                    >
                       {inv.status}
                     </Badge>
                     {inv.status === "pending" && (

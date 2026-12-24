@@ -27,7 +27,7 @@ export function DataTable<T extends { id: string }>({
   columns,
   pageSize = 8,
   emptyTitle = "No records found",
-  emptyDescription = "Adjust your filters or wait for Phase 02+ backend sync.",
+  emptyDescription = "Try a different search.",
 }: DataTableProps<T>) {
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [sortAsc, setSortAsc] = useState(true);
@@ -55,12 +55,12 @@ export function DataTable<T extends { id: string }>({
     <div className="overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">
-          <thead className="border-b border-light-outline-variant bg-light-surface-container-low/70 text-xs uppercase tracking-wider text-light-on-surface-variant dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant">
+          <thead className="border-b border-light-outline-variant bg-light-surface-container-low text-[13px] text-light-on-surface-variant dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant">
             <tr>
               {columns.map((col) => (
                 <th
                   key={String(col.key)}
-                  className={cn("px-4 py-3 font-semibold", col.align === "right" && "text-right")}
+                  className={cn("whitespace-nowrap px-4 py-3 font-medium", col.align === "right" && "text-right")}
                 >
                   {col.sortable ? (
                     <button
@@ -73,7 +73,7 @@ export function DataTable<T extends { id: string }>({
                           setSortAsc(true);
                         }
                       }}
-                      className="inline-flex items-center gap-1 hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                      className="inline-flex min-h-6 items-center gap-1 hover:text-light-on-surface dark:hover:text-dark-on-surface"
                     >
                       <span>{col.header}</span>
                       <ArrowUpDown className="h-3 w-3" />
@@ -96,12 +96,10 @@ export function DataTable<T extends { id: string }>({
                     key={String(col.key)}
                     className={cn(
                       "px-4 py-3 text-light-on-surface dark:text-dark-on-surface",
-                      col.align === "right" && "text-right tabular-nums"
+                      col.align === "right" && "text-right tabular-nums",
                     )}
                   >
-                    {col.render
-                      ? col.render(row)
-                      : String((row as Record<string, unknown>)[String(col.key)] ?? "—")}
+                    {col.render ? col.render(row) : String((row as Record<string, unknown>)[String(col.key)] ?? "—")}
                   </td>
                 ))}
               </tr>
@@ -113,4 +111,3 @@ export function DataTable<T extends { id: string }>({
     </div>
   );
 }
-

@@ -13,8 +13,8 @@
 
 ## Not built yet
 
-GST calculation and tax invoices, payments and ledgers, part returns, separate warehouses
-and real phone calls. The Credit Ledger and Analytics screens are still previews.
+GST calculation and tax invoices, part returns, separate warehouses
+and real phone calls. The Analytics screens are still previews.
 
 ## Run it on Windows
 

@@ -2,62 +2,95 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Vkr36Logo } from "@/components/shared/Vkr36Logo";
 import { LanguageSwitcher, ThemeToggle } from "@/components/navigation/NavigationControls";
-import { Button } from "@/components/ui/Button";
+import { buttonClass } from "@/components/ui/Button";
+import { useAuth } from "@/providers/AuthProvider";
 import { useI18n } from "@/providers/I18nProvider";
+import { cn } from "@/lib/utilities/cn";
+
+const AKVL = "https://akashavyomlabs.vercel.app";
 
 export function PublicLayout({ children }: { children: React.ReactNode }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const { t } = useI18n();
+  const { status } = useAuth();
+  const pathname = usePathname();
+  const links = [
+    { href: "/", label: t("nav.home") },
+    { href: "/solutions/agro", label: t("nav.agro") },
+    { href: "/solutions/aqua", label: t("nav.aqua") },
+    { href: "/solutions/retail", label: t("nav.retail") },
+    { href: "/ai-calling", label: t("nav.ai") },
+  ];
+  const account = (
+    <>
+      {status === "authenticated" ? (
+        <Link href="/workspaces" className={buttonClass({ size: "sm" })}>
+          {t("nav.myShops")}
+        </Link>
+      ) : (
+        <>
+          <Link href="/login" className={buttonClass({ size: "sm", variant: "outline" })}>
+            {t("nav.login")}
+          </Link>
+          <Link href="/register" className={buttonClass({ size: "sm" })}>
+            {t("nav.getStarted")}
+          </Link>
+        </>
+      )}
+    </>
+  );
 
   return (
-    <div className="flex min-h-screen flex-col bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface">
-      <header className="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface-container-lowest/95 backdrop-blur dark:border-dark-outline-variant dark:bg-dark-surface-container-low/95">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Vkr36Logo href="/" showTagline />
-          <nav className="hidden items-center gap-5 text-sm font-medium lg:flex" aria-label="Primary">
-            <Link href="/" className="hover:text-accent-brand">{t("nav.home")}</Link>
-            <Link href="/solutions/agro" className="hover:text-accent-brand">Agro</Link>
-            <Link href="/solutions/aqua" className="hover:text-accent-brand">Aqua</Link>
-            <Link href="/solutions/retail" className="hover:text-accent-brand">Retail</Link>
-            <Link href="/ai-calling" className="hover:text-accent-brand">{t("nav.aiCalling")}</Link>
-            <Link href="/workspaces" className="hover:text-accent-brand">Workspaces</Link>
+    <div className="flex min-h-screen flex-col">
+      <header className="dark sticky top-0 z-40 border-b border-navy-line bg-navy text-slate-100">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Vkr36Logo href="/" />
+          <nav className="hidden items-center gap-6 text-sm font-medium lg:flex" aria-label="Main">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={pathname === l.href ? "page" : undefined}
+                className={cn("text-slate-300 hover:text-white", pathname === l.href && "text-dark-accent")}
+              >
+                {l.label}
+              </Link>
+            ))}
           </nav>
           <div className="hidden items-center gap-2 lg:flex">
             <LanguageSwitcher />
             <ThemeToggle />
-            <Link href="/login">
-              <Button variant="outline" size="sm">{t("nav.login")}</Button>
-            </Link>
-            <Link href="/register">
-              <Button variant="primary" size="sm">{t("nav.getStarted")}</Button>
-            </Link>
+            {account}
           </div>
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-1 lg:hidden">
             <ThemeToggle />
-            <Button variant="ghost" size="icon" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
+            <button
+              type="button"
+              onClick={() => setOpen(!open)}
+              aria-expanded={open}
+              aria-label="Toggle menu"
+              className="grid h-10 w-10 place-items-center rounded-md hover:bg-white/10"
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
-        {mobileOpen && (
-          <div className="border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-4 lg:hidden dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
-            <div className="flex flex-col gap-3 text-sm font-medium">
-              <Link href="/" onClick={() => setMobileOpen(false)}>{t("nav.home")}</Link>
-              <Link href="/solutions/agro" onClick={() => setMobileOpen(false)}>Agro Solution</Link>
-              <Link href="/solutions/aqua" onClick={() => setMobileOpen(false)}>Aqua Solution</Link>
-              <Link href="/solutions/retail" onClick={() => setMobileOpen(false)}>Retail Solution</Link>
-              <Link href="/ai-calling" onClick={() => setMobileOpen(false)}>{t("nav.aiCalling")}</Link>
-              <Link href="/workspaces" onClick={() => setMobileOpen(false)}>Workspaces</Link>
-              <div className="flex items-center justify-between pt-2">
-                <LanguageSwitcher />
-                <div className="flex gap-2">
-                  <Link href="/login"><Button variant="outline" size="sm">{t("nav.login")}</Button></Link>
-                  <Link href="/register"><Button size="sm">{t("nav.getStarted")}</Button></Link>
-                </div>
-              </div>
+        {open && (
+          <div className="border-t border-navy-line px-4 pb-5 pt-2 lg:hidden">
+            <nav aria-label="Main, phone" className="flex flex-col text-[15px] font-medium">
+              {links.map((l) => (
+                <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center">
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <LanguageSwitcher />
+              <div className="flex gap-2">{account}</div>
             </div>
           </div>
         )}
@@ -65,42 +98,46 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-light-outline-variant bg-primary-brand py-10 text-slate-200 dark:border-dark-outline-variant">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <footer className="dark border-t border-navy-line bg-navy py-12 text-slate-300">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:px-8">
           <div>
-            <Vkr36Logo href="/" inverted showTagline />
-            <p className="mt-3 text-xs leading-relaxed text-slate-300">
-              Intelligence for Every Business. Multi-tenant distribution management by AkashaVyom Labs.
-            </p>
+            <Vkr36Logo href="/" showTagline />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed">{t("site.footer")}</p>
           </div>
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-white">Industries</h4>
-            <ul className="mt-3 space-y-2 text-xs text-slate-300">
-              <li><Link href="/solutions/agro" className="hover:text-white">VKR36 Agro (Pesticides)</Link></li>
-              <li><Link href="/solutions/aqua" className="hover:text-white">VKR36 Aqua (Aquaculture)</Link></li>
-              <li><Link href="/solutions/retail" className="hover:text-white">VKR36 Retail (Kirana / FMCG)</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-white">Platform</h4>
-            <ul className="mt-3 space-y-2 text-xs text-slate-300">
-              <li><Link href="/ai-calling" className="hover:text-white">Sarvam AI Calling</Link></li>
-              <li><Link href="/workspaces" className="hover:text-white">Workspace Portal</Link></li>
-              <li><Link href="/platform/dashboard" className="hover:text-white">Platform Super Admin</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-white">Governance</h4>
-            <p className="mt-3 text-xs text-slate-300">
-              Dedicated PostgreSQL database per tenant, JWT + RBAC, and human-approved AI execution.
-            </p>
-          </div>
+          <FooterList title={t("nav.solutions")}>
+            <Link href="/solutions/agro">VKR36 Agro</Link>
+            <Link href="/solutions/aqua">VKR36 Aqua</Link>
+            <Link href="/solutions/retail">VKR36 Retail</Link>
+          </FooterList>
+          <FooterList title="VKR36">
+            <Link href="/ai-calling">{t("nav.ai")}</Link>
+            <Link href="/login">{t("nav.login")}</Link>
+            <Link href="/register">{t("nav.getStarted")}</Link>
+          </FooterList>
+          <FooterList title="AkashaVyom Labs">
+            <a href={`${AKVL}/`}>{t("nav.home")}</a>
+            <a href={`${AKVL}/privacy/`}>{t("site.privacy")}</a>
+            <a href={`${AKVL}/terms/`}>{t("site.terms")}</a>
+            <a href={`${AKVL}/contact/`}>{t("site.contact")}</a>
+          </FooterList>
         </div>
-        <div className="mx-auto mt-8 max-w-7xl border-t border-slate-700/60 px-4 pt-6 text-xs text-slate-400 sm:px-6 lg:px-8">
-          © 2026 AkashaVyom Labs. VKR36 — Phase 01 Master Frontend.
-        </div>
+        <p className="mx-auto mt-10 max-w-7xl border-t border-navy-line px-4 pt-6 text-xs text-slate-400 sm:px-6 lg:px-8">
+          © 2026 AkashaVyom Labs
+        </p>
       </footer>
     </div>
   );
 }
 
+function FooterList({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h2 className="text-sm font-semibold text-white">{title}</h2>
+      <ul className="mt-3 space-y-1 text-sm">
+        {React.Children.map(children, (child) => (
+          <li className="flex min-h-8 items-center [&>a:hover]:text-white">{child}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}

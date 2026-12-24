@@ -21,39 +21,30 @@ export function AiWorkspaceLayout({
   const tabs =
     mode === "ai"
       ? [
-          { label: "Copilot", href: base },
+          { label: "Chat", href: base },
           { label: "Agents", href: `${base}/agents` },
           { label: "Workflows", href: `${base}/workflows` },
-          { label: "HITL Approvals", href: `${base}/approvals` },
-          { label: "FastMCP Tools", href: `${base}/tools` },
-          { label: "Knowledge (RAG)", href: `${base}/knowledge` },
-          { label: "Audit Logs", href: `${base}/logs` },
+          { label: "Approvals", href: `${base}/approvals` },
+          { label: "Tools", href: `${base}/tools` },
+          { label: "Shop information", href: `${base}/knowledge` },
+          { label: "Activity log", href: `${base}/logs` },
         ]
       : [
           { label: "Overview", href: base },
-          { label: "Live Monitor", href: `${base}/live` },
+          { label: "Live", href: `${base}/live` },
           { label: "Voice Agents", href: `${base}/agents` },
           { label: "Call History", href: `${base}/history` },
           { label: "Scheduled", href: `${base}/scheduled` },
-          { label: "Usage & Budget", href: `${base}/usage` },
+          { label: "Usage", href: `${base}/usage` },
         ];
 
   return (
     <WorkspaceLayout workspaceId={workspaceId}>
-      <div className="mb-6 flex flex-wrap gap-2 border-b border-light-outline-variant pb-3 dark:border-dark-outline-variant">
+      <div className="mb-6 flex flex-wrap gap-2">
         {tabs.map((tab) => {
           const active = pathname === tab.href;
           return (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              className={cn(
-                "rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-                active
-                  ? "bg-primary-brand text-white dark:bg-dark-accent dark:text-dark-on-accent"
-                  : "bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container dark:bg-dark-surface-container dark:text-dark-on-surface-variant"
-              )}
-            >
+            <Link key={tab.href} href={tab.href} className={cn("pill", active && "pill-on")}>
               {tab.label}
             </Link>
           );
@@ -63,4 +54,3 @@ export function AiWorkspaceLayout({
     </WorkspaceLayout>
   );
 }
-

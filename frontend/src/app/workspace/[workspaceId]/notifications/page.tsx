@@ -6,10 +6,9 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
   return (
     <WorkspaceSupportingView
       workspaceId={workspaceId}
-      title="Notifications & Alerts"
-      description="Low stock, near-expiry batch, overdue credit, and HITL approval notifications."
-      plannedEndpoint="/api/v1/notifications"
+      title="Notifications are not ready yet"
+      description="Low stock and stock that expires soon are already listed on their own page."
+      links={[{ href: `/workspace/${workspaceId}/inventory`, label: "Open stock alerts" }]}
     />
   );
 }
-

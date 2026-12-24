@@ -1,7 +1,5 @@
 """AI agent API: talk to the agent, review order requests, and manage shop information."""
 
-import base64
-import binascii
 import uuid
 from datetime import UTC, datetime
 from typing import Literal
@@ -10,36 +8,19 @@ from fastapi import APIRouter, Depends, status
 from pydantic import Field
 from sqlalchemy import func, select
 
-from app.ai_engine.agent import Reply, Turn, get_agent_settings, respond, shop_name, use_allowance
-from app.ai_engine.phrases import say
+from app.ai_engine import turns
+from app.ai_engine.agent import get_agent_settings
+from app.ai_engine.turns import Language, StartBody, TextBody, VoiceBody
 from app.core.config import get_settings
-from app.core.exceptions import ConflictError, NotFoundError, ValidationFailure, Vkr36Error
+from app.core.exceptions import ConflictError, NotFoundError
 from app.models.tenant.agent import AgentConversation, AgentMessage, AgentSettings, AgentUsage, OrderRequest, ShopNote
 from app.models.tenant.commerce import Customer, Product
 from app.sales.router import SaleCreate, SaleLine, create_sale
 from app.schemas.fields import StrictModel
 from app.tenancy.access import TenantAccess, business_today, ok, tenant_access
-from app.voice_engine import sarvam
+from app.voice_engine import gemini, provider, sarvam
 
 router = APIRouter(prefix="/tenants/{tenant_code}/agent", tags=["AI Agent"])
-
-Language = Literal["te", "hi", "en"]
-AUDIO_TYPES = {"audio/webm", "audio/mp4", "audio/ogg", "audio/wav", "audio/mpeg", "audio/aac"}
-MAX_AUDIO = 2_000_000
-
-
-class StartBody(StrictModel):
-    language: Language | None = None
-
-
-class TextBody(StrictModel):
-    text: str = Field(min_length=1, max_length=1000)
-    speak: bool = False
-
-
-class VoiceBody(StrictModel):
-    audio_base64: str = Field(min_length=1, max_length=2_800_000)
-    mime: str = Field(max_length=100)
 
 
 class NoteBody(StrictModel):
@@ -52,45 +33,11 @@ class SettingsBody(StrictModel):
     share_quantity: bool
     voice: Literal["priya", "neha", "kavya", "ritu", "shubh", "rahul", "aditya", "vijay"]
     daily_limit: int = Field(ge=0, le=10_000)
-
-
-async def _conversation(access: TenantAccess, conversation_id: uuid.UUID) -> AgentConversation:
-    # The row lock keeps two quick messages in order.
-    row = (
-        await access.db.execute(
-            select(AgentConversation).where(AgentConversation.id == conversation_id).with_for_update()
-        )
-    ).scalar_one_or_none()
-    if row is None:
-        raise NotFoundError("Conversation not found.")
-    return row
+    provider: Literal["auto", "gemini", "sarvam"] = "auto"
 
 
 def _limit(settings: AgentSettings) -> int:
     return min(settings.daily_limit, get_settings().SARVAM_DAILY_LIMIT_PER_BUSINESS)
-
-
-async def _speech(
-    access: TenantAccess, settings: AgentSettings, text: str, language: str
-) -> tuple[str | None, str | None]:
-    """Audio is an extra: if it fails, the written reply is still returned with the reason."""
-    if not await use_allowance(access, settings):
-        return None, "Today's Sarvam limit has been reached."
-    try:
-        return await sarvam.speak(text, language, settings.voice), None
-    except sarvam.SarvamError as exc:
-        return None, exc.message
-
-
-def _reply_out(reply: Reply, conversation: AgentConversation, audio: str | None, problem: str | None) -> dict:
-    return {
-        "reply": reply.text,
-        "source": reply.source,
-        "language": conversation.language,
-        "needs_person": conversation.needs_person,
-        "audio_base64": audio,
-        "voice_problem": problem,
-    }
 
 
 @router.get("/status")
@@ -102,7 +49,9 @@ async def agent_status(access: TenantAccess = Depends(tenant_access("ai.chat")))
     await access.db.commit()
     return ok(
         {
-            "sarvam_ready": sarvam.is_ready(),
+            "voice_ready": provider.is_ready(settings.provider),
+            "gemini_key": gemini.is_ready(),
+            "sarvam_key": sarvam.is_ready(),
             "used_today": used or 0,
             "limit_today": _limit(settings),
             "pending_requests": pending.scalar_one(),
@@ -125,73 +74,21 @@ async def update_settings(
 
 @router.post("/conversations", status_code=status.HTTP_201_CREATED)
 async def start_conversation(body: StartBody, access: TenantAccess = Depends(tenant_access("ai.chat"))) -> dict:
-    settings = await get_agent_settings(access)
-    language = body.language or settings.language
-    greeting = say("greeting", language, shop=await shop_name(access))
-    row = AgentConversation(id=uuid.uuid4(), language=language, created_by=access.ctx.user_id, state={}, summary="")
-    access.db.add(row)
-    await access.db.flush()
-    access.db.add(AgentMessage(conversation_id=row.id, role="agent", text=greeting))
-    await access.db.commit()
-    return ok({"id": row.id, "language": language, "reply": greeting})
+    return ok(await turns.start(access, await get_agent_settings(access), body.language))
 
 
 @router.post("/conversations/{conversation_id}/text")
 async def send_text(
     conversation_id: uuid.UUID, body: TextBody, access: TenantAccess = Depends(tenant_access("ai.chat"))
 ) -> dict:
-    settings = await get_agent_settings(access)
-    shop = await shop_name(access)
-    conversation = await _conversation(access, conversation_id)
-    reply = await respond(Turn(access, conversation, settings, shop, body.text))
-    audio = problem = None
-    if body.speak and sarvam.is_ready():
-        audio, problem = await _speech(access, settings, reply.text, conversation.language)
-    return ok(_reply_out(reply, conversation, audio, problem))
+    return ok(await turns.text(access, await get_agent_settings(access), conversation_id, body))
 
 
 @router.post("/conversations/{conversation_id}/voice")
 async def send_voice(
     conversation_id: uuid.UUID, body: VoiceBody, access: TenantAccess = Depends(tenant_access("ai.chat"))
 ) -> dict:
-    mime = body.mime.split(";")[0].strip().lower()
-    if mime not in AUDIO_TYPES:
-        raise ValidationFailure("This recording format is not supported.", code="AUDIO_UNSUPPORTED")
-    try:
-        audio_in = base64.b64decode(body.audio_base64, validate=True)
-    except (binascii.Error, ValueError) as exc:
-        raise ValidationFailure("The recording could not be read.", code="AUDIO_UNREADABLE") from exc
-    if len(audio_in) > MAX_AUDIO:
-        raise ValidationFailure("Keep each recording under 30 seconds.", code="AUDIO_TOO_LONG")
-    if not sarvam.is_ready():
-        raise sarvam.SarvamError("Voice is off because no Sarvam key has been added.", code="SARVAM_NOT_CONFIGURED")
-    settings = await get_agent_settings(access)
-    shop = await shop_name(access)
-    if await access.db.get(AgentConversation, conversation_id) is None:
-        raise NotFoundError("Conversation not found.")
-    if not await use_allowance(access, settings):
-        raise Vkr36Error(
-            "Today's Sarvam limit has been reached.",
-            code="DAILY_LIMIT_REACHED",
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-        )
-    names = (
-        await access.db.execute(select(Product.name).where(Product.is_active).order_by(Product.name).limit(50))
-    ).scalars()
-    keyterms = list(names)
-    await access.db.commit()  # hold no database connection while waiting for Sarvam
-    heard, detected = await sarvam.listen(audio_in, mime, None, keyterms)
-    if not heard:
-        raise ValidationFailure(
-            "I couldn't hear anything. Please speak closer to the microphone.", code="NOTHING_HEARD"
-        )
-    conversation = await _conversation(access, conversation_id)
-    # Product names alone sound English, so a very short phrase keeps the caller's earlier language.
-    if detected and (detected != "en" or len(heard.split()) >= 4):
-        conversation.language = detected
-    reply = await respond(Turn(access, conversation, settings, shop, heard[:1000]))
-    audio, problem = await _speech(access, settings, reply.text, conversation.language)
-    return ok({"heard": heard, **_reply_out(reply, conversation, audio, problem)})
+    return ok(await turns.voice(access, await get_agent_settings(access), conversation_id, body))
 
 
 @router.get("/conversations")
@@ -199,7 +96,7 @@ async def list_conversations(access: TenantAccess = Depends(tenant_access("ai.ch
     rows = (
         await access.db.execute(select(AgentConversation).order_by(AgentConversation.created_at.desc()).limit(200))
     ).scalars()
-    fields = ("id", "language", "needs_person", "summary", "created_at")
+    fields = ("id", "channel", "language", "needs_person", "summary", "created_at")
     return ok({"conversations": [{f: getattr(r, f) for f in fields} for r in rows]})
 
 
@@ -216,7 +113,7 @@ async def get_conversation(
 
 @router.post("/conversations/{conversation_id}/handled")
 async def mark_handled(conversation_id: uuid.UUID, access: TenantAccess = Depends(tenant_access("ai.chat"))) -> dict:
-    row = await _conversation(access, conversation_id)
+    row = await turns.find(access, conversation_id)
     row.needs_person = False
     access.audit("agent_conversation_handled", "agent_conversation", row.id)
     await access.db.commit()

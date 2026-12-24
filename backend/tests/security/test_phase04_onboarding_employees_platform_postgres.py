@@ -287,6 +287,13 @@ async def test_phase04_end_to_end_onboarding_employees_and_super_admin():
             assert r_ov.status_code == 200
             assert r_ov.json()["data"]["tenants"]["total"] >= 1
 
+            # The admin lists used to fail as soon as one business had a database.
+            r_list = await sa_client.get("/api/v1/platform/tenants")
+            assert r_list.status_code == 200
+            assert any(t["id"] == tenant_id for t in r_list.json()["data"]["tenants"])
+            assert (await sa_client.get(f"/api/v1/platform/tenants/{tenant_id}")).status_code == 200
+            assert (await sa_client.get("/api/v1/platform/migrations")).status_code == 200
+
             r_susp = await sa_client.post(
                 f"/api/v1/platform/tenants/{tenant_id}/suspend",
                 headers=_csrf_headers(sa_client),

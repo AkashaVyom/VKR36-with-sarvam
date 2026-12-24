@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { IScannerControls } from "@zxing/browser";
 import { Check, HelpCircle, RotateCw } from "lucide-react";
+import { PlanetMark } from "@/components/shared/Vkr36Logo";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 
@@ -96,14 +97,14 @@ export default function ScanPage() {
         update(
           r.known
             ? { state: "sent", label: r.batch_no ? `${r.name}, batch ${r.batch_no}` : r.name }
-            : { state: "unknown", label: "New code. Finish it on the laptop." }
+            : { state: "unknown", label: "New code. Finish it on the laptop." },
         );
       } catch (e) {
         if (e instanceof LinkClosed) close(e.message);
         else update({ state: "failed", label: "Not sent. Tap to try again." });
       }
     },
-    [close]
+    [close],
   );
 
   const submit = useCallback(
@@ -123,7 +124,7 @@ export default function ScanPage() {
       }
       void send(scan);
     },
-    [send]
+    [send],
   );
 
   /** A code held in view counts once. Move it away and back to count another. */
@@ -134,7 +135,7 @@ export default function ScanPage() {
       last.current = { code, at: now };
       if (!repeat) submit(code);
     },
-    [submit]
+    [submit],
   );
 
   async function start() {
@@ -176,17 +177,27 @@ export default function ScanPage() {
           [
             DecodeHintType.POSSIBLE_FORMATS,
             [
-              BarcodeFormat.QR_CODE, BarcodeFormat.DATA_MATRIX, BarcodeFormat.EAN_13, BarcodeFormat.EAN_8,
-              BarcodeFormat.UPC_A, BarcodeFormat.UPC_E, BarcodeFormat.CODE_128, BarcodeFormat.CODE_39, BarcodeFormat.ITF,
+              BarcodeFormat.QR_CODE,
+              BarcodeFormat.DATA_MATRIX,
+              BarcodeFormat.EAN_13,
+              BarcodeFormat.EAN_8,
+              BarcodeFormat.UPC_A,
+              BarcodeFormat.UPC_E,
+              BarcodeFormat.CODE_128,
+              BarcodeFormat.CODE_39,
+              BarcodeFormat.ITF,
             ],
           ],
           [DecodeHintType.TRY_HARDER, true],
         ]);
-        const reader = new BrowserMultiFormatReader(hints, { delayBetweenScanAttempts: 150, delayBetweenScanSuccess: 300 });
+        const reader = new BrowserMultiFormatReader(hints, {
+          delayBetweenScanAttempts: 150,
+          delayBetweenScanSuccess: 300,
+        });
         const c = await reader.decodeFromConstraints(
           { video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } } },
           video.current!,
-          (result) => result && live && seen(result.getText())
+          (result) => result && live && seen(result.getText()),
         );
         if (live) controls.current = c;
         else c.stop();
@@ -196,7 +207,7 @@ export default function ScanPage() {
         setCameraError(
           (e as Error).name === "NotAllowedError"
             ? "Camera permission is off. Allow it in the browser settings, then reload this page."
-            : "The camera could not start. You can type codes below."
+            : "The camera could not start. You can type codes below.",
         );
       }
     })();
@@ -208,12 +219,18 @@ export default function ScanPage() {
   }, [phase, seen]);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col gap-4 bg-light-surface p-4 text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface">
-      <h1 className="text-xl font-bold">VKR36 scanner</h1>
+    <main className="mx-auto flex min-h-screen max-w-md flex-col gap-4 p-4">
+      <h1 className="-mx-4 -mt-4 flex h-16 items-center gap-2.5 bg-navy px-4 text-lg font-semibold text-white">
+        <PlanetMark className="h-8 w-8" /> VKR36 scanner
+      </h1>
       {phase === "ready" && (
         <div className="space-y-4">
           <p>This phone will send scanned codes to the laptop. It can&apos;t see prices, stock or sales.</p>
-          {message && <p role="alert" className="text-error">{message}</p>}
+          {message && (
+            <p role="alert" className="text-error">
+              {message}
+            </p>
+          )}
           <Button size="lg" variant="accent" className="w-full" onClick={() => void start()}>
             Start scanning
           </Button>
@@ -227,7 +244,10 @@ export default function ScanPage() {
       {phase === "live" && (
         <>
           {cameraError ? (
-            <p role="alert" className="rounded-lg bg-light-error-container p-4 text-light-on-error-container">
+            <p
+              role="alert"
+              className="rounded-lg bg-light-error-container p-4 text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container"
+            >
               {cameraError}
             </p>
           ) : (
@@ -236,7 +256,9 @@ export default function ScanPage() {
               <div className="pointer-events-none absolute inset-x-8 inset-y-12 rounded-lg border-2 border-white/80" />
             </div>
           )}
-          <p className="text-sm">Hold a code inside the frame. For another of the same item, move away and scan again.</p>
+          <p className="text-sm">
+            Hold a code inside the frame. For another of the same item, move away and scan again.
+          </p>
           <form
             className="flex gap-2"
             onSubmit={(e) => {
@@ -245,8 +267,16 @@ export default function ScanPage() {
               setTyped("");
             }}
           >
-            <Input className="h-11 text-base" aria-label="Type a code" placeholder="Or type the code" value={typed} onChange={(e) => setTyped(e.target.value)} />
-            <Button size="lg" type="submit">Send</Button>
+            <Input
+              className="h-11 text-base"
+              aria-label="Type a code"
+              placeholder="Or type the code"
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+            />
+            <Button size="lg" type="submit">
+              Send
+            </Button>
           </form>
           <ul className="space-y-2" aria-live="polite">
             {scans.map((s) => (
@@ -255,7 +285,7 @@ export default function ScanPage() {
                   type="button"
                   disabled={s.state !== "failed"}
                   onClick={() => void send(s)}
-                  className="flex w-full items-center gap-3 rounded-lg border border-light-outline-variant p-3 text-left dark:border-dark-outline-variant"
+                  className="flex w-full items-center gap-3 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-3 text-left dark:border-dark-outline-variant"
                 >
                   {s.state === "sent" ? (
                     <Check className="h-5 w-5 shrink-0 text-success" />

@@ -24,3 +24,4 @@ services:
       - { key: FRONTEND_URL, sync: false }
       - { key: CORS_ALLOWED_ORIGINS, sync: false }
       - { key: SARVAM_API_KEY, sync: false }
+      - { key: GEMINI_API_KEY, sync: false }

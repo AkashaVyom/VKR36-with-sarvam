@@ -17,6 +17,8 @@ async function toBackend(request, env) {
   const target = new URL(url.pathname + url.search, env.BACKEND_URL);
   const headers = new Headers(request.headers);
   headers.delete("Host");
+  // Always replaced here, so a visitor cannot choose their own value to escape the request limit.
+  headers.set("X-VKR36-Visitor", request.headers.get("CF-Connecting-IP") ?? "");
   try {
     const response = await fetch(target, {
       method: request.method,

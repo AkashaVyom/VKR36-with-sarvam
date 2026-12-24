@@ -4,35 +4,67 @@
 
 @layer base {
   :root {
-    --font-inter: "Inter";
-    --font-mono: "JetBrains Mono";
-    --font-telugu: "Noto Sans Telugu";
-    --font-devanagari: "Noto Sans Devanagari";
-    --bg-surface: #F8FAFC;
-    --bg-card: #FFFFFF;
-    --bg-subtle: #F1F5F9;
-    --text-primary: #0B1C30;
-    --text-muted: #38485D;
-    --border-subtle: #CBD5E1;
+    color-scheme: light;
+    --text-accent: 29 86 216;
+    --text-success: 4 120 87;
+    --text-warning: 163 82 6;
+    --text-error: 196 43 43;
   }
 
   .dark {
-    --bg-surface: #091322;
-    --bg-card: #0F1B2D;
-    --bg-subtle: #16243A;
-    --text-primary: #EAF1FF;
-    --text-muted: #9CACC5;
-    --border-subtle: #213145;
+    color-scheme: dark;
+    --text-accent: 141 184 255;
+    --text-success: 110 231 183;
+    --text-warning: 251 191 36;
+    --text-error: 255 155 155;
   }
 
   html {
-    font-family: var(--font-inter), var(--font-telugu), var(--font-devanagari), system-ui, sans-serif;
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--bg-surface);
-    color: var(--text-primary);
-    -webkit-font-smoothing: antialiased;
+    @apply bg-light-surface text-light-on-surface antialiased dark:bg-dark-surface dark:text-dark-on-surface;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  /* Tight spacing breaks joined Telugu and Hindi letters. */
+  :lang(te) :is(h1, h2, h3, h4),
+  :lang(hi) :is(h1, h2, h3, h4) {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  input[type="checkbox"] {
+    accent-color: #2563eb;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* A small rounded choice in a row of sections. */
+  .pill {
+    @apply inline-flex min-h-9 items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3.5 text-[13px] font-medium text-light-on-surface-variant transition-colors hover:border-accent-brand hover:text-light-on-surface dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface;
+  }
+  .pill-on {
+    @apply border-accent-brand bg-accent-brand text-white hover:text-white dark:border-accent-brand dark:bg-accent-brand dark:text-white dark:hover:text-white;
   }
 }
 
@@ -42,3 +74,19 @@
   }
 }
 
+.orbit-dot {
+  animation: orbit-glow 4s ease-in-out infinite;
+}
+@keyframes orbit-glow {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orbit-dot {
+    animation: none;
+  }
+}

@@ -7,12 +7,6 @@ export default async function PurchasesPage({ params }: { params: Promise<{ work
   const { workspaceId } = await params;
   if (!isDemoModeEnabled()) return <LiveDocuments workspaceId={workspaceId} kind="purchases" />;
   return (
-    <WorkspaceSupportingView
-      workspaceId={workspaceId}
-      title="Purchase Orders & GRN"
-      description="Inward purchase orders, batch/expiry intake, and supplier invoice reconciliation."
-      plannedEndpoint="/api/v1/purchases"
-    />
+    <WorkspaceSupportingView workspaceId={workspaceId} title="Purchases" description="Bills from your suppliers." />
   );
 }
-

@@ -85,8 +85,13 @@ export interface DocumentHeader {
   line_count: number;
   created_at: string;
   reversal_reason: string | null;
+  paid?: Decimal;
 }
 export interface DocumentDetail extends DocumentHeader {
+  subtotal?: Decimal;
+  discount?: Decimal;
+  due?: Decimal;
+  payments?: SalePayment[];
   items: {
     product_id: string;
     product_name: string;
@@ -97,6 +102,42 @@ export interface DocumentDetail extends DocumentHeader {
     unit_price: Decimal;
     line_total: Decimal;
   }[];
+}
+export type PaymentMethod = "cash" | "upi" | "card" | "bank" | "cheque";
+export interface SalePayment {
+  id: string;
+  number: string;
+  method: PaymentMethod;
+  amount: Decimal;
+  reference: string | null;
+  pay_date: string;
+  can_reverse: boolean;
+}
+export interface PaymentRow extends Omit<SalePayment, "can_reverse"> {
+  sale_id: string;
+  sale_number: string;
+  party_name: string | null;
+}
+export interface Due {
+  id: string;
+  number: string;
+  doc_date: string;
+  total: Decimal;
+  due: Decimal;
+  name: string | null;
+  phone: string | null;
+}
+export interface ShopSettings {
+  upi_id: string | null;
+  public_enabled: boolean;
+  public_show_price: boolean;
+  public_chat: boolean;
+  public_daily_messages: number;
+}
+export interface ShopDetails extends ShopSettings {
+  name: string;
+  phone: string | null;
+  address: string | null;
 }
 export type DocumentKind = "purchases" | "sales";
 
@@ -190,6 +231,24 @@ export function commerceApi(tenantCode: string) {
       call<{ purchase?: DocumentDetail; sale?: DocumentDetail }>("POST", `/${kind}`, body),
     reverse: (kind: DocumentKind, id: string, reason: string) =>
       call<{ purchase?: DocumentDetail; sale?: DocumentDetail }>("POST", `/${kind}/${id}/reverse`, { reason }),
+
+    shop: () => call<ShopDetails>("GET", "/billing/shop"),
+    saveShop: (body: ShopSettings) => call<unknown>("PUT", "/billing/shop", body),
+    pay: (body: {
+      sale_id: string;
+      method: PaymentMethod;
+      amount: string;
+      reference: string | null;
+      idempotency_key: string;
+    }) => call<{ number: string }>("POST", "/billing/payments", body),
+    undoPayment: (id: string) => call<{ number: string }>("POST", `/billing/payments/${id}/reverse`),
+    payments: () => call<{ payments: PaymentRow[] }>("GET", "/billing/payments"),
+    dues: () => call<{ dues: Due[] }>("GET", "/billing/dues"),
+    collection: (date: string) =>
+      call<{ day: string; methods: Partial<Record<PaymentMethod, Decimal>>; total: Decimal }>(
+        "GET",
+        `/billing/collection${date ? `?day=${date}` : ""}`
+      ),
 
     startScanner: () => call<{ id: string; token: string; pair_expires_at: string }>("POST", "/scanner/sessions"),
     scannerEvents: (id: string, after: number) =>

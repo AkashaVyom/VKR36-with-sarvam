@@ -6,6 +6,7 @@ import io
 import os
 import uuid
 from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 
 import asyncpg
 import pytest
@@ -63,7 +64,9 @@ class Api:
         return await self.call("POST", "/purchases", expect, json=body)
 
     async def sell(self, items: list[dict], expect: int = 201, key: str | None = None):
-        body = {"idempotency_key": key or uuid.uuid4().hex, "items": items}
+        total = sum(Decimal(i["qty"]) * Decimal(i["unit_price"]) for i in items)
+        paid = [{"method": "cash", "amount": str(round(total, 2))}]
+        body = {"idempotency_key": key or uuid.uuid4().hex, "items": items, "payments": paid}
         return await self.call("POST", "/sales", expect, json=body)
 
     async def stock(self, product_id: str) -> float:
@@ -207,6 +210,7 @@ async def test_cannot_oversell_even_with_simultaneous_sales(world):
             json={
                 "idempotency_key": uuid.uuid4().hex,
                 "items": [{"product_id": p["id"], "qty": "2", "unit_price": "1"}],
+                "payments": [{"method": "cash", "amount": "2"}],
             },
         )
         return r.status_code

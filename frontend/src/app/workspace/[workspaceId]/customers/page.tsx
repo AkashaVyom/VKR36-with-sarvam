@@ -9,10 +9,8 @@ export default async function CustomersPage({ params }: { params: Promise<{ work
   return (
     <WorkspaceSupportingView
       workspaceId={workspaceId}
-      title="Customers & Dealers"
-      description="Dealer profiles, GSTINs, credit limits, beat assignments, and regional language preferences."
-      plannedEndpoint="/api/v1/customers"
+      title="Customers"
+      description="The people and shops who buy from you."
     />
   );
 }
-

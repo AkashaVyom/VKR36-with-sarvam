@@ -54,6 +54,7 @@ Do not copy `sslmode=require` or `channel_binding=require` from Neon; use `ssl=r
 | `FRONTEND_URL` | your website address, for example `https://vkr36.YOUR-NAME.workers.dev` |
 | `CORS_ALLOWED_ORIGINS` | the same address as a list: `["https://vkr36.YOUR-NAME.workers.dev"]` |
 | `SARVAM_API_KEY` | from the Sarvam dashboard, or leave empty to keep voice off |
+| `GEMINI_API_KEY` | from Google AI Studio, or leave empty to keep it off |
 
 3. After the first deploy, open Environment and copy `TENANT_SECRETS_KEY` into your team's password manager.
    **If this key is lost, no business can be opened.**

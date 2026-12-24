@@ -6,7 +6,7 @@ export function Skeleton({ className }: { className?: string }) {
     <div
       className={cn(
         "animate-pulse rounded-md bg-light-surface-container-low dark:bg-dark-surface-container",
-        className
+        className,
       )}
     />
   );
@@ -29,7 +29,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
           type="button"
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
-          className="rounded border border-light-outline-variant px-3 py-1 text-xs font-medium disabled:opacity-40 dark:border-dark-outline-variant"
+          className="min-h-9 rounded-md border border-light-outline-variant px-3 text-[13px] font-medium hover:border-accent-brand disabled:opacity-40 dark:border-dark-outline-variant"
         >
           Previous
         </button>
@@ -37,7 +37,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
           type="button"
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
-          className="rounded border border-light-outline-variant px-3 py-1 text-xs font-medium disabled:opacity-40 dark:border-dark-outline-variant"
+          className="min-h-9 rounded-md border border-light-outline-variant px-3 text-[13px] font-medium hover:border-accent-brand disabled:opacity-40 dark:border-dark-outline-variant"
         >
           Next
         </button>
@@ -45,4 +45,3 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
     </div>
   );
 }
-

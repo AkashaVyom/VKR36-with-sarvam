@@ -220,8 +220,8 @@ async def test_daily_limit_and_missing_key(world, fake, monkeypatch):  # noqa: F
     monkeypatch.setenv("SARVAM_API_KEY", "")
     get_settings.cache_clear()
     err = await b.call("POST", f"/agent/conversations/{cid}/voice", 503, json=AUDIO)
-    assert err["code"] == "SARVAM_NOT_CONFIGURED"
-    assert (await b.call("GET", "/agent/status"))["sarvam_ready"] is False
+    assert err["code"] == "VOICE_NOT_CONFIGURED"
+    assert (await b.call("GET", "/agent/status"))["voice_ready"] is False
 
 
 async def test_agent_access(world):  # noqa: F811
@@ -236,3 +236,18 @@ async def test_phone_numbers():
     assert find_phone("+91 98765 43210") == "9876543210"
     assert find_phone("౯౮౭౬౫ ౪౩౨౧౦") == "9876543210"
     assert find_phone("12345") is None
+
+
+async def test_product_code_does_not_hide_the_quantity():
+    from types import SimpleNamespace
+
+    from app.ai_engine.understand import Catalogue, understand_simply
+
+    items = [
+        SimpleNamespace(name="Orvaline", aliases="", brand="", sku="P1E5"),
+        SimpleNamespace(name="Urea", aliases="", brand="", sku="IMI-1"),
+    ]
+    for text, sku, quantity in (("order 1 orvaline", "P1E5", 1), ("order 5 IMI-1", "IMI-1", 5)):
+        matches, used = Catalogue(items).match(text)
+        assert [m.sku for m in matches] == [sku]
+        assert understand_simply(text, True, used).quantity == quantity

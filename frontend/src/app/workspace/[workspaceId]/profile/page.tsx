@@ -60,7 +60,7 @@ export default function ProfilePage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold">User Profile & Security</h1>
+            <h1 className="text-2xl font-semibold sm:text-3xl">Profile and security</h1>
             <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
               {user?.full_name} • {user?.email}
             </p>
@@ -74,7 +74,7 @@ export default function ProfilePage() {
                 router.push("/login");
               }}
             >
-              <LogOut className="h-4 w-4" /> Sign Out
+              <LogOut className="h-4 w-4" /> Sign out
             </Button>
             <Button
               variant="danger"
@@ -84,7 +84,7 @@ export default function ProfilePage() {
                 router.push("/login");
               }}
             >
-              Revoke All Sessions
+              Sign out everywhere
             </Button>
           </div>
         </div>
@@ -92,7 +92,7 @@ export default function ProfilePage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle>Change Passphrase</CardTitle>
+              <CardTitle>Change password</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleChangePassword} className="space-y-3">
@@ -107,19 +107,19 @@ export default function ProfilePage() {
                   type="password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="New passphrase (min 12 chars)"
+                  placeholder="New password, 12 or more characters"
                   required
                 />
                 <Input
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Confirm new passphrase"
+                  placeholder="New password again"
                   required
                 />
                 {msg && <p className="text-xs text-success">{msg}</p>}
                 {err && <p className="text-xs text-error">{err}</p>}
-                <Button type="submit">Update Passphrase</Button>
+                <Button type="submit">Change password</Button>
               </form>
             </CardContent>
           </Card>
@@ -127,7 +127,7 @@ export default function ProfilePage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Shield className="h-4 w-4 text-accent-brand" /> Active Sessions ({sessions.length})
+                <Shield className="h-4 w-4 text-accent-brand" /> Signed-in devices ({sessions.length})
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">

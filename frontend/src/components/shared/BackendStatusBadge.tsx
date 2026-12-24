@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { fetchBackendLiveness, fetchBackendVersion } from "@/lib/api/health";
 
 export function BackendStatusBadge() {
-  const [label, setLabel] = useState<string>("Backend: Offline");
+  const [label, setLabel] = useState<string>("Checking server…");
   const [tone, setTone] = useState<"neutral" | "success" | "warning">("neutral");
 
   useEffect(() => {
@@ -17,12 +17,12 @@ export function BackendStatusBadge() {
         if (live.success && live.data.status === "alive") {
           const ver = await fetchBackendVersion();
           if (!active) return;
-          setLabel(`API v${ver.data.version} (${ver.data.environment})`);
+          setLabel(`Server is working, version ${ver.data.version}`);
           setTone("success");
         }
       } catch {
         if (!active) return;
-        setLabel("API: Offline (Local)");
+        setLabel("Server not reachable");
         setTone("warning");
       }
     }
@@ -34,4 +34,3 @@ export function BackendStatusBadge() {
 
   return <Badge tone={tone}>{label}</Badge>;
 }
-

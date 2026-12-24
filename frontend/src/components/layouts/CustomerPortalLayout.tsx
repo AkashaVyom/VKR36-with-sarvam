@@ -3,15 +3,25 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Package, ShoppingBag, ClipboardCheck, FileText, IndianRupee, MessageSquare } from "lucide-react";
+import {
+  ClipboardCheck,
+  FileText,
+  Home,
+  IndianRupee,
+  MessageSquare,
+  Package,
+  ShoppingBag,
+  type LucideIcon,
+} from "lucide-react";
 import { Vkr36Logo } from "@/components/shared/Vkr36Logo";
 import { LanguageSwitcher, ThemeToggle } from "@/components/navigation/NavigationControls";
 import { DemoDataBanner } from "@/components/feedback/FeedbackStates";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { getCustomerPortalNavItems } from "@/config/navigation";
+import { isDemoModeEnabled } from "@/lib/api/client";
 import { cn } from "@/lib/utilities/cn";
 
-const PORTAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+const ICONS: Record<string, LucideIcon> = {
   Home,
   Package,
   ShoppingBag,
@@ -21,75 +31,68 @@ const PORTAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
   MessageSquare,
 };
 
-export function CustomerPortalLayout({
-  workspaceId,
-  children,
-}: {
-  workspaceId: string;
-  children: React.ReactNode;
-}) {
+export function CustomerPortalLayout({ workspaceId, children }: { workspaceId: string; children: React.ReactNode }) {
   const pathname = usePathname();
-  const items = getCustomerPortalNavItems(workspaceId);
+  // The dealer portal is still a preview, so its menu shows only with sample data.
+  const items = isDemoModeEnabled() ? getCustomerPortalNavItems(workspaceId) : [];
 
   return (
     <AuthGuard>
-      <div className="flex min-h-screen flex-col bg-light-surface pb-16 text-light-on-surface lg:pb-0 dark:bg-dark-surface dark:text-dark-on-surface">
-      <DemoDataBanner />
-      <header className="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Vkr36Logo href={`/customer/${workspaceId}/dashboard`} />
-            <span className="hidden rounded-full bg-light-accent-container px-2.5 py-0.5 text-xs font-medium text-light-on-accent-container sm:inline">
-              Dealer Portal
-            </span>
+      <div className={cn("flex min-h-screen flex-col", items.length > 0 && "pb-16 lg:pb-0")}>
+        <DemoDataBanner />
+        <header className="dark sticky top-0 z-30 border-b border-navy-line bg-navy text-slate-100">
+          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+            <Vkr36Logo href={items.length ? `/customer/${workspaceId}/dashboard` : "/workspaces"} />
+            {items.length > 0 && (
+              <nav className="hidden items-center gap-5 text-sm font-medium lg:flex" aria-label="Dealer portal">
+                {items.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={cn(
+                      "text-slate-300 hover:text-white",
+                      pathname === item.href && "font-semibold text-dark-accent",
+                    )}
+                  >
+                    {item.fallbackLabel}
+                  </Link>
+                ))}
+              </nav>
+            )}
+            <div className="flex items-center gap-1 sm:gap-2">
+              <LanguageSwitcher />
+              <ThemeToggle />
+            </div>
           </div>
-          <nav className="hidden items-center gap-4 text-sm font-medium lg:flex">
-            {items.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "hover:text-accent-brand",
-                  pathname === item.href && "font-semibold text-accent-brand dark:text-dark-accent"
-                )}
-              >
-                {item.fallbackLabel}
-              </Link>
-            ))}
+        </header>
+        <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:py-8">{children}</main>
+        {items.length > 0 && (
+          <nav
+            aria-label="Dealer portal, phone"
+            className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-7 border-t border-navy-line bg-navy lg:hidden"
+          >
+            {items.map((item) => {
+              const Icon = ICONS[item.iconName] ?? Home;
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-14 flex-col items-center justify-center gap-1 text-[10px]",
+                    active ? "font-semibold text-dark-accent" : "text-slate-300",
+                  )}
+                >
+                  <Icon className="h-[18px] w-[18px]" />
+                  <span>{item.shortLabel ?? item.fallbackLabel}</span>
+                </Link>
+              );
+            })}
           </nav>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher />
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6">{children}</main>
-
-      <nav
-        aria-label="Mobile Customer Navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t border-light-outline-variant bg-light-surface-container-lowest py-2 lg:hidden dark:border-dark-outline-variant dark:bg-dark-surface-container-low"
-      >
-        {items.slice(0, 5).map((item) => {
-          const Icon = PORTAL_ICONS[item.iconName] ?? Home;
-          const active = pathname === item.href;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "flex flex-col items-center gap-0.5 text-[11px]",
-                active ? "font-semibold text-accent-brand dark:text-dark-accent" : "text-light-on-surface-variant dark:text-dark-on-surface-variant"
-              )}
-            >
-              <Icon className="h-4 w-4" />
-              <span>{item.fallbackLabel}</span>
-            </Link>
-          );
-        })}
-      </nav>
-    </div>
+        )}
+      </div>
     </AuthGuard>
   );
 }
-

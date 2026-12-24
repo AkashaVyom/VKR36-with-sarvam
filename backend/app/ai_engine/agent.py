@@ -10,7 +10,7 @@ import uuid
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from app.ai_engine import shop_info
@@ -33,7 +33,8 @@ from app.models.tenant.agent import AgentConversation, AgentMessage, AgentSettin
 from app.models.tenant.commerce import Product
 from app.models.tenant.models import BusinessProfile
 from app.tenancy.access import TenantAccess, business_today
-from app.voice_engine import sarvam
+from app.voice_engine import provider
+from app.voice_engine.errors import VoiceError
 
 
 def plain(value: Decimal) -> str:
@@ -56,6 +57,8 @@ class Turn:
     shop: str
     text: str
     ai_allowed: bool = True
+    show_price: bool = True
+    max_requests: int | None = None  # order requests one conversation may send
     notes: list[str] = field(default_factory=list)
 
     @property
@@ -69,7 +72,7 @@ class Turn:
 async def get_agent_settings(access: TenantAccess) -> AgentSettings:
     await access.db.execute(
         pg_insert(AgentSettings)
-        .values(id=1, language="te", share_quantity=False, voice="priya", daily_limit=100)
+        .values(id=1, language="te", share_quantity=False, voice="priya", daily_limit=100, provider="auto")
         .on_conflict_do_nothing()
     )
     return (await access.db.execute(select(AgentSettings).where(AgentSettings.id == 1))).scalar_one()
@@ -81,7 +84,7 @@ async def shop_name(access: TenantAccess) -> str:
 
 
 async def use_allowance(access: TenantAccess, settings: AgentSettings) -> bool:
-    """Count one Sarvam request against today's limit. The count is saved even if Sarvam then fails."""
+    """Count one AI request against today's limit. The count is saved even if the request then fails."""
     limit = min(settings.daily_limit, get_settings().SARVAM_DAILY_LIMIT_PER_BUSINESS)
     today = await business_today(access.db)
     if limit <= 0:
@@ -100,7 +103,7 @@ async def use_allowance(access: TenantAccess, settings: AgentSettings) -> bool:
 
 
 async def _ask_ai(turn: Turn) -> bool:
-    if not turn.ai_allowed or not sarvam.is_ready():
+    if not turn.ai_allowed or not provider.is_ready(turn.settings.provider):
         return False
     return await use_allowance(turn.access, turn.settings)
 
@@ -126,7 +129,7 @@ async def _describe(turn: Turn, product: Product, want: Decimal | None) -> Reply
     state = {"product_id": str(product.id)}
     price = (
         turn.say("price", price=plain(product.sale_price), unit=product.unit)
-        if product.sale_price > 0
+        if product.sale_price > 0 and turn.show_price
         else turn.say("no_price")
     )
     if have <= 0:
@@ -187,6 +190,10 @@ async def _send_order(turn: Turn) -> Reply:
         return await _continue_order(turn)
     product = found[0]
     db = turn.access.db
+    if turn.max_requests is not None and await _too_many_requests(turn, state["phone"]):
+        turn.conversation.needs_person = True
+        turn.conversation.state = {}
+        return Reply(turn.say("person"))
     request = OrderRequest(
         id=uuid.uuid4(),
         number=await next_number(db, "order_request", "REQ"),
@@ -202,6 +209,16 @@ async def _send_order(turn: Turn) -> Reply:
     turn.notes.append(f"Requested {plain(request.qty)} {product.unit} of {product.name} ({request.number}).")
     turn.conversation.state = {"product_id": str(product.id)}
     return Reply(turn.say("order_sent", number=request.number), f"Order request {request.number}")
+
+
+async def _too_many_requests(turn: Turn, phone: str) -> bool:
+    """Stops one visitor of the public page from filling the shop's list with requests."""
+    waiting = select(func.count(OrderRequest.id))
+    here = await turn.access.db.execute(waiting.where(OrderRequest.conversation_id == turn.conversation.id))
+    same_phone = await turn.access.db.execute(
+        waiting.where(OrderRequest.caller_phone == phone, OrderRequest.status == "pending")
+    )
+    return here.scalar_one() >= turn.max_requests or same_phone.scalar_one() >= turn.max_requests
 
 
 async def _order_step(turn: Turn, words: list[str]) -> Reply | None:
@@ -244,8 +261,8 @@ async def _shop_answer(turn: Turn) -> Reply | None:
     matched, for_ai = await shop_info.search(turn.access.db, turn.text)
     if for_ai and await _ask_ai(turn):
         try:
-            text = await shop_info.answer_with_ai(turn.text, for_ai, turn.language)
-        except sarvam.SarvamError:
+            text = await shop_info.answer_with_ai(turn.settings.provider, turn.text, for_ai, turn.language)
+        except VoiceError:
             text = None
         if text:
             return Reply(text, "Shop information: " + ", ".join(dict.fromkeys(t for t, _ in for_ai))[:170])
@@ -274,8 +291,8 @@ async def _answer(turn: Turn) -> Reply:
             return reply
         if await _ask_ai(turn):
             try:
-                ai = await understand_with_ai(turn.text, [p.name for p in products])
-            except sarvam.SarvamError:
+                ai = await understand_with_ai(turn.settings.provider, turn.text, [p.name for p in products])
+            except VoiceError:
                 ai = Understood()
             if ai.intent != "other":
                 meaning = ai

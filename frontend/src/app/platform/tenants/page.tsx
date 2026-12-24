@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import { statusName } from "@/config/roles";
 import { PlatformLayout } from "@/components/layouts/PlatformLayout";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -18,7 +19,7 @@ export default function PlatformTenantsPage() {
       const res = await platformApi.listTenants();
       setTenants(res.data.tenants);
     } catch (err) {
-      setErrorMsg(err instanceof ApiClientError ? err.message : "Failed to load tenants.");
+      setErrorMsg(err instanceof ApiClientError ? err.message : "The businesses could not be loaded.");
     }
   }, []);
 
@@ -43,42 +44,54 @@ export default function PlatformTenantsPage() {
     <PlatformLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold">Tenant Management</h1>
+          <h1 className="text-2xl font-semibold sm:text-3xl">Businesses</h1>
           <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Manage registered distributor workspaces, database status, and lifecycle transitions.
+            Suspend, reactivate or archive a business.
           </p>
         </div>
-        {errorMsg && <div className="rounded border border-danger/40 bg-danger/10 p-3 text-xs text-danger">{errorMsg}</div>}
+        {errorMsg && (
+          <div
+            role="alert"
+            className="rounded-md bg-light-error-container p-3 text-sm text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container"
+          >
+            {errorMsg}
+          </div>
+        )}
         <Card>
           <CardHeader>
-            <CardTitle>Registered Tenants ({tenants.length})</CardTitle>
+            <CardTitle>All businesses ({tenants.length})</CardTitle>
           </CardHeader>
           <CardContent className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-light-outline-variant dark:border-dark-outline-variant">
-                  <th className="py-2 pr-3">Code</th>
-                  <th className="py-2 pr-3">Business</th>
-                  <th className="py-2 pr-3">Industry</th>
-                  <th className="py-2 pr-3">Database</th>
-                  <th className="py-2 pr-3">Status</th>
-                  <th className="py-2 pr-3">Members</th>
-                  <th className="py-2">Actions</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Code</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Business</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Industry</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Database</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Status</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Members</th>
+                  <th className="whitespace-nowrap py-2 text-[13px] font-medium">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {tenants.map((t) => (
-                  <tr key={t.id} className="border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
-                    <td className="py-2.5 pr-3 font-mono">{t.tenant_code}</td>
-                    <td className="py-2.5 pr-3 font-medium">{t.business_name}</td>
-                    <td className="py-2.5 pr-3"><Badge tone="primary">{t.industry_code}</Badge></td>
-                    <td className="py-2.5 pr-3 font-mono">{t.db_name || "—"}</td>
-                    <td className="py-2.5 pr-3">
+                  <tr
+                    key={t.id}
+                    className="border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50"
+                  >
+                    <td className="py-2.5 pr-4 font-mono">{t.tenant_code}</td>
+                    <td className="py-2.5 pr-4 font-medium">{t.business_name}</td>
+                    <td className="py-2.5 pr-4">
+                      <Badge tone="primary">{t.industry_code}</Badge>
+                    </td>
+                    <td className="py-2.5 pr-4 font-mono">{t.db_name || "—"}</td>
+                    <td className="py-2.5 pr-4">
                       <Badge tone={t.status === "active" ? "success" : t.status === "suspended" ? "warning" : "error"}>
-                        {t.status}
+                        {statusName(t.status)}
                       </Badge>
                     </td>
-                    <td className="py-2.5 pr-3">{t.active_members}</td>
+                    <td className="py-2.5 pr-4">{t.active_members}</td>
                     <td className="flex flex-wrap gap-1.5 py-2.5">
                       {t.status === "active" && (
                         <Button
@@ -95,7 +108,9 @@ export default function PlatformTenantsPage() {
                           size="sm"
                           variant="outline"
                           disabled={busyId === t.id}
-                          onClick={() => act(t.id, () => platformApi.reactivateTenant(t.id, "Reactivated via Super Admin"))}
+                          onClick={() =>
+                            act(t.id, () => platformApi.reactivateTenant(t.id, "Reactivated via Super Admin"))
+                          }
                         >
                           Reactivate
                         </Button>
@@ -121,4 +136,3 @@ export default function PlatformTenantsPage() {
     </PlatformLayout>
   );
 }
-

@@ -28,7 +28,7 @@ function VerifyEmailInner() {
       const res = await authApi.verifyEmail(token.trim());
       setStatusMsg(res.data.message);
     } catch (err) {
-      setErrorMsg(err instanceof ApiClientError ? err.message : "Verification failed.");
+      setErrorMsg(err instanceof ApiClientError ? err.message : "That code didn’t work. Ask for a new email.");
     } finally {
       setSubmitting(false);
     }
@@ -42,7 +42,7 @@ function VerifyEmailInner() {
       const res = await authApi.resendVerification(resendEmail.trim());
       setStatusMsg(res.data.message);
     } catch (err) {
-      setErrorMsg(err instanceof ApiClientError ? err.message : "Unable to resend verification.");
+      setErrorMsg(err instanceof ApiClientError ? err.message : "The email could not be sent. Please try again.");
     }
   };
 
@@ -50,30 +50,33 @@ function VerifyEmailInner() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <MailCheck className="h-5 w-5 text-accent-brand" /> Verify Your Email
+          <MailCheck className="h-5 w-5 text-accent-brand" /> Confirm your email
         </CardTitle>
         <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Verification tokens are submitted via POST to prevent automated email scanner consumption.
+          Open the link in the email we sent you, or paste its code here.
         </p>
       </CardHeader>
       <CardContent className="space-y-5">
         <form onSubmit={handleVerify} className="space-y-3">
           <div>
-            <label className="mb-1 block text-xs font-medium">Verification Token</label>
+            <label htmlFor="f-code-from-the-email" className="mb-1.5 block text-[13px] font-medium">
+              Code from the email
+            </label>
             <Input
+              id="f-code-from-the-email"
               value={token}
               onChange={(e) => setToken(e.target.value)}
-              placeholder="Paste verification token"
+              placeholder="Paste the code"
               required
             />
           </div>
           <Button type="submit" className="w-full" disabled={submitting || !token.trim()}>
-            {submitting ? "Verifying..." : "Confirm Email Verification"}
+            {submitting ? "Checking…" : "Confirm email"}
           </Button>
         </form>
 
         <div className="border-t border-light-outline-variant pt-4 dark:border-dark-outline-variant">
-          <p className="mb-2 text-xs font-medium">Need a new verification link?</p>
+          <p className="mb-2 text-xs font-medium">Didn’t get the email? Send it again.</p>
           <div className="flex gap-2">
             <Input
               type="email"
@@ -88,19 +91,25 @@ function VerifyEmailInner() {
         </div>
 
         {statusMsg && (
-          <div role="status" className="rounded-md border border-success/40 bg-light-success-container p-3 text-xs text-light-on-success-container">
+          <div
+            role="status"
+            className="rounded-md bg-light-success-container p-3 text-sm text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container"
+          >
             {statusMsg}
           </div>
         )}
         {errorMsg && (
-          <div role="alert" className="flex items-start gap-2 rounded-md border border-error/40 bg-light-error-container p-3 text-xs text-light-on-error-container">
+          <div
+            role="alert"
+            className="flex items-start gap-2 rounded-md bg-light-error-container p-3 text-sm text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container"
+          >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         <Link href="/login" className="block text-center text-xs text-accent-brand hover:underline">
-          Proceed to Sign In →
+          Go to sign in
         </Link>
       </CardContent>
     </Card>

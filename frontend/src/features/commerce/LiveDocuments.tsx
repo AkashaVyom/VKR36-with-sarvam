@@ -10,9 +10,10 @@ import { Input } from "@/components/ui/Input";
 import type { DocumentDetail, DocumentHeader, DocumentKind } from "@/lib/api/commerce";
 import { formatInr } from "@/lib/utilities/cn";
 import { DocumentEditor } from "./DocumentEditor";
+import { BillPayments } from "./Payments";
 import { BORDER, LiveShell, Loaded, MUTED, Notice, PageHead, day, errorText, qty, useBusiness, useLoad } from "./shared";
 
-function DetailDialog({ kind, id, onClose, onChanged }: { kind: DocumentKind; id: string; onClose: () => void; onChanged: () => void }) {
+export function DetailDialog({ kind, id, onClose, onChanged }: { kind: DocumentKind; id: string; onClose: () => void; onChanged: () => void }) {
   const { api, can } = useBusiness();
   const state = useLoad(useCallback(() => api.document(kind, id), [api, kind, id]));
   const doc = state.data?.purchase ?? state.data?.sale;
@@ -47,12 +48,28 @@ function DetailDialog({ kind, id, onClose, onChanged }: { kind: DocumentKind; id
                 </li>
               ))}
             </ul>
-            <p className="text-right text-base font-semibold">Total {formatInr(Number(doc.total))}</p>
+            <div className="space-y-1 text-right">
+              {Number(doc.discount ?? 0) > 0 && (
+                <p>
+                  Items {formatInr(Number(doc.subtotal))}, discount {formatInr(Number(doc.discount))}
+                </p>
+              )}
+              <p className="text-base font-semibold">Total {formatInr(Number(doc.total))}</p>
+            </div>
+            {kind === "sales" && (
+              <BillPayments
+                sale={doc}
+                onChanged={() => {
+                  state.reload();
+                  onChanged();
+                }}
+              />
+            )}
             {doc.note && <p>Note: {doc.note}</p>}
             {error && <Notice tone="error">{error}</Notice>}
             {allowed && doc.status === "posted" && !reversing && (
               <Button variant="outline" size="sm" onClick={() => setReversing(true)}>
-                {kind === "sales" ? "Reverse sale" : "Reverse purchase"}
+                {kind === "sales" ? "Reverse sale and refund" : "Reverse purchase"}
               </Button>
             )}
             {reversing && (
@@ -136,7 +153,14 @@ function Documents({ kind }: { kind: DocumentKind }) {
     {
       key: "status",
       header: "Status",
-      render: (d) => (d.status === "posted" ? <Badge tone="success">Saved</Badge> : <Badge tone="error">Reversed</Badge>),
+      render: (d) =>
+        d.status === "reversed" ? (
+          <Badge tone="error">Reversed</Badge>
+        ) : d.paid !== undefined && Number(d.paid) < Number(d.total) ? (
+          <Badge tone="warning">Due {formatInr(Number(d.total) - Number(d.paid))}</Badge>
+        ) : (
+          <Badge tone="success">{sales ? "Paid" : "Saved"}</Badge>
+        ),
     },
   ];
   return (
@@ -159,7 +183,10 @@ function Documents({ kind }: { kind: DocumentKind }) {
       </PageHead>
       {saved && (
         <Notice tone="success">
-          {saved.number} saved for {formatInr(Number(saved.total))}. Stock is updated.
+          {saved.number} saved for {formatInr(Number(saved.total))}. Stock is updated.{" "}
+          <button type="button" className="font-medium underline" onClick={() => setOpenId(saved.id)}>
+            Open {sales ? "and print" : ""}
+          </button>
         </Notice>
       )}
       <Loaded state={list}>

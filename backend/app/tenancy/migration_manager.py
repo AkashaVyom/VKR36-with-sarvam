@@ -105,7 +105,7 @@ async def upgrade_tenant_and_record(
     try:
         from_rev = await get_tenant_current_revision(dsn)
     except Exception:
-        from_rev = db_meta.schema_version
+        from_rev = None
 
     run = TenantMigrationRun(
         tenant_id=tenant.id,
@@ -122,7 +122,6 @@ async def upgrade_tenant_and_record(
         run.applied_revision = to_rev or target_revision
         run.status = "completed"
         run.completed_at = datetime.now(UTC)
-        db_meta.schema_version = run.applied_revision
         master_session.add(
             PlatformAuditLog(
                 actor_user_id=actor_user_id,

@@ -4,10 +4,11 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ShoppingBag, Package, IndianRupee, Plus } from "lucide-react";
 import { CustomerPortalLayout } from "@/components/layouts/CustomerPortalLayout";
+import { NotReady } from "@/components/shared/WorkspaceSupportingView";
 import { KpiCard } from "@/components/shared/KpiCard";
 import { ChatInterface } from "@/components/shared/DomainWidgets";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClass } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { DEMO_ORDERS, DEMO_PRODUCTS } from "@/lib/demo/fixtures";
 import { isDemoModeEnabled } from "@/lib/api/client";
@@ -15,15 +16,24 @@ import { formatInr } from "@/lib/utilities/cn";
 
 type PortalTab = "dashboard" | "catalogue" | "cart" | "orders" | "invoices" | "payments" | "support";
 
-export function CustomerPortalView({
-  workspaceId,
-  activeTab,
-}: {
-  workspaceId: string;
-  activeTab: PortalTab;
-}) {
+export function CustomerPortalView({ workspaceId, activeTab }: { workspaceId: string; activeTab: PortalTab }) {
   const [cartCount, setCartCount] = useState(2);
   const demo = isDemoModeEnabled();
+
+  if (!demo) {
+    return (
+      <CustomerPortalLayout workspaceId={workspaceId}>
+        <NotReady
+          title="The dealer portal is not ready yet"
+          description="Customers can already check stock and prices, and send order requests, on your customer page. Turn it on under AI agent, Customer page."
+          links={[
+            { href: `/workspace/${workspaceId}/ai`, label: "Open AI agent" },
+            { href: "/workspaces", label: "My businesses" },
+          ]}
+        />
+      </CustomerPortalLayout>
+    );
+  }
   const products = demo ? DEMO_PRODUCTS : [];
   const orders = demo ? DEMO_ORDERS : [];
 
@@ -34,20 +44,23 @@ export function CustomerPortalView({
           <>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h1 className="text-xl font-bold sm:text-2xl">Dealer Self-Service Portal</h1>
+                <h1 className="text-xl font-bold sm:text-2xl">Dealer portal</h1>
                 <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  Browse catalogue, place draft orders, view invoices, and track credit balance.
+                  A sample of what your dealers will see.
                 </p>
               </div>
-              <Link href={`/customer/${workspaceId}/cart`}>
-                <Button size="sm" variant="accent">
-                  <ShoppingBag className="h-4 w-4" /> Cart ({cartCount})
-                </Button>
+              <Link href={`/customer/${workspaceId}/cart`} className={buttonClass({ size: "sm", variant: "accent" })}>
+                <ShoppingBag className="h-4 w-4" /> Cart ({cartCount})
               </Link>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
-              <KpiCard label="Credit Available" value={demo ? "INR 11,500" : "—"} tone="warning" icon={<IndianRupee className="h-5 w-5" />} />
+              <KpiCard
+                label="Credit Available"
+                value={demo ? "₹11,500" : "—"}
+                tone="warning"
+                icon={<IndianRupee className="h-5 w-5" />}
+              />
               <KpiCard label="Active Orders" value={String(orders.length)} icon={<Package className="h-5 w-5" />} />
               <KpiCard label="Cart Items" value={String(cartCount)} icon={<ShoppingBag className="h-5 w-5" />} />
             </div>
@@ -59,7 +72,10 @@ export function CustomerPortalView({
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {products.slice(0, 2).map((p) => (
-                    <div key={p.id} className="flex items-center justify-between gap-3 rounded border border-light-outline-variant p-3 text-sm dark:border-dark-outline-variant">
+                    <div
+                      key={p.id}
+                      className="flex items-center justify-between gap-3 rounded border border-light-outline-variant p-3 text-sm dark:border-dark-outline-variant"
+                    >
                       <div>
                         <p className="font-medium">{p.name}</p>
                         <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -74,7 +90,7 @@ export function CustomerPortalView({
                 </CardContent>
               </Card>
               <ChatInterface
-                title="Dealer AI Assistant (Preview)"
+                title="Dealer AI Assistant"
                 placeholder="Ask for stock availability or invoice copy..."
                 initialMessages={[
                   {
@@ -99,10 +115,14 @@ export function CustomerPortalView({
                       <h3 className="font-semibold">{p.name}</h3>
                       <Badge tone={p.status === "In Stock" ? "success" : "warning"}>{p.status}</Badge>
                     </div>
-                    <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">{p.aliases}</p>
+                    <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      {p.aliases}
+                    </p>
                     <div className="flex items-center justify-between pt-2">
                       <span className="font-mono text-sm font-semibold">{formatInr(p.rateInr)}</span>
-                      <Button size="sm" onClick={() => setCartCount((c) => c + 1)}>Add to Cart</Button>
+                      <Button size="sm" onClick={() => setCartCount((c) => c + 1)}>
+                        Add to Cart
+                      </Button>
                     </div>
                   </CardContent>
                 </Card>
@@ -118,9 +138,9 @@ export function CustomerPortalView({
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
               <p className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Order submission connects to <code className="font-mono text-xs">POST /api/v1/customer-portal/orders</code> in Phase 04.
+                This is a sample cart. Orders can’t be sent from here yet.
               </p>
-              <Button disabled>Submit Order (Pending Phase 04)</Button>
+              <Button disabled>Send order</Button>
             </CardContent>
           </Card>
         )}
@@ -132,10 +152,15 @@ export function CustomerPortalView({
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               {orders.map((o) => (
-                <div key={o.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-light-outline-variant p-3 dark:border-dark-outline-variant">
+                <div
+                  key={o.id}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded border border-light-outline-variant p-3 dark:border-dark-outline-variant"
+                >
                   <div>
                     <p className="font-mono font-medium">{o.id}</p>
-                    <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">{o.date} • {o.items} items</p>
+                    <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      {o.date} • {o.items} items
+                    </p>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="font-semibold">{formatInr(o.amountInr)}</span>
@@ -163,4 +188,3 @@ export function CustomerPortalView({
     </CustomerPortalLayout>
   );
 }
-

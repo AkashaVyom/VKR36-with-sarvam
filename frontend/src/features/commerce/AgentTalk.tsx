@@ -1,15 +1,15 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Mic, Send, Square } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { agentApi, type AgentLanguage, type AgentReply, type AgentStatus } from "@/lib/api/agent";
+import type { AgentLanguage, AgentReply } from "@/lib/api/agent";
 import { cn } from "@/lib/utilities/cn";
-import { BORDER, Field, MUTED, Notice, errorText, useBusiness } from "./shared";
+import { BORDER, PANEL, Field, MUTED, Notice, errorText } from "./shared";
 
-const MAX_SECONDS = 28; // Sarvam accepts up to 30 seconds
+const MAX_SECONDS = 28; // the speech services accept about 30 seconds
 export const LANGUAGE_NAMES: Record<AgentLanguage, string> = { te: "తెలుగు", hi: "हिन्दी", en: "English" };
 
 interface Line {
@@ -27,14 +27,56 @@ function toBase64(blob: Blob): Promise<string> {
   });
 }
 
-export function AgentTalk({ status, onChanged }: { status: AgentStatus; onChanged: () => void }) {
-  const { code } = useBusiness();
-  const api = useMemo(() => agentApi(code), [code]);
-  const [language, setLanguage] = useState<AgentLanguage>(status.settings.language);
+export interface TalkApi {
+  start: (language: AgentLanguage) => Promise<{ id: string; reply: string }>;
+  text: (id: string, text: string, speak: boolean) => Promise<AgentReply>;
+  voice: (id: string, audio: string, mime: string) => Promise<AgentReply>;
+}
+
+export interface TalkWords {
+  intro: string;
+  start: string;
+  speak: string;
+  stop: string;
+  type: string;
+  working: string;
+  readAloud: string;
+  again: string;
+}
+const STAFF_WORDS: TalkWords = {
+  intro:
+    "Speak or type as a customer would. The agent answers from your live stock and prices, and sends order requests for you to approve.",
+  start: "Start conversation",
+  speak: "Speak",
+  stop: "Stop and send",
+  type: "Or type as the customer",
+  working: "Working…",
+  readAloud: "Speak replies to typed messages",
+  again: "New conversation",
+};
+
+/** The conversation box. Staff use it to test the agent, and customers use it on the public shop page. */
+export function AgentTalk({
+  api,
+  voiceReady,
+  firstLanguage,
+  fixedLanguage = false,
+  words = STAFF_WORDS,
+  onChanged,
+}: {
+  api: TalkApi;
+  voiceReady: boolean;
+  firstLanguage: AgentLanguage;
+  fixedLanguage?: boolean;
+  words?: TalkWords;
+  onChanged?: () => void;
+}) {
+  const [chosen, setLanguage] = useState<AgentLanguage>(firstLanguage);
+  const language = fixedLanguage ? firstLanguage : chosen;
   const [conversation, setConversation] = useState<string | null>(null);
   const [lines, setLines] = useState<Line[]>([]);
   const [text, setText] = useState("");
-  const [speak, setSpeak] = useState(status.sarvam_ready);
+  const [speak, setSpeak] = useState(voiceReady);
   const [phase, setPhase] = useState<"idle" | "recording" | "working">("idle");
   const [error, setError] = useState<string | null>(null);
   const recorder = useRef<MediaRecorder | null>(null);
@@ -54,7 +96,7 @@ export function AgentTalk({ status, onChanged }: { status: AgentStatus; onChange
       }
       player.current?.pause();
     },
-    []
+    [],
   );
 
   async function begin() {
@@ -76,11 +118,11 @@ export function AgentTalk({ status, onChanged }: { status: AgentStatus; onChange
     ]);
     if (reply.voice_problem) setError(`The reply was not spoken. ${reply.voice_problem}`);
     if (reply.audio_base64) {
-      const audio = new Audio(`data:audio/mpeg;base64,${reply.audio_base64}`);
+      const audio = new Audio(`data:${reply.audio_mime ?? "audio/mpeg"};base64,${reply.audio_base64}`);
       player.current = audio;
       audio.play().catch(() => setError("Tap anywhere on the page, then try again to hear the reply."));
     }
-    onChanged();
+    onChanged?.();
   }
 
   async function run(task: () => Promise<AgentReply>) {
@@ -100,7 +142,7 @@ export function AgentTalk({ status, onChanged }: { status: AgentStatus; onChange
     if (!message || !conversation || phase !== "idle") return;
     setText("");
     setLines((c) => [...c, { role: "caller", text: message }]);
-    void run(() => api.text(conversation, message, speak && status.sarvam_ready));
+    void run(() => api.text(conversation, message, speak && voiceReady));
   }
 
   async function record() {
@@ -112,7 +154,9 @@ export function AgentTalk({ status, onChanged }: { status: AgentStatus; onChange
       return;
     }
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true },
+      });
       const active = new MediaRecorder(stream, { audioBitsPerSecond: 32000 });
       const parts: Blob[] = [];
       const timer = setTimeout(() => active.state === "recording" && active.stop(), MAX_SECONDS * 1000);
@@ -131,37 +175,36 @@ export function AgentTalk({ status, onChanged }: { status: AgentStatus; onChange
       setError(
         (e as Error).name === "NotAllowedError"
           ? "Microphone permission is off. Allow it in the browser and try again."
-          : "The microphone could not start."
+          : "The microphone could not start.",
       );
     }
   }
 
   if (!conversation) {
     return (
-      <div className={`max-w-xl space-y-4 rounded-lg border p-6 ${BORDER}`}>
-        <p className="text-sm">
-          Speak or type as a customer would. The agent answers from your live stock and prices, and sends order requests
-          for you to approve.
-        </p>
-        <Field label="Start in">
-          <Select value={language} onChange={(e) => setLanguage(e.target.value as AgentLanguage)}>
-            {Object.entries(LANGUAGE_NAMES).map(([key, name]) => (
-              <option key={key} value={key}>
-                {name}
-              </option>
-            ))}
-          </Select>
-        </Field>
+      <div className={`max-w-xl space-y-4 rounded-lg border p-6 ${BORDER} ${PANEL}`}>
+        <p className="text-sm">{words.intro}</p>
+        {!fixedLanguage && (
+          <Field label="Start in">
+            <Select value={language} onChange={(e) => setLanguage(e.target.value as AgentLanguage)}>
+              {Object.entries(LANGUAGE_NAMES).map(([key, name]) => (
+                <option key={key} value={key}>
+                  {name}
+                </option>
+              ))}
+            </Select>
+          </Field>
+        )}
         {error && <Notice tone="error">{error}</Notice>}
         <Button variant="accent" onClick={() => void begin()}>
-          Start conversation
+          {words.start}
         </Button>
       </div>
     );
   }
 
   return (
-    <div className={`flex max-w-3xl flex-col rounded-lg border ${BORDER}`}>
+    <div className={`flex max-w-3xl flex-col rounded-lg border ${BORDER} ${PANEL}`}>
       <div className="h-[26rem] space-y-3 overflow-y-auto p-4" aria-live="polite">
         {lines.map((l, i) => (
           <div key={i} className={cn("max-w-[85%]", l.role === "caller" && "ml-auto")}>
@@ -169,8 +212,8 @@ export function AgentTalk({ status, onChanged }: { status: AgentStatus; onChange
               className={cn(
                 "rounded-lg px-3 py-2 text-sm",
                 l.role === "caller"
-                  ? "bg-primary-brand text-white dark:bg-dark-accent dark:text-dark-on-accent"
-                  : "bg-light-surface-container-low dark:bg-dark-surface-container-high"
+                  ? "bg-primary-brand text-white "
+                  : "bg-light-surface-container-low dark:bg-dark-surface-container-high",
               )}
             >
               {l.text}
@@ -178,7 +221,7 @@ export function AgentTalk({ status, onChanged }: { status: AgentStatus; onChange
             {l.source && <p className={`mt-1 text-xs ${MUTED}`}>From {l.source}</p>}
           </div>
         ))}
-        {phase === "working" && <p className={`text-sm ${MUTED}`}>Working…</p>}
+        {phase === "working" && <p className={`text-sm ${MUTED}`}>{words.working}</p>}
         <div ref={end} />
       </div>
       <div className={`space-y-3 border-t p-4 ${BORDER}`}>
@@ -192,23 +235,23 @@ export function AgentTalk({ status, onChanged }: { status: AgentStatus; onChange
         >
           {phase === "recording" ? (
             <Button type="button" variant="danger" onClick={() => recorder.current?.stop()}>
-              <Square className="h-4 w-4" /> Stop and send
+              <Square className="h-4 w-4" /> {words.stop}
             </Button>
           ) : (
             <Button
               type="button"
               variant="accent"
-              disabled={!status.sarvam_ready || phase !== "idle"}
+              disabled={!voiceReady || phase !== "idle"}
               onClick={() => void record()}
             >
-              <Mic className="h-4 w-4" /> Speak
+              <Mic className="h-4 w-4" /> {words.speak}
             </Button>
           )}
           <Input
             value={text}
             maxLength={1000}
-            aria-label="Type as the customer"
-            placeholder="Or type as the customer"
+            aria-label={words.type}
+            placeholder={words.type}
             onChange={(e) => setText(e.target.value)}
           />
           <Button type="submit" variant="outline" aria-label="Send" disabled={phase !== "idle" || !text.trim()}>
@@ -219,14 +262,14 @@ export function AgentTalk({ status, onChanged }: { status: AgentStatus; onChange
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
-              checked={speak && status.sarvam_ready}
-              disabled={!status.sarvam_ready}
+              checked={speak && voiceReady}
+              disabled={!voiceReady}
               onChange={(e) => setSpeak(e.target.checked)}
             />
-            Speak replies to typed messages
+            {words.readAloud}
           </label>
           <button type="button" className="underline" disabled={phase !== "idle"} onClick={() => setConversation(null)}>
-            New conversation
+            {words.again}
           </button>
         </div>
       </div>

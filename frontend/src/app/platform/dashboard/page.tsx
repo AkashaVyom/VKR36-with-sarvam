@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { statusName } from "@/config/roles";
 import Link from "next/link";
-import { Activity, Building2, Database, IndianRupee, ShieldCheck, Users } from "lucide-react";
+import { Activity, Building2, Database, ShieldCheck, Users } from "lucide-react";
 import { PlatformLayout } from "@/components/layouts/PlatformLayout";
 import { KpiCard } from "@/components/shared/KpiCard";
 import { DataTable, type ColumnDef } from "@/components/tables/DataTable";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { buttonClass } from "@/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { ApiClientError } from "@/lib/api/client";
 import { platformApi, type PlatformOverview, type PlatformTenantSummary } from "@/lib/api/platform";
@@ -26,7 +27,7 @@ export default function PlatformDashboardPage() {
         setOverview(ov.data);
         setTenants(tn.data.tenants);
       } catch (err) {
-        if (active) setErrorMsg(err instanceof ApiClientError ? err.message : "Failed to load platform overview.");
+        if (active) setErrorMsg(err instanceof ApiClientError ? err.message : "The overview could not be loaded.");
       }
     }
     void load();
@@ -36,19 +37,19 @@ export default function PlatformDashboardPage() {
   }, []);
 
   const columns: ColumnDef<PlatformTenantSummary>[] = [
-    { key: "business_name", header: "Tenant Business", sortable: true },
+    { key: "business_name", header: "Business", sortable: true },
     {
       key: "industry_code",
       header: "Industry",
       render: (r) => <Badge tone="primary">{r.industry_code}</Badge>,
     },
-    { key: "db_name", header: "Dedicated PostgreSQL DB" },
+    { key: "db_name", header: "Database" },
     {
       key: "status",
       header: "Status",
       render: (r) => (
         <Badge tone={r.status === "active" ? "success" : r.status === "suspended" ? "warning" : "error"}>
-          {r.status}
+          {statusName(r.status)}
         </Badge>
       ),
     },
@@ -59,78 +60,76 @@ export default function PlatformDashboardPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h1 className="text-2xl font-bold">Platform Super Admin</h1>
+            <h1 className="text-2xl font-semibold sm:text-3xl">Platform overview</h1>
             <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Live master control plane: tenant DB provisioning, lifecycle, capacity, and governance.
+              All businesses on VKR36 and the space they use.
             </p>
           </div>
-          <Link href="/platform/tenants">
-            <Button variant="outline" size="sm">Manage Tenants</Button>
+          <Link href="/platform/tenants" className={buttonClass({ variant: "outline", size: "sm" })}>
+            Manage businesses
           </Link>
         </div>
 
         {errorMsg && (
-          <div className="rounded border border-danger/40 bg-danger/10 p-3 text-xs text-danger">{errorMsg}</div>
+          <div
+            role="alert"
+            className="rounded-md bg-light-error-container p-3 text-sm text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container"
+          >
+            {errorMsg}
+          </div>
         )}
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-3">
           <KpiCard
-            label="Registered Tenants"
+            label="Businesses"
             value={overview ? String(overview.tenants.total) : "—"}
             delta={overview ? `${overview.tenants.active} active · ${overview.tenants.suspended} suspended` : "Loading"}
             icon={<Building2 className="h-5 w-5" />}
           />
           <KpiCard
-            label="Provisioning Capacity"
+            label="Business slots used"
             value={overview ? `${overview.capacity.used_slots} / ${overview.capacity.max_provisioned_tenants}` : "—"}
-            delta={overview ? `${overview.capacity.remaining_slots} slots remaining` : "Neon Free Tier"}
+            delta={overview ? `${overview.capacity.remaining_slots} slots left` : "Loading"}
             tone="success"
             icon={<Database className="h-5 w-5" />}
           />
           <KpiCard
-            label="Central Users"
+            label="Users"
             value={overview ? String(overview.users.total) : "—"}
             delta={overview ? `${overview.users.active} active` : "Loading"}
             icon={<Users className="h-5 w-5" />}
           />
-          <KpiCard
-            label="Cash Expenditure"
-            value="INR 0 / 300"
-            delta="Within INR 300 Budget Cap"
-            tone="success"
-            icon={<IndianRupee className="h-5 w-5" />}
-          />
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             <DataTable
               data={tenants}
               columns={columns}
-              emptyTitle="No Tenant Records"
-              emptyDescription="No business tenants registered in master database yet."
+              emptyTitle="No businesses yet"
+              emptyDescription="A business appears here after its owner adds it."
             />
           </div>
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-success" /> Unconfigured Modules
+                <ShieldCheck className="h-4 w-4 text-success" /> Good to know
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
               <div className="rounded border border-light-outline-variant p-3 dark:border-dark-outline-variant">
-                <p className="font-semibold text-light-on-surface dark:text-dark-on-surface">AI Usage Telemetry</p>
-                <p className="mt-1">{overview?.ai_usage.message || "Not configured (begins Phase 09)."}</p>
+                <p className="font-semibold text-light-on-surface dark:text-dark-on-surface">AI use</p>
+                <p className="mt-1">{overview?.ai_usage.message || "Not measured yet."}</p>
               </div>
               <div className="rounded border border-light-outline-variant p-3 dark:border-dark-outline-variant">
-                <p className="font-semibold text-light-on-surface dark:text-dark-on-surface">Sarvam Voice Calling</p>
-                <p className="mt-1">{overview?.calling_usage.message || "Not configured (begins Phase 11)."}</p>
+                <p className="font-semibold text-light-on-surface dark:text-dark-on-surface">Phone calls</p>
+                <p className="mt-1">{overview?.calling_usage.message || "Not connected yet."}</p>
               </div>
               <div className="rounded border border-light-outline-variant p-3 dark:border-dark-outline-variant">
                 <p className="font-semibold text-light-on-surface dark:text-dark-on-surface">
-                  <Activity className="mr-1 inline h-3.5 w-3.5" /> Strict Isolation
+                  <Activity className="mr-1 inline h-3.5 w-3.5" /> Separate data
                 </p>
-                <p className="mt-1">Database-per-tenant enforced; platform admins cannot browse tenant business rows.</p>
+                <p className="mt-1">Each business has its own database. Platform admins can’t open its records.</p>
               </div>
             </CardContent>
           </Card>

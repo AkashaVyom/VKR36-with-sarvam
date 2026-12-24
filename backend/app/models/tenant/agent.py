@@ -100,10 +100,11 @@ class AgentSettings(TenantBase):
     share_quantity: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     voice: Mapped[str] = mapped_column(String(32), default="priya", nullable=False)
     daily_limit: Mapped[int] = mapped_column(Integer, default=100, nullable=False)
+    provider: Mapped[str] = mapped_column(String(16), default="auto", server_default="auto", nullable=False)
 
 
 class AgentUsage(TenantBase):
-    """Sarvam requests made each day, used to enforce the daily limit."""
+    """AI requests made each day, used to enforce the daily limit."""
 
     __tablename__ = "agent_usage"
 

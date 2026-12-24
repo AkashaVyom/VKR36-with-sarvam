@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { FileUp, Plus, QrCode, Search } from "lucide-react";
 import { DataTable, type ColumnDef } from "@/components/tables/DataTable";
 import { Badge } from "@/components/ui/Badge";
@@ -35,12 +36,15 @@ const MOVEMENT_NAMES: Record<string, string> = {
 
 function Catalogue() {
   const { api, can } = useBusiness();
-  const [typed, setTyped] = useState("");
-  const [query, setQuery] = useState("");
+  // The search box in the top bar opens this page with ?q=
+  const asked = useSearchParams().get("q") ?? "";
+  const [typed, setTyped] = useState(asked);
+  const [query, setQuery] = useState(asked);
   const [archived, setArchived] = useState(false);
   const [form, setForm] = useState<{ product?: Product; code?: string } | null>(null);
   const [label, setLabel] = useState<Product | null>(null);
   const [importing, setImporting] = useState(false);
+  useEffect(() => setTyped(asked), [asked]);
   useEffect(() => {
     const timer = setTimeout(() => setQuery(typed), 250);
     return () => clearTimeout(timer);
@@ -69,7 +73,13 @@ function Catalogue() {
       sortable: true,
       render: (p) => `${qty(p.stock)} ${p.unit}`,
     },
-    { key: "sale_price", header: "Price", align: "right", sortable: true, render: (p) => formatInr(Number(p.sale_price)) },
+    {
+      key: "sale_price",
+      header: "Price",
+      align: "right",
+      sortable: true,
+      render: (p) => formatInr(Number(p.sale_price)),
+    },
     { key: "next_expiry", header: "Next expiry", sortable: true, render: (p) => day(p.next_expiry) },
     {
       key: "low_stock",
@@ -107,7 +117,7 @@ function Catalogue() {
     <>
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative w-full max-w-md">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-light-outline" />
+          <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-light-outline" />
           <Input
             className="pl-9"
             value={typed}
@@ -142,7 +152,9 @@ function Catalogue() {
           columns={columns}
           pageSize={15}
           emptyTitle={query ? "No matching products" : "No products yet"}
-          emptyDescription={query ? "Try a shorter name or scan the barcode." : "Add a product or import your stock list from Excel."}
+          emptyDescription={
+            query ? "Try a shorter name or scan the barcode." : "Add a product or import your stock list from Excel."
+          }
         />
         {list.data && list.data.total > list.data.products.length && (
           <p className={`text-sm ${MUTED}`}>
@@ -195,7 +207,14 @@ function CountDialog({ batch, onClose, onSaved }: { batch: Batch; onClose: () =>
         }}
       >
         <Field label="Quantity you counted">
-          <Input type="number" min={0} step="0.001" required value={counted} onChange={(e) => setCounted(e.target.value)} />
+          <Input
+            type="number"
+            min={0}
+            step="0.001"
+            required
+            value={counted}
+            onChange={(e) => setCounted(e.target.value)}
+          />
         </Field>
         <Field label="Reason">
           <Input
@@ -237,9 +256,22 @@ function Batches() {
         </span>
       ),
     },
-    { key: "qty_on_hand", header: "Quantity", align: "right", sortable: true, render: (b) => `${qty(b.qty_on_hand)} ${b.unit}` },
+    {
+      key: "qty_on_hand",
+      header: "Quantity",
+      align: "right",
+      sortable: true,
+      render: (b) => `${qty(b.qty_on_hand)} ${b.unit}`,
+    },
     ...(can("purchases.read")
-      ? [{ key: "cost_price", header: "Cost", align: "right" as const, render: (b: Batch) => formatInr(Number(b.cost_price)) }]
+      ? [
+          {
+            key: "cost_price",
+            header: "Cost",
+            align: "right" as const,
+            render: (b: Batch) => formatInr(Number(b.cost_price)),
+          },
+        ]
       : []),
     {
       key: "actions",
@@ -279,12 +311,13 @@ function Batches() {
 export function StockAlerts() {
   const { api } = useBusiness();
   const alerts = useLoad(useCallback(() => api.alerts(), [api]));
-  const box = "rounded-lg border border-light-outline-variant p-4 dark:border-dark-outline-variant";
+  const box =
+    "rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-5 dark:border-dark-outline-variant dark:bg-dark-surface-container-low";
   return (
     <Loaded state={alerts}>
       <div className="grid gap-4 lg:grid-cols-2">
         <section className={box}>
-          <h2 className="mb-3 font-semibold">Low stock ({alerts.data?.low_stock.length ?? 0})</h2>
+          <h2 className="mb-3 text-lg font-semibold">Low stock ({alerts.data?.low_stock.length ?? 0})</h2>
           {!alerts.data?.low_stock.length && <p className={`text-sm ${MUTED}`}>Nothing is running low.</p>}
           <ul className="max-h-80 space-y-2 overflow-y-auto text-sm">
             {alerts.data?.low_stock.map((p) => (
@@ -298,7 +331,7 @@ export function StockAlerts() {
           </ul>
         </section>
         <section className={box}>
-          <h2 className="mb-3 font-semibold">Expiring within 60 days ({alerts.data?.expiring.length ?? 0})</h2>
+          <h2 className="mb-3 text-lg font-semibold">Expiring within 60 days ({alerts.data?.expiring.length ?? 0})</h2>
           {!alerts.data?.expiring.length && <p className={`text-sm ${MUTED}`}>No stock is close to expiry.</p>}
           <ul className="max-h-80 space-y-2 overflow-y-auto text-sm">
             {alerts.data?.expiring.map((b) => (
@@ -371,18 +404,17 @@ export function LiveProducts({ workspaceId, activeTab }: { workspaceId: string; 
             key={t.id}
             href={t.href}
             aria-current={activeTab === t.id ? "page" : undefined}
-            className={cn(
-              "rounded-md px-3 py-1.5 text-sm font-medium",
-              activeTab === t.id
-                ? "bg-primary-brand text-white dark:bg-dark-accent dark:text-dark-on-accent"
-                : `bg-light-surface-container-low dark:bg-dark-surface-container ${MUTED}`
-            )}
+            className={cn("pill", activeTab === t.id && "pill-on")}
           >
             {t.label}
           </Link>
         ))}
       </nav>
-      {activeTab === "products" && <Catalogue />}
+      {activeTab === "products" && (
+        <Suspense fallback={null}>
+          <Catalogue />
+        </Suspense>
+      )}
       {activeTab === "inventory" && <StockAlerts />}
       {activeTab === "batches" && <Batches />}
       {activeTab === "movements" && <Movements />}
@@ -395,5 +427,10 @@ export function LiveProducts({ workspaceId, activeTab }: { workspaceId: string; 
 
 function StockHead() {
   const { industry } = useBusiness();
-  return <PageHead title="Products & stock" hint={`${getIndustryConfig(industry).name}: what you have, and what needs attention.`} />;
+  return (
+    <PageHead
+      title="Products & stock"
+      hint={`${getIndustryConfig(industry).name}: what you have, and what needs attention.`}
+    />
+  );
 }

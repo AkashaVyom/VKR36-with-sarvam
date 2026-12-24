@@ -28,7 +28,7 @@ export default function SettingsPage({ params }: { params: Promise<{ workspaceId
       setDisplayName(pRes.data.display_name);
       setFeatures(fRes.data.features);
     } catch (err) {
-      setErrorMsg(err instanceof ApiClientError ? err.message : "Failed to load workspace settings.");
+      setErrorMsg(err instanceof ApiClientError ? err.message : "The settings could not be loaded.");
     }
   }, [workspaceId]);
 
@@ -43,10 +43,10 @@ export default function SettingsPage({ params }: { params: Promise<{ workspaceId
     setErrorMsg(null);
     try {
       await employeesApi.updateTenantSettings(workspaceId, { display_name: displayName });
-      setMsg("Workspace settings saved.");
+      setMsg("Saved.");
       await load();
     } catch (err) {
-      setErrorMsg(err instanceof ApiClientError ? err.message : "Failed to update settings.");
+      setErrorMsg(err instanceof ApiClientError ? err.message : "The settings could not be saved.");
     } finally {
       setSaving(false);
     }
@@ -56,38 +56,58 @@ export default function SettingsPage({ params }: { params: Promise<{ workspaceId
     <WorkspaceLayout workspaceId={workspaceId}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold">Business Settings & Industry Profile</h1>
+          <h1 className="text-2xl font-semibold sm:text-3xl">Settings</h1>
           <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Workspace configuration, vertical industry template, and enabled module flags.
+            The name of your business and the parts that are switched on.
           </p>
         </div>
 
-        {errorMsg && <div className="rounded border border-danger/40 bg-danger/10 p-3 text-xs text-danger">{errorMsg}</div>}
-        {msg && <div className="rounded border border-success/40 bg-success/10 p-3 text-xs text-success">{msg}</div>}
+        {errorMsg && (
+          <div
+            role="alert"
+            className="rounded-md bg-light-error-container p-3 text-sm text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container"
+          >
+            {errorMsg}
+          </div>
+        )}
+        {msg && (
+          <div
+            role="status"
+            className="rounded-md bg-light-success-container p-3 text-sm text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container"
+          >
+            {msg}
+          </div>
+        )}
 
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Workspace Profile</CardTitle>
+              <CardTitle className="text-base">Business</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSave} className="space-y-4">
                 <div>
-                  <label className="mb-1 block text-xs font-medium">Display Name</label>
-                  <Input value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
+                  <label htmlFor="f-short-name-to-show" className="mb-1.5 block text-[13px] font-medium">
+                    Short name to show
+                  </label>
+                  <Input
+                    id="f-short-name-to-show"
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                  />
                 </div>
                 <div className="grid gap-3 text-xs sm:grid-cols-2">
                   <div>
-                    <span className="text-light-on-surface-variant">Tenant Code:</span>{" "}
+                    <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">Code:</span>{" "}
                     <code className="font-mono">{profile?.tenant_code || workspaceId}</code>
                   </div>
                   <div>
-                    <span className="text-light-on-surface-variant">Industry:</span>{" "}
+                    <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">Trade:</span>{" "}
                     <Badge tone="primary">{profile?.industry_code || "—"}</Badge>
                   </div>
                 </div>
                 <Button type="submit" disabled={saving}>
-                  {saving ? "Saving..." : "Save Settings"}
+                  {saving ? "Saving…" : "Save"}
                 </Button>
               </form>
             </CardContent>
@@ -95,7 +115,7 @@ export default function SettingsPage({ params }: { params: Promise<{ workspaceId
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Enabled Module Flags</CardTitle>
+              <CardTitle className="text-base">Parts of VKR36</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-2 sm:grid-cols-2">
               {Object.entries(features).map(([key, enabled]) => (

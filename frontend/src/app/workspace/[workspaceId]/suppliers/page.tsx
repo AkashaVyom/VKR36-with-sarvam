@@ -7,12 +7,6 @@ export default async function SuppliersPage({ params }: { params: Promise<{ work
   const { workspaceId } = await params;
   if (!isDemoModeEnabled()) return <LiveParties workspaceId={workspaceId} kind="suppliers" />;
   return (
-    <WorkspaceSupportingView
-      workspaceId={workspaceId}
-      title="Suppliers & Manufacturers"
-      description="Manufacturer and principal vendor directory, GST details, and payable terms."
-      plannedEndpoint="/api/v1/suppliers"
-    />
+    <WorkspaceSupportingView workspaceId={workspaceId} title="Suppliers" description="The companies you buy from." />
   );
 }
-

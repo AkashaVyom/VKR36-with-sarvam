@@ -7,9 +7,12 @@ export interface AgentSettings {
   share_quantity: boolean;
   voice: string;
   daily_limit: number;
+  provider: "auto" | "gemini" | "sarvam";
 }
 export interface AgentStatus {
-  sarvam_ready: boolean;
+  voice_ready: boolean;
+  gemini_key: boolean;
+  sarvam_key: boolean;
   used_today: number;
   limit_today: number;
   pending_requests: number;
@@ -18,14 +21,16 @@ export interface AgentStatus {
 export interface AgentReply {
   heard?: string;
   reply: string;
-  source: string | null;
+  source?: string | null;
   language: AgentLanguage;
   needs_person: boolean;
   audio_base64: string | null;
+  audio_mime: string | null;
   voice_problem: string | null;
 }
 export interface Conversation {
   id: string;
+  channel: "browser" | "public";
   language: AgentLanguage;
   needs_person: boolean;
   summary: string;

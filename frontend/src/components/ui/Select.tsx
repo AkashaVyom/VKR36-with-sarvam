@@ -10,17 +10,14 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     <select
       ref={ref}
       className={cn(
-        "flex h-9 w-full rounded-md border bg-light-surface-container-lowest px-3 py-1.5 text-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-brand disabled:cursor-not-allowed disabled:opacity-50 dark:bg-dark-surface-container-low dark:text-dark-on-surface",
-        error
-          ? "border-error focus-visible:ring-error"
-          : "border-light-outline-variant dark:border-dark-outline-variant",
-        className
+        "flex h-10 w-full rounded-md border bg-light-surface-container-lowest px-3 py-1.5 text-base sm:text-sm text-light-on-surface disabled:cursor-not-allowed disabled:opacity-60 dark:bg-dark-surface-container-lowest dark:text-dark-on-surface",
+        error ? "border-error" : "border-light-surface-container-high dark:border-[#33415a]",
+        className,
       )}
       {...props}
     >
       {children}
     </select>
-  )
+  ),
 );
 Select.displayName = "Select";
-

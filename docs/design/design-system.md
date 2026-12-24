@@ -1,4 +1,25 @@
-# VKR36 — Design System
+# VKR36 Design System
+
+## Current look: AkashaVyom Labs (December 2026)
+
+This section replaces the colours, fonts and logo described further down, which record the first version.
+
+- **Always navy:** the header, side menu, home page top and footer use `navy` `#050a18`. Give such an area
+  `className="dark bg-navy"`, and everything inside takes its `dark:` colours on both themes.
+- **Page:** light (`light-*` colours) or dark (`dark-*` colours), chosen with the moon button. All colours are in
+  `frontend/tailwind.config.ts`. Text versions of blue, green, amber and red are set in `frontend/src/styles/globals.css`.
+- **Main blue:** `#2563eb` for buttons and the chosen menu entry. Sky `#38bdf8` marks keyboard focus.
+- **Fonts:** Space Grotesk for headings, Inter for text, JetBrains Mono for codes, Noto Sans for Telugu and Hindi.
+  The files are in `frontend/src/fonts`.
+- **Logo:** `PlanetMark` in `components/shared/Vkr36Logo.tsx`, and `frontend/public/logos/vkr36-logo.svg`.
+- **Frames:** `AppFrame` (signed in), `PublicLayout` (website), `AuthLayout` (sign-in and messages).
+- **Links that look like buttons:** use `buttonClass()` on the link. Never put a button inside a link.
+- **Not built yet:** use `NotReady`. Never show a form that saves nothing outside sample data.
+- **Words:** use the words a shop owner uses. Text on the website is in `src/messages` for all three languages.
+
+---
+
+# First version: VKR36 — Design System
 
 **Brand:** VKR36 (*Intelligence for Every Business*) — AkashaVyom Labs  
 **Source:** Extracted from Google Stitch exports (`tailwind-config` across all 16 `code.html` files)

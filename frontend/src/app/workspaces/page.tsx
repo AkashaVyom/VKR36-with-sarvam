@@ -9,11 +9,13 @@ import { AuthGuard } from "@/components/auth/AuthGuard";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClass } from "@/components/ui/Button";
 import { EmptyState, ErrorState } from "@/components/feedback/FeedbackStates";
 import { authApi, type WorkspaceMembershipItem } from "@/lib/api/auth";
 import { employeesApi } from "@/lib/api/employees";
-import { ApiClientError } from "@/lib/api/client";
+import { ApiClientError, isDemoModeEnabled } from "@/lib/api/client";
+import { roleName, statusName } from "@/config/roles";
+import { getIndustryConfig } from "@/config/industries";
 import { useAuth } from "@/providers/AuthProvider";
 
 function WorkspacesInner() {
@@ -35,7 +37,7 @@ function WorkspacesInner() {
         const res = await authApi.listWorkspaces();
         if (active) setWorkspaces(res.data.workspaces);
       } catch (err) {
-        if (active) setErrorMsg(err instanceof ApiClientError ? err.message : "Failed to load memberships.");
+        if (active) setErrorMsg(err instanceof ApiClientError ? err.message : "Your businesses could not be loaded.");
       } finally {
         if (active) setLoading(false);
       }
@@ -51,7 +53,7 @@ function WorkspacesInner() {
       (w) =>
         w.name.toLowerCase().includes(query.toLowerCase()) ||
         w.id.toLowerCase().includes(query.toLowerCase()) ||
-        w.industry.toLowerCase().includes(query.toLowerCase())
+        w.industry.toLowerCase().includes(query.toLowerCase()),
     );
   }, [workspaces, query]);
 
@@ -63,7 +65,7 @@ function WorkspacesInner() {
       setWorkspace(res.data);
       router.push(targetPath);
     } catch (err) {
-      setErrorMsg(err instanceof ApiClientError ? err.message : "Workspace selection denied.");
+      setErrorMsg(err instanceof ApiClientError ? err.message : "You can’t open this business.");
     }
   };
 
@@ -73,7 +75,7 @@ function WorkspacesInner() {
     setErrorMsg(null);
     try {
       await employeesApi.acceptInvitation(inviteToken);
-      setInviteMsg("Invitation accepted! Your workspace list has been refreshed.");
+      setInviteMsg("You’ve joined. The business is in your list below.");
       const res = await authApi.listWorkspaces();
       setWorkspaces(res.data.workspaces);
     } catch (err) {
@@ -84,20 +86,18 @@ function WorkspacesInner() {
   };
 
   return (
-    <AuthLayout maxWidth="max-w-4xl">
+    <AuthLayout wide maxWidth="max-w-4xl">
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold">Select Business Workspace</h1>
+            <h1 className="text-2xl font-semibold sm:text-3xl">Choose a business</h1>
             <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Signed in as <strong>{user?.full_name}</strong> ({user?.email})
             </p>
           </div>
           <div className="flex gap-2">
-            <Link href="/onboarding">
-              <Button variant="accent" size="sm">
-                <Plus className="h-4 w-4" /> New Business
-              </Button>
+            <Link href="/onboarding" className={buttonClass({ variant: "accent", size: "sm" })}>
+              <Plus className="h-4 w-4" /> Add business
             </Link>
             <Button
               variant="outline"
@@ -107,37 +107,41 @@ function WorkspacesInner() {
                 router.push("/login");
               }}
             >
-              <LogOut className="h-4 w-4" /> Sign Out
+              <LogOut className="h-4 w-4" /> Sign out
             </Button>
           </div>
         </div>
 
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-light-outline" />
+          <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-light-outline" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter authorized workspaces by name, code, or industry..."
+            placeholder="Search by name, code or trade"
             className="pl-9"
           />
         </div>
 
         {inviteToken && !inviteMsg && (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-accent-brand/40 bg-accent-brand/5 p-3 text-xs">
-            <span>You have a pending workspace invitation token.</span>
+            <span>You’ve been invited to join a business.</span>
             <Button size="sm" onClick={handleAcceptInvite} disabled={acceptingInvite}>
-              {acceptingInvite ? "Accepting..." : "Accept Invitation"}
+              {acceptingInvite ? "Accepting…" : "Accept"}
             </Button>
           </div>
         )}
-        {inviteMsg && <div className="rounded border border-success/40 bg-success/10 p-3 text-xs text-success">{inviteMsg}</div>}
-        {errorMsg && <ErrorState title="Workspace Error" description={errorMsg} />}
+        {inviteMsg && (
+          <div
+            role="status"
+            className="rounded-md bg-light-success-container p-3 text-sm text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container"
+          >
+            {inviteMsg}
+          </div>
+        )}
+        {errorMsg && <ErrorState title="That didn’t work" description={errorMsg} />}
 
         {!loading && filtered.length === 0 ? (
-          <EmptyState
-            title="No Authorized Workspaces"
-            description="Your account has no active tenant memberships yet."
-          />
+          <EmptyState title="No businesses yet" description="Add your business, or ask the owner to invite you." />
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
             {filtered.map((ws) => (
@@ -155,24 +159,28 @@ function WorkspacesInner() {
                         </p>
                       </div>
                     </div>
-                    <Badge tone={ws.status === "active" ? "success" : "warning"}>{ws.status}</Badge>
+                    <Badge tone={ws.status === "active" ? "success" : "warning"}>{statusName(ws.status)}</Badge>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <Badge tone="primary">{ws.industry.toUpperCase()}</Badge>
-                    <Badge tone="neutral">Role: {ws.role}</Badge>
+                    <Badge tone="primary">{getIndustryConfig(ws.industry.toLowerCase()).name}</Badge>
+                    <Badge tone="neutral">{roleName(ws.role)}</Badge>
                   </div>
 
                   <div className="flex items-center justify-between pt-1">
-                    <button
-                      type="button"
-                      onClick={() => handleSelect(ws.id, `/customer/${ws.id}/dashboard`)}
-                      className="text-xs text-accent-brand hover:underline"
-                    >
-                      Customer Portal →
-                    </button>
+                    {isDemoModeEnabled() ? (
+                      <button
+                        type="button"
+                        onClick={() => handleSelect(ws.id, `/customer/${ws.id}/dashboard`)}
+                        className="min-h-9 text-[13px] font-medium text-accent-brand hover:underline"
+                      >
+                        Dealer portal
+                      </button>
+                    ) : (
+                      <span />
+                    )}
                     <Button size="sm" onClick={() => handleSelect(ws.id, `/workspace/${ws.id}/dashboard`)}>
-                      Open Workspace <ArrowRight className="h-3.5 w-3.5" />
+                      Open <ArrowRight className="h-3.5 w-3.5" />
                     </Button>
                   </div>
                 </CardContent>

@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from app.database.base import TenantBase
 from app.models.tenant import agent as _agent_models  # noqa: F401
+from app.models.tenant import billing as _billing_models  # noqa: F401
 from app.models.tenant import commerce as _commerce_models  # noqa: F401
 from app.models.tenant import models as _tenant_models  # noqa: F401
 

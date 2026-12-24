@@ -8,7 +8,9 @@ from fastapi import APIRouter, Depends, Query, status
 from pydantic import Field
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.billing import service as billing
 from app.core.exceptions import ConflictError, NotFoundError
 from app.inventory.service import allocate, load_products, lock_batches, move_stock, next_number
 from app.models.tenant.commerce import Customer, Sale, SaleItem
@@ -31,6 +33,8 @@ class SaleCreate(StrictModel):
     note: str | None = Field(default=None, max_length=300)
     idempotency_key: str = IDEMPOTENCY
     items: list[SaleLine] = Field(min_length=1, max_length=300)
+    discount: Price = Decimal("0")
+    payments: list[billing.PaymentLine] = Field(default_factory=list, max_length=6)
 
 
 @router.post("", status_code=status.HTTP_201_CREATED)
@@ -60,18 +64,31 @@ async def create_sale(body: SaleCreate, access: TenantAccess = Depends(tenant_ac
                     line_total=(qty * line.unit_price).quantize(CENT, ROUND_HALF_UP),
                 )
             )
+    subtotal = sum((i.line_total for i in items), Decimal("0"))
+    total = subtotal - body.discount
+    if total < 0:
+        raise ConflictError("The discount is more than the bill.", code="DISCOUNT_TOO_LARGE")
+    paid = sum((p.amount for p in body.payments), Decimal("0"))
+    if paid > total:
+        raise ConflictError(f"Payments are more than the bill total of {total}.", code="PAYMENT_TOO_LARGE")
+    if paid < total and customer is None:
+        raise ConflictError("Choose a customer to leave part of the bill unpaid.", code="CREDIT_NEEDS_CUSTOMER")
     doc = Sale(
         id=uuid.uuid4(),
         number=number,
         doc_date=today,
         customer_id=customer.id if customer else None,
         note=body.note or None,
-        total=sum((i.line_total for i in items), Decimal("0")),
+        discount=body.discount,
+        total=total,
         idempotency_key=body.idempotency_key,
         created_by=access.ctx.user_id,
         items=items,
     )
     db.add(doc)
+    await db.flush()
+    for payment in body.payments:
+        await billing.add_payment(access, doc, payment)
     access.audit("sale_posted", "sale", doc.id, {"number": number, "total": str(doc.total)})
     try:
         await db.commit()
@@ -80,7 +97,20 @@ async def create_sale(body: SaleCreate, access: TenantAccess = Depends(tenant_ac
         if done := await _existing(access, body.idempotency_key):
             return done
         raise
-    return ok({"sale": await document_out(db, doc, customer.name if customer else None)})
+    return ok({"sale": await sale_out(db, doc, customer.name if customer else None)})
+
+
+async def sale_out(db: AsyncSession, doc: Sale, party_name: str | None) -> dict:
+    payments = await billing.payments_of(db, doc.id)
+    paid = sum((p["amount"] for p in payments), Decimal("0"))
+    return {
+        **await document_out(db, doc, party_name),
+        "subtotal": doc.total + doc.discount,
+        "discount": doc.discount,
+        "paid": paid,
+        "due": doc.total - paid if doc.status == "posted" else Decimal("0"),
+        "payments": payments,
+    }
 
 
 async def _party_name(access: TenantAccess, party_id: uuid.UUID | None) -> str | None:
@@ -102,7 +132,7 @@ async def _existing(access: TenantAccess, key: str) -> dict | None:
     doc = (await access.db.execute(select(Sale).where(Sale.idempotency_key == key))).scalar_one_or_none()
     if doc is None:
         return None
-    return ok({"sale": await document_out(access.db, doc, await _party_name(access, doc.customer_id))})
+    return ok({"sale": await sale_out(access.db, doc, await _party_name(access, doc.customer_id))})
 
 
 @router.get("")
@@ -116,13 +146,15 @@ async def list_sales(
         .order_by(Sale.created_at.desc())
         .limit(limit)
     )
-    return ok({"sales": [header_out(doc, name) for doc, name in rows]})
+    docs = rows.all()
+    paid = await billing.paid_by_sale(access.db, [doc.id for doc, _ in docs])
+    return ok({"sales": [{**header_out(doc, name), "paid": paid.get(doc.id, 0)} for doc, name in docs]})
 
 
 @router.get("/{doc_id}")
 async def get_sale(doc_id: uuid.UUID, access: TenantAccess = Depends(tenant_access("orders.read"))) -> dict:
     doc = await _find(access, doc_id)
-    return ok({"sale": await document_out(access.db, doc, await _party_name(access, doc.customer_id))})
+    return ok({"sale": await sale_out(access.db, doc, await _party_name(access, doc.customer_id))})
 
 
 @router.post("/{doc_id}/reverse")
@@ -144,9 +176,10 @@ async def reverse_sale(
             reference=doc.number,
             note=body.reason,
         )
+    await billing.refund_all(access, doc)
     doc.status = "reversed"
     doc.reversed_at = datetime.now(UTC)
     doc.reversal_reason = body.reason
     access.audit("sale_reversed", "sale", doc.id, {"number": doc.number, "reason": body.reason})
     await access.db.commit()
-    return ok({"sale": await document_out(access.db, doc, await _party_name(access, doc.customer_id))})
+    return ok({"sale": await sale_out(access.db, doc, await _party_name(access, doc.customer_id))})

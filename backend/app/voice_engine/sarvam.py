@@ -4,10 +4,9 @@ import json
 import logging
 
 import httpx
-from fastapi import status
 
 from app.core.config import get_settings
-from app.core.exceptions import Vkr36Error
+from app.voice_engine.errors import VoiceError
 
 logger = logging.getLogger("vkr36.sarvam")
 
@@ -18,9 +17,9 @@ VOICES = ("priya", "neha", "kavya", "ritu", "shubh", "rahul", "aditya", "vijay")
 transport: httpx.AsyncBaseTransport | None = None
 
 
-class SarvamError(Vkr36Error):
+class SarvamError(VoiceError):
     def __init__(self, message: str, code: str = "SARVAM_UNAVAILABLE") -> None:
-        super().__init__(message, code=code, status_code=status.HTTP_503_SERVICE_UNAVAILABLE)
+        super().__init__(message, code=code)
 
 
 def is_ready() -> bool:

@@ -45,34 +45,53 @@ export default function PlatformDatabasePage() {
     <PlatformLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold">Database & Tenant Migrations</h1>
+          <h1 className="text-2xl font-semibold sm:text-3xl">Database updates</h1>
           <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Per-tenant Alembic revision tracking and explicit migration execution.
+            The version of each business’s database, and the button to update it.
           </p>
         </div>
-        {errorMsg && <div className="rounded border border-danger/40 bg-danger/10 p-3 text-xs text-danger">{errorMsg}</div>}
+        {errorMsg && (
+          <div
+            role="alert"
+            className="rounded-md bg-light-error-container p-3 text-sm text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container"
+          >
+            {errorMsg}
+          </div>
+        )}
         <Card>
-          <CardHeader><CardTitle>Tenant Databases ({dbs.length})</CardTitle></CardHeader>
+          <CardHeader>
+            <CardTitle>Databases ({dbs.length})</CardTitle>
+          </CardHeader>
           <CardContent className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-light-outline-variant dark:border-dark-outline-variant">
-                  <th className="py-2 pr-3">Tenant</th>
-                  <th className="py-2 pr-3">DB Name</th>
-                  <th className="py-2 pr-3">Schema Version</th>
-                  <th className="py-2 pr-3">Active</th>
-                  <th className="py-2">Action</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Business</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Database</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Version</th>
+                  <th className="whitespace-nowrap py-2 pr-4 text-[13px] font-medium">Active</th>
+                  <th className="whitespace-nowrap py-2 text-[13px] font-medium">Action</th>
                 </tr>
               </thead>
               <tbody>
                 {dbs.map((d) => (
-                  <tr key={String(d.tenant_id)} className="border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
-                    <td className="py-2.5 pr-3 font-medium">{String(d.business_name)}</td>
-                    <td className="py-2.5 pr-3 font-mono">{String(d.db_name)}</td>
-                    <td className="py-2.5 pr-3 font-mono">{String(d.schema_version || "untracked")}</td>
-                    <td className="py-2.5 pr-3"><Badge tone={d.is_active ? "success" : "warning"}>{d.is_active ? "Active" : "Inactive"}</Badge></td>
+                  <tr
+                    key={String(d.tenant_id)}
+                    className="border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50"
+                  >
+                    <td className="py-2.5 pr-4 font-medium">{String(d.business_name)}</td>
+                    <td className="py-2.5 pr-4 font-mono">{String(d.db_name)}</td>
+                    <td className="py-2.5 pr-4 font-mono">{String(d.schema_version || "Not recorded")}</td>
+                    <td className="py-2.5 pr-4">
+                      <Badge tone={d.is_active ? "success" : "warning"}>{d.is_active ? "Active" : "Inactive"}</Badge>
+                    </td>
                     <td className="py-2.5">
-                      <Button size="sm" variant="outline" disabled={busyId === String(d.tenant_id)} onClick={() => upgrade(String(d.tenant_id))}>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={busyId === String(d.tenant_id)}
+                        onClick={() => upgrade(String(d.tenant_id))}
+                      >
                         Upgrade to Head
                       </Button>
                     </td>
@@ -83,18 +102,31 @@ export default function PlatformDatabasePage() {
           </CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle>Recent Migration Runs ({runs.length})</CardTitle></CardHeader>
+          <CardHeader>
+            <CardTitle>Recent Migration Runs ({runs.length})</CardTitle>
+          </CardHeader>
           <CardContent className="space-y-2 text-xs">
-            {runs.length === 0 ? <p className="text-light-on-surface-variant">No recorded migration runs yet.</p> : runs.map((r) => (
-              <div key={String(r.id)} className="flex items-center justify-between rounded border border-light-outline-variant px-3 py-2 dark:border-dark-outline-variant">
-                <span><strong>{String(r.tenant_code)}</strong>: {String(r.from_revision || "none")} → {String(r.to_revision)}</span>
-                <Badge tone={r.status === "completed" ? "success" : "error"}>{String(r.status)}</Badge>
-              </div>
-            ))}
+            {runs.length === 0 ? (
+              <p className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                No recorded migration runs yet.
+              </p>
+            ) : (
+              runs.map((r) => (
+                <div
+                  key={String(r.id)}
+                  className="flex items-center justify-between rounded border border-light-outline-variant px-3 py-2 dark:border-dark-outline-variant"
+                >
+                  <span>
+                    <strong>{String(r.tenant_code)}</strong>: {String(r.from_revision || "none")} →{" "}
+                    {String(r.to_revision)}
+                  </span>
+                  <Badge tone={r.status === "completed" ? "success" : "error"}>{String(r.status)}</Badge>
+                </div>
+              ))
+            )}
           </CardContent>
         </Card>
       </div>
     </PlatformLayout>
   );
 }
-

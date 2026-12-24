@@ -3,34 +3,23 @@
 import React from "react";
 import { Bot, ShieldCheck, Wrench, Database } from "lucide-react";
 import { AiWorkspaceLayout } from "@/components/layouts/AiWorkspaceLayout";
-import {
-  ApprovalCard,
-  ChatInterface,
-  FileUploadDropzone,
-  WorkflowDiagram,
-} from "@/components/shared/DomainWidgets";
+import { ApprovalCard, ChatInterface, FileUploadDropzone, WorkflowDiagram } from "@/components/shared/DomainWidgets";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 
 type AiTab = "copilot" | "agents" | "workflows" | "approvals" | "tools" | "knowledge" | "logs";
 
-export function AiCommandView({
-  workspaceId,
-  activeTab,
-}: {
-  workspaceId: string;
-  activeTab: AiTab;
-}) {
+export function AiCommandView({ workspaceId, activeTab }: { workspaceId: string; activeTab: AiTab }) {
   const agents = [
-    { name: "Order & SKU Matcher Agent", stack: "LangGraph + RapidFuzz + ChromaDB", status: "Ready (Preview)" },
-    { name: "Credit & Ledger Analyst Agent", stack: "LangChain + FastMCP Read Tools", status: "HITL Guarded" },
-    { name: "Inventory Expiry Monitor", stack: "Deterministic FEFO Checker", status: "Scheduled" },
+    { name: "Order agent", stack: "Finds the product a customer means", status: "Sample" },
+    { name: "Dues agent", stack: "Reads dues, never changes them", status: "Needs approval" },
+    { name: "Expiry agent", stack: "Lists stock that expires soon", status: "Scheduled" },
   ];
 
   const mcpTools = [
-    { name: "get_product_by_alias", scope: "Tenant Read-Only", status: "Vetted" },
-    { name: "check_dealer_credit", scope: "Tenant Read-Only", status: "Vetted" },
-    { name: "create_draft_order", scope: "Tenant Draft Write (Requires HITL)", status: "Guarded" },
+    { name: "get_product_by_alias", scope: "Can only read", status: "Vetted" },
+    { name: "check_dealer_credit", scope: "Can only read", status: "Vetted" },
+    { name: "create_draft_order", scope: "Makes a draft that you approve", status: "Guarded" },
   ];
 
   return (
@@ -38,13 +27,13 @@ export function AiCommandView({
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold">AI Command Centre</h1>
+            <h1 className="text-2xl font-semibold sm:text-3xl">AI agent</h1>
             <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              LangGraph orchestration, vetted FastMCP tools, ChromaDB RAG, and HITL approvals. No raw SQL access.
+              A sample of how the agent works.
             </p>
           </div>
           <Badge tone="success">
-            <ShieldCheck className="h-3.5 w-3.5" /> No Unrestricted DB Access
+            <ShieldCheck className="h-3.5 w-3.5" /> Can’t change your data
           </Badge>
         </div>
 
@@ -56,7 +45,7 @@ export function AiCommandView({
                   {
                     id: "m1",
                     sender: "assistant",
-                    text: "Welcome to VKR36 AI Copilot (UI Preview). Ask about inventory batches, dealer credit ageing, or draft orders. Private reasoning is never exposed.",
+                    text: "Welcome to AI assistant (UI Preview). Ask about inventory batches, dealer credit ageing, or draft orders. Private reasoning is never exposed.",
                   },
                 ]}
               />
@@ -65,7 +54,7 @@ export function AiCommandView({
               <ApprovalCard
                 title="Bulk Order Confirmation (#ORD-2026-1041)"
                 requester="Order Matcher Agent"
-                impact="INR 42,800 • 60 Bottles"
+                impact="₹42,800 • 60 Bottles"
                 details="Captured via Telugu voice call. Requires human confirmation before invoicing."
               />
             </div>
@@ -93,15 +82,15 @@ export function AiCommandView({
         {activeTab === "workflows" && (
           <Card>
             <CardHeader>
-              <CardTitle>LangGraph Order-to-Invoice Approval Graph</CardTitle>
+              <CardTitle>From order to bill</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <WorkflowDiagram
                 steps={[
-                  { id: "1", label: "Parse Input (EN/TE/HI)", status: "done" },
-                  { id: "2", label: "FastMCP Stock & Credit Check", status: "active" },
-                  { id: "3", label: "Human HITL Interrupt", status: "pending" },
-                  { id: "4", label: "Commit Order", status: "pending" },
+                  { id: "1", label: "Understand the order", status: "done" },
+                  { id: "2", label: "Check stock and dues", status: "active" },
+                  { id: "3", label: "You approve", status: "pending" },
+                  { id: "4", label: "Save the order", status: "pending" },
                 ]}
               />
             </CardContent>
@@ -113,13 +102,13 @@ export function AiCommandView({
             <ApprovalCard
               title="Credit Limit Override: Venkateswara Rythu Depot"
               requester="Credit Analyst Agent"
-              impact="INR 50,000 temporary limit increase"
-              details="Pending Phase 04 backend HITL queue (/api/v1/ai/approvals)."
+              impact="₹50,000 temporary limit increase"
+              details="Sample request."
             />
             <ApprovalCard
               title="Bulk Order Confirmation: Kaveri Aqua Hatcheries"
               requester="Order Agent"
-              impact="INR 1,18,400 • 64 Bags"
+              impact="₹1,18,400 • 64 Bags"
               details="Requires owner sign-off prior to godown allocation."
             />
           </div>
@@ -133,7 +122,9 @@ export function AiCommandView({
                   <div className="flex items-center gap-2 font-mono text-xs font-semibold">
                     <Wrench className="h-4 w-4 text-accent-brand" /> {tool.name}
                   </div>
-                  <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">{tool.scope}</p>
+                  <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    {tool.scope}
+                  </p>
                   <Badge tone={tool.status === "Vetted" ? "success" : "warning"}>{tool.status}</Badge>
                 </CardContent>
               </Card>
@@ -147,7 +138,7 @@ export function AiCommandView({
             <Card>
               <CardContent className="flex items-center gap-3 p-4 text-sm">
                 <Database className="h-5 w-5 text-accent-brand" />
-                <span>Tenant-isolated ChromaDB collection + Sentence Transformers (`all-MiniLM-L6-v2`) planned for Phase 04.</span>
+                <span>The agent reads only your own shop’s information.</span>
               </CardContent>
             </Card>
           </div>
@@ -156,10 +147,10 @@ export function AiCommandView({
         {activeTab === "logs" && (
           <Card>
             <CardHeader>
-              <CardTitle>AI Execution & Tool Audit Log</CardTitle>
+              <CardTitle>Activity log</CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Structured tool-call audit records (excluding private model chain-of-thought) will stream from <code className="font-mono text-xs">/api/v1/ai/logs</code> in Phase 04.
+              Each thing the agent does will be listed here.
             </CardContent>
           </Card>
         )}
@@ -167,4 +158,3 @@ export function AiCommandView({
     </AiWorkspaceLayout>
   );
 }
-

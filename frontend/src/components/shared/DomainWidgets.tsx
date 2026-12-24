@@ -35,18 +35,19 @@ export function ApprovalCard({
             <h4 className="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface">{title}</h4>
           </div>
           <Badge tone={decision === "approved" ? "success" : decision === "rejected" ? "error" : "warning"}>
-            {decision === "pending" ? "HITL Approval Required" : decision.toUpperCase()}
+            {decision === "pending" ? "Needs approval" : decision.toUpperCase()}
           </Badge>
         </div>
         <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Requested by <span className="font-medium">{requester}</span> • Impact: <span className="font-medium">{impact}</span>
+          Requested by <span className="font-medium">{requester}</span> • Impact:{" "}
+          <span className="font-medium">{impact}</span>
         </p>
         <p className="text-sm text-light-on-surface dark:text-dark-on-surface">{details}</p>
         {decision === "pending" && (
           <div className="flex flex-wrap gap-2 pt-1">
             <Button size="sm" variant="success" onClick={() => setConfirmOpen(true)}>
               <CheckCircle2 className="h-3.5 w-3.5" />
-              Approve (Preview)
+              Approve
             </Button>
             <Button
               size="sm"
@@ -69,9 +70,9 @@ export function ApprovalCard({
           setDecision("approved");
           onApprove?.();
         }}
-        title="Confirm Human Approval"
-        description="In Phase 01 UI preview mode, this records a local UI state only. Authoritative HITL approval is enforced by the FastAPI backend in Phase 04."
-        confirmLabel="Confirm Preview Approval"
+        title="Approve this request?"
+        description="This is sample data, so nothing is saved."
+        confirmLabel="Approve"
       />
     </Card>
   );
@@ -92,8 +93,8 @@ export function WorkflowDiagram({
                 step.status === "done"
                   ? "h-2.5 w-2.5 rounded-full bg-success"
                   : step.status === "active"
-                  ? "h-2.5 w-2.5 rounded-full bg-accent-brand"
-                  : "h-2.5 w-2.5 rounded-full bg-light-outline"
+                    ? "h-2.5 w-2.5 rounded-full bg-accent-brand"
+                    : "h-2.5 w-2.5 rounded-full bg-light-outline"
               }
             />
             <span>{step.label}</span>
@@ -110,7 +111,7 @@ export function WorkflowDiagram({
 }
 
 export function ChatInterface({
-  title = "VKR36 AI Copilot",
+  title = "AI assistant",
   placeholder = "Ask about stock, dealer credit, or draft orders...",
   initialMessages,
 }: {
@@ -130,7 +131,7 @@ export function ChatInterface({
       {
         id: String(Date.now() + 1),
         sender: "assistant",
-        text: "UI Preview Mode: LangGraph + FastMCP backend is not connected in Phase 01. Requests will route through /api/v1/ai/chat in Phase 04.",
+        text: "This is a sample chat. The real AI agent answers when sample data is switched off.",
       },
     ]);
     setDraft("");
@@ -167,7 +168,7 @@ export function ChatInterface({
   );
 }
 
-export function AudioWaveformPlaceholder({ label = "Sarvam Voice Stream (Preview Placeholder)" }: { label?: string }) {
+export function AudioWaveformPlaceholder({ label = "Voice (sample)" }: { label?: string }) {
   const bars = [18, 32, 24, 42, 28, 36, 16, 40, 26, 30, 20, 34];
   return (
     <div className="flex items-center gap-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low px-4 py-3 dark:border-dark-outline-variant dark:bg-dark-surface-container">
@@ -188,15 +189,14 @@ export function AudioWaveformPlaceholder({ label = "Sarvam Voice Stream (Preview
   );
 }
 
-export function FileUploadDropzone({ label = "Upload PDF, CSV, or Product Brochure (ChromaDB RAG — Phase 04)" }: { label?: string }) {
+export function FileUploadDropzone({ label = "Shop information for the agent" }: { label?: string }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-light-outline-variant p-6 text-center dark:border-dark-outline-variant">
       <UploadCloud className="h-8 w-8 text-accent-brand" />
       <p className="mt-2 text-sm font-medium text-light-on-surface dark:text-dark-on-surface">{label}</p>
       <p className="mt-1 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        Backend ingestion endpoint (/api/v1/knowledge/upload) pending Phase 04.
+        Sample only. Uploading is not ready yet.
       </p>
     </div>
   );
 }
-

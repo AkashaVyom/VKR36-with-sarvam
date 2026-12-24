@@ -1,6 +1,6 @@
 # Phase 06: AI agent with Sarvam voice
 
-Open **AI Command Centre** in a business. Typing works without Sarvam. Voice needs a key.
+Open **AI agent** in a business. Typing works without Sarvam. Voice needs a key.
 
 ## Turn on Sarvam
 

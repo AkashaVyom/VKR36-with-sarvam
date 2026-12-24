@@ -24,7 +24,7 @@ export default function ForgotPasswordPage() {
       const res = await authApi.forgotPassword(email.trim());
       setMessage(res.data.message);
     } catch (err) {
-      setErrorMsg(err instanceof ApiClientError ? err.message : "Unable to process request.");
+      setErrorMsg(err instanceof ApiClientError ? err.message : "That didn’t work. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -34,9 +34,9 @@ export default function ForgotPasswordPage() {
     <AuthLayout>
       <Card>
         <CardHeader>
-          <CardTitle>Forgot Password</CardTitle>
+          <CardTitle>Forgot your password?</CardTitle>
           <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Enter your registered business email to receive a password reset link.
+            Enter your email and we’ll send you a link to set a new one.
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -49,21 +49,27 @@ export default function ForgotPasswordPage() {
               required
             />
             <Button type="submit" className="w-full" disabled={loading || !email.trim()}>
-              {loading ? "Sending..." : "Send Reset Link"}
+              {loading ? "Sending..." : "Send the link"}
             </Button>
           </form>
           {message && (
-            <p role="status" className="rounded border border-success/40 bg-light-success-container p-3 text-xs text-light-on-success-container">
+            <p
+              role="status"
+              className="rounded-md bg-light-success-container p-3 text-sm text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container"
+            >
               {message}
             </p>
           )}
           {errorMsg && (
-            <p role="alert" className="rounded border border-error/40 bg-light-error-container p-3 text-xs text-light-on-error-container">
+            <p
+              role="alert"
+              className="rounded-md bg-light-error-container p-3 text-sm text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container"
+            >
               {errorMsg}
             </p>
           )}
           <Link href="/login" className="block text-center text-xs text-accent-brand hover:underline">
-            Return to Sign In
+            Back to sign in
           </Link>
         </CardContent>
       </Card>

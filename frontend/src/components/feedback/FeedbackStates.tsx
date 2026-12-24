@@ -49,8 +49,8 @@ export function EmptyState({
 }
 
 export function ErrorState({
-  title = "Unable to load data",
-  description = "Backend API service is not connected yet or returned an error.",
+  title = "This could not be loaded",
+  description = "The server didn’t answer. Check the internet and try again.",
   onRetry,
 }: {
   title?: string;
@@ -72,4 +72,3 @@ export function ErrorState({
     </div>
   );
 }
-

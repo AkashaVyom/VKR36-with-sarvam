@@ -320,8 +320,7 @@ class TenantProvisioningService:
                 progress_pct=55,
                 message="Applying tenant database schema migrations.",
             )
-            rev, _ = await run_tenant_alembic_upgrade(db_meta.db_name, "head")
-            db_meta.schema_version = rev
+            await run_tenant_alembic_upgrade(db_meta.db_name, "head")
 
             # 4. Initialize tenant database records
             await self._record_stage(
